@@ -106,8 +106,15 @@ function mapPost(p) {
   const emb = p._embedded || {};
   const media = (emb['wp:featuredmedia'] || [])[0] || null;
   const terms = (emb['wp:term'] || []).flat();
-  const author = (emb.author || [])[0] || {};
   const yoast = p.yoast_head_json || {};
+  // Many sites hide the public author list; fall back to the author name in the SEO (Yoast) data.
+  let author = (emb.author || [])[0] || {};
+  if (!author.name) {
+    const graph = (yoast.schema && yoast.schema['@graph']) || [];
+    const person = graph.find((g) => g['@type'] === 'Person' || (Array.isArray(g['@type']) && g['@type'].includes('Person')));
+    const name = yoast.author || (yoast.twitter_misc && yoast.twitter_misc['Written by']) || (person && person.name) || '';
+    if (name) author = { name, slug: plain(name).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), description: person && person.description ? person.description : '' };
+  }
   const contentHtml = p.content && p.content.rendered;
   collectImages(contentHtml);
   let image = null;
