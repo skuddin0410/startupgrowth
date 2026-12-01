@@ -1,0 +1,298 @@
+[
+ {
+  "id": 67,
+  "slug": "artificial-intelligence",
+  "name": "Artificial intelligence",
+  "description": "",
+  "count": 9,
+  "parent": 0
+ },
+ {
+  "id": 87,
+  "slug": "awards-winner",
+  "name": "Awards Winner",
+  "description": "",
+  "count": 10,
+  "parent": 0
+ },
+ {
+  "id": 34,
+  "slug": "business",
+  "name": "Business",
+  "description": "",
+  "count": 12,
+  "parent": 0
+ },
+ {
+  "id": 48,
+  "slug": "business-growth",
+  "name": "Business Growth",
+  "description": "",
+  "count": 1,
+  "parent": 0
+ },
+ {
+  "id": 36,
+  "slug": "canadian-startups",
+  "name": "Canadian Startups",
+  "description": "",
+  "count": 20,
+  "parent": 0
+ },
+ {
+  "id": 83,
+  "slug": "capital",
+  "name": "Capital",
+  "description": "",
+  "count": 3,
+  "parent": 0
+ },
+ {
+  "id": 45,
+  "slug": "cybersecurity-for-small-businesses",
+  "name": "Cybersecurity for Small Businesses",
+  "description": "",
+  "count": 2,
+  "parent": 0
+ },
+ {
+  "id": 50,
+  "slug": "development",
+  "name": "Development",
+  "description": "",
+  "count": 1,
+  "parent": 0
+ },
+ {
+  "id": 54,
+  "slug": "digital-marketing",
+  "name": "Digital Marketing",
+  "description": "",
+  "count": 2,
+  "parent": 0
+ },
+ {
+  "id": 55,
+  "slug": "digital-transformation",
+  "name": "Digital Transformation",
+  "description": "",
+  "count": 1,
+  "parent": 0
+ },
+ {
+  "id": 49,
+  "slug": "economy",
+  "name": "Economy",
+  "description": "",
+  "count": 5,
+  "parent": 0
+ },
+ {
+  "id": 58,
+  "slug": "email-interview",
+  "name": "Email Interview",
+  "description": "",
+  "count": 19,
+  "parent": 0
+ },
+ {
+  "id": 52,
+  "slug": "finance",
+  "name": "Finance",
+  "description": "",
+  "count": 3,
+  "parent": 0
+ },
+ {
+  "id": 40,
+  "slug": "founders",
+  "name": "Founder's",
+  "description": "",
+  "count": 6,
+  "parent": 0
+ },
+ {
+  "id": 85,
+  "slug": "funding",
+  "name": "Funding",
+  "description": "",
+  "count": 8,
+  "parent": 0
+ },
+ {
+  "id": 71,
+  "slug": "healthcare",
+  "name": "Healthcare",
+  "description": "",
+  "count": 4,
+  "parent": 0
+ },
+ {
+  "id": 69,
+  "slug": "hiring",
+  "name": "Hiring",
+  "description": "",
+  "count": 1,
+  "parent": 0
+ },
+ {
+  "id": 59,
+  "slug": "immigrant",
+  "name": "Immigrant",
+  "description": "",
+  "count": 1,
+  "parent": 0
+ },
+ {
+  "id": 47,
+  "slug": "indigenous",
+  "name": "Indigenous",
+  "description": "",
+  "count": 1,
+  "parent": 0
+ },
+ {
+  "id": 38,
+  "slug": "innovation",
+  "name": "Innovation",
+  "description": "",
+  "count": 14,
+  "parent": 0
+ },
+ {
+  "id": 43,
+  "slug": "investment",
+  "name": "Investment",
+  "description": "",
+  "count": 13,
+  "parent": 0
+ },
+ {
+  "id": 60,
+  "slug": "latest-news",
+  "name": "Latest News",
+  "description": "",
+  "count": 7,
+  "parent": 0
+ },
+ {
+  "id": 41,
+  "slug": "leadership",
+  "name": "Leadership",
+  "description": "",
+  "count": 5,
+  "parent": 0
+ },
+ {
+  "id": 39,
+  "slug": "manufacturing-startups",
+  "name": "Manufacturing Startups",
+  "description": "",
+  "count": 1,
+  "parent": 0
+ },
+ {
+  "id": 53,
+  "slug": "marketing",
+  "name": "Marketing",
+  "description": "",
+  "count": 2,
+  "parent": 0
+ },
+ {
+  "id": 44,
+  "slug": "marketplace",
+  "name": "Marketplace",
+  "description": "",
+  "count": 1,
+  "parent": 0
+ },
+ {
+  "id": 65,
+  "slug": "podcast",
+  "name": "Podcast",
+  "description": "",
+  "count": 7,
+  "parent": 0
+ },
+ {
+  "id": 56,
+  "slug": "recruitment",
+  "name": "Recruitment",
+  "description": "",
+  "count": 2,
+  "parent": 0
+ },
+ {
+  "id": 57,
+  "slug": "sales",
+  "name": "Sales",
+  "description": "",
+  "count": 1,
+  "parent": 0
+ },
+ {
+  "id": 46,
+  "slug": "scaleups",
+  "name": "Scaleups",
+  "description": "",
+  "count": 9,
+  "parent": 0
+ },
+ {
+  "id": 68,
+  "slug": "small-business",
+  "name": "Small Business",
+  "description": "",
+  "count": 2,
+  "parent": 0
+ },
+ {
+  "id": 35,
+  "slug": "startup",
+  "name": "Startup",
+  "description": "",
+  "count": 17,
+  "parent": 0
+ },
+ {
+  "id": 88,
+  "slug": "startup-growth-awards-2026",
+  "name": "Startup Growth Awards 2026",
+  "description": "",
+  "count": 3,
+  "parent": 0
+ },
+ {
+  "id": 72,
+  "slug": "tax",
+  "name": "Tax",
+  "description": "",
+  "count": 2,
+  "parent": 0
+ },
+ {
+  "id": 12,
+  "slug": "example-1",
+  "name": "Technology",
+  "description": "",
+  "count": 14,
+  "parent": 0
+ },
+ {
+  "id": 1,
+  "slug": "uncategorized",
+  "name": "Uncategorized",
+  "description": "",
+  "count": 3,
+  "parent": 0
+ },
+ {
+  "id": 51,
+  "slug": "women-entrepreneurship",
+  "name": "Women Entrepreneurship",
+  "description": "",
+  "count": 2,
+  "parent": 0
+ }
+]
