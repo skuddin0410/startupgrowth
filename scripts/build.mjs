@@ -261,33 +261,85 @@ ${i === 0 ? '<h1' : '<h2'} class="hs-title">${head(sl.headline, sl.accent)}${i =
 }
 
 /* ---------- homepage ---------- */
+const thumbImg = (p, i, size = 'thumb') => p.image && p.image[size] ? `<img src="${esc(p.image[size])}" alt="" loading="lazy" decoding="async">` : `<span class="ph ${tone(i)}">${esc(p.coverWord || labelOf(p).split(/[ &]/)[0])}</span>`;
+const eyebrow = (t, dark) => `<span class="eyebrow${dark ? ' on-dark' : ''}">${esc(t)}</span>`;
+const dateRead = (p) => `${fmtShort(p.date)}, ${new Date(p.date).getFullYear()} · ${mins(p)} min read`;
+function topicBlock(sec, items, alt) {
+  if (!items.length) return '';
+  const [f, ...rest] = items;
+  return `<section class="${alt ? 'band ' : ''}topic" aria-labelledby="tp-${sec.key}"><div class="wrap">
+<div class="topic-head">${eyebrow('Topic')}<h2 id="tp-${sec.key}">${esc(sec.label)}</h2></div>
+<div class="topic-grid">
+<article class="topic-feat"><a class="cover" href="${f.path}" tabindex="-1" aria-hidden="true">${thumbImg(f, 0, 'large')}</a><h3><a href="${f.path}">${esc(f.title)}</a></h3>${f.excerpt ? `<p>${esc(trunc(f.excerpt, 260))}</p>` : ''}<span class="meta">${dateRead(f)}</span></article>
+<div class="topic-list">${rest.map((q, i) => `<article class="tl-item"><a class="tl-thumb" href="${q.path}" tabindex="-1" aria-hidden="true">${thumbImg(q, i + 1)}</a><div><h3><a href="${q.path}">${esc(q.title)}</a></h3>${q.excerpt ? `<p>${esc(trunc(q.excerpt, 150))}</p>` : ''}<span class="meta">${dateRead(q)}</span></div></article>`).join('')}
+<a class="btn btn-ink topic-all" href="/section/${sec.key}/">All ${esc(sec.label)} coverage <span aria-hidden="true">→</span></a></div>
+</div></div></section>`;
+}
 {
   const used = new Set();
   const take = (arr, n) => { const r = []; for (const p of arr) { if (r.length >= n) break; if (!used.has(p.id)) { used.add(p.id); r.push(p); } } return r; };
   const featured = (C.featured || []).map((s) => posts.find((p) => p.slug === s)).filter(Boolean);
+  const ticker = posts.slice(0, 10);
   const lead = take(featured.length ? featured : posts, 1)[0] || posts[0];
   used.add(lead.id);
   const seconds = take(featured.slice(1).concat(posts), 2);
-  const latest = take(posts, 6);
-  const rows = (C.homeRows || []).map((k) => sectionByKey[k]).filter(Boolean).map((s) => ({ s, items: take(posts.filter((p) => sectionOf(p) === s), 3) })).filter((r) => r.items.length);
+  const inSec = (k) => posts.filter((p) => (p.categories || []).some((c) => (sectionByKey[k] || { categories: [] }).categories.includes(c)));
+  const interviews = take(inSec('interviews'), 4);
+  const topics = (C.homeTopics || []).map((k) => sectionByKey[k]).filter(Boolean).map((sec) => ({ sec, items: take(inSec(sec.key), 5) }));
   const leadImg = lead.image ? `<a class="cover" href="${lead.path}" tabindex="-1" aria-hidden="true"><img src="${esc(lead.image.large)}" alt="" fetchpriority="high"></a>` : lead.graphic ? `<a href="${lead.path}" style="display:block">${lead.graphic}</a>` : cover(lead, 0);
   const hs = sliderHtml();
+  const mag = (slider && slider.slides && slider.slides[0]) || {};
+  const magCover = mag.cover ? `<img src="${esc(mag.cover)}" alt="${esc(mag.coverAlt || 'Latest issue')}" loading="lazy">` : `<div class="hs-cover-ph" role="img" aria-label="Cover coming soon"><img src="/assets/logo-white.png" alt="" width="150" height="58"><span class="hs-ph-issue">Startup Growth Magazine</span><span class="hs-ph-mid">Cover<br>coming soon</span><span class="hs-ph-foot">Canada's magazine for founders</span></div>`;
+  const explore = C.navSections.map((k) => sectionByKey[k]).filter(Boolean).map((sec, i) => { const list = inSec(sec.key); return { sec, n: list.length, latest: list[0], i }; }).filter((x) => x.n);
   const body = `${hs}
+<section class="ticker" aria-label="Latest news"><div class="wrap ticker-in">
+<span class="ticker-label"><span class="dot" aria-hidden="true"></span>Latest news</span>
+<div class="ticker-track" tabindex="0">${ticker.map((p, i) => `<a class="tk-item" href="${p.path}"><span class="tk-thumb">${thumbImg(p, i)}</span><span class="tk-text"><span class="tk-cat">${esc(labelOf(p))}</span><span class="tk-title">${esc(p.title)}</span></span></a>`).join('')}</div>
+<div class="ticker-nav"><button type="button" class="tk-btn" data-dir="-1" aria-label="Scroll latest news back">‹</button><button type="button" class="tk-btn" data-dir="1" aria-label="Scroll latest news forward">›</button></div>
+</div></section>
+
 <section class="wrap hero" aria-label="Top stories">
 <article class="hero-main">${leadImg}<span class="kicker">${kickerOf(lead)}</span>${hs ? '<h2 class="lead-h">' : '<h1>'}<a href="${lead.path}">${esc(lead.title)}</a>${hs ? '</h2>' : '</h1>'}${lead.excerpt ? `<p class="dek">${esc(trunc(lead.excerpt, 240))}</p>` : ''}<span class="meta">${lead.author ? esc(lead.author.name) + ' · ' : ''}${fmtDate(lead.date)} · ${mins(lead)} min read</span></article>
 <div class="hero-side">${seconds.map((p, i) => `<article class="card">${cover(p, i + 1)}<span class="kicker">${kickerOf(p)}</span><h2><a href="${p.path}">${esc(p.title)}</a></h2><span class="meta">${fmtDate(p.date)} · ${mins(p)} min read</span></article>`).join('')}</div>
 </section>
-<section class="band" aria-labelledby="latest-h"><div class="wrap sec" style="padding-bottom:40px">
-<div class="sec-head"><h2 id="latest-h">Latest</h2><a class="more" href="/latest/">All stories →</a></div>
-<ol class="latest">${latest.map((p) => `<li><span class="d">${fmtShort(p.date)}</span><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="kicker" style="font-size:11px">${esc(labelOf(p))}</span><a class="t" href="${p.path}">${esc(p.title)}</a></div></li>`).join('')}</ol>
-</div></section>
+
+${interviews.length ? `<section class="wrap conv" aria-labelledby="conv-h">
+<div class="conv-main">
+<div class="topic-head">${eyebrow('Interviews')}<h2 id="conv-h">In conversation</h2></div>
+<div class="conv-grid">${interviews.map((p, i) => `<article class="conv-card"><a class="cover" href="${p.path}" tabindex="-1" aria-hidden="true">${thumbImg(p, i)}</a><div class="conv-body"><h3><a href="${p.path}">${esc(p.title)}</a></h3>${p.excerpt ? `<p>${esc(trunc(p.excerpt, 150))}</p>` : ''}<div class="conv-foot"><span class="meta">Interview · ${fmtShort(p.date)}, ${new Date(p.date).getFullYear()}</span><a class="btn btn-red conv-btn" href="${p.path}">Read the interview</a></div></div></article>`).join('')}</div>
+<div class="conv-more"><span>More conversations with <strong>Canadian founders and business leaders</strong>.</span><a class="btn btn-ink" href="/section/interviews/">View all interviews <span aria-hidden="true">→</span></a></div>
+</div>
+<aside class="conv-side" aria-label="Founder resources">
+<div class="side-brief"><span class="t">Get the Founder Brief</span><p>Raises, funding calls and deadlines for Canadian founders, every Tuesday.</p><a class="btn btn-red" href="/subscription/">Subscribe free</a></div>
+<div class="side-tools"><span class="lbl">Free founder tools</span>${TOOLS.map((t) => `<a href="${t.href}"><span class="tool-mark" style="width:34px;height:34px;font-size:12px">${esc(t.mark)}</span><span><strong>${esc(t.name)}</strong><small>${esc(trunc(t.desc, 52))}</small></span><span aria-hidden="true">›</span></a>`).join('')}<a class="more" href="/tools/" style="padding:12px 0 0">All tools →</a></div>
+</aside>
+</section>` : ''}
+
 ${newsletter()}
-<section class="wrap sec" aria-labelledby="tools-h" style="padding-top:56px"><div class="sec-head"><div><h2 id="tools-h">Founder tools</h2><p class="meta" style="font-size:15px;margin-top:6px">Free, kept up to date by our editors, built for Canadian companies.</p></div><a class="more" href="/tools/">All tools →</a></div><div class="grid-4">${toolCards()}</div></section>
-${rows.map((r, ri) => `<section class="wrap sec" aria-label="${esc(r.s.label)}"><div class="sec-head rule"><h2>${esc(r.s.label)}</h2><a class="more" href="/section/${r.s.key}/">More →</a></div><div class="grid-3">${r.items.map((p, i) => card(p, ri + i)).join('')}</div></section>`).join('\n')}
+${topics[0] ? topicBlock(topics[0].sec, topics[0].items, false) : ''}
+${topics[1] ? topicBlock(topics[1].sec, topics[1].items, true) : ''}
+
+<section class="wrap sec" aria-labelledby="tools-h" style="padding-top:56px;padding-bottom:40px"><div class="sec-head"><div>${eyebrow('Free for founders')}<h2 id="tools-h" style="font-size:34px;margin-top:6px">Founder tools</h2><p class="meta" style="font-size:15px;margin-top:6px">Free, kept up to date by our editors, built for Canadian companies.</p></div><a class="more" href="/tools/">All tools →</a></div><div class="grid-4">${toolCards()}</div></section>
+
+${topics.slice(2).map((t, i) => topicBlock(t.sec, t.items, i % 2 === 0)).join('\n')}
+
+<section class="mag" aria-labelledby="mag-h"><div class="wrap mag-in">
+<div class="mag-cover">${magCover}</div>
+<div class="mag-copy">${eyebrow('Digital edition', true)}<h2 id="mag-h">The magazine</h2><span class="hs-rule" aria-hidden="true"></span>
+<p>Startup Growth Magazine is free to read: founder interviews, funding news and practical advice for Canada's startups and scaleups.</p>
+<ul><li><span class="mi" aria-hidden="true">✦</span><span><strong>Founder interviews</strong> with Canadian builders, investors and ecosystem leaders</span></li><li><span class="mi" aria-hidden="true">$</span><span><strong>Practical advice</strong> on funding, SR&amp;ED, hiring, AI and growth</span></li><li><span class="mi" aria-hidden="true">★</span><span><strong>Free to read</strong>, online or in the digital edition</span></li></ul>
+<div class="mag-btns"><a class="btn btn-red" href="${esc(C.links.latestIssue)}">Read the latest issue</a><a class="btn ab-btn-ghost" href="/subscription/">Subscribe free</a></div>
+</div></div></section>
+
+<section class="wrap explore" aria-labelledby="ex-h">
+<div class="topic-head">${eyebrow('Browse')}<h2 id="ex-h">Explore by topic</h2><p class="meta" style="font-size:16px;max-width:620px">Pick a subject and dive in: every topic is packed with interviews, guides and stories from Canada's startup scene.</p></div>
+<div class="ex-grid">${explore.map((x) => `<a class="ex-card" href="/section/${x.sec.key}/"><span class="ex-img">${x.latest ? thumbImg(x.latest, x.i) : ''}<span class="ex-arrow" aria-hidden="true">↗</span></span><span class="ex-count">${x.n} ${x.n === 1 ? 'story' : 'stories'}</span><span class="ex-name">${esc(x.sec.label)}</span><span class="ex-desc">${esc(x.sec.intro || '')}</span>${x.latest ? `<span class="ex-latest"><span>Latest</span>${esc(trunc(x.latest.title, 70))}</span>` : ''}</a>`).join('')}</div>
+</section>
+
 <div class="wrap promo-grid">
-<a class="promo paper" href="${esc(C.links.latestIssue)}"><span class="kicker">Digital edition</span><span class="t">Read the latest issue</span><p>The full magazine, page by page.</p><span class="more">Open the issue ↗</span></a>
 <a class="promo red" href="/section/awards/"><span class="kicker" style="color:#fff">Awards</span><span class="t">CanadianSME Startup Growth Awards 2026</span><p>Meet this year's winners, and nominate a company for 2027.</p><span style="font-weight:700;font-size:14px">See the winners →</span></a>
 <a class="promo ink" href="/podcast/"><span class="kicker" style="color:var(--red-on-dark)">Podcast</span><span class="t">Founders, in their own words</span><p>Conversations with Canadian builders and investors.</p><span style="font-weight:700;font-size:14px">Listen →</span></a>
+<a class="promo paper" href="/latest/"><span class="kicker">Archive</span><span class="t">Every story, newest first</span><p>Browse all ${posts.length} articles from Startup Growth.</p><span class="more">All stories →</span></a>
 </div>
 <section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Building something in Canada? Tell us.</h2><p>Founders pitch their story, raise or milestone to our editors. We read every one.</p></div><a class="btn btn-ink" href="${esc(C.links.shareYourStory)}">Share your story</a></div></section>`;
   out('/', layout({ title: C.siteName, description: 'News, funding and tools for Canadian founders, startups and scaleups.', url: '/', body,
@@ -295,40 +347,59 @@ ${rows.map((r, ri) => `<section class="wrap sec" aria-label="${esc(r.s.label)}">
 }
 
 /* ---------- articles ---------- */
+const ICON = {
+  linkedin: '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4z"/>',
+  x: '<path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.74H5.58z"/>',
+  facebook: '<path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.46A21 21 0 0 0 14.3 4.3c-2.28 0-3.8 1.39-3.8 3.94v2.26H8v3h2.5V21z"/>',
+  whatsapp: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/>',
+  mail: '<path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+};
+const svg = (k) => `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">${ICON[k]}</svg>`;
 const recent = posts.slice(0, 6);
 for (const p of posts) {
   const s = sectionOf(p);
   const text = String(p.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 500).toLowerCase();
   const showDek = p.excerpt && (p.isNew || !text.includes(p.excerpt.slice(0, 60).toLowerCase()));
-  const tool = (p.categories || []).includes('tax') ? TOOLS[2] : s && s.key === 'funding' ? TOOLS[0] : { href: '/tools/', name: 'Founder tools', desc: 'Funding, deadlines and calculators →' };
-  const related = posts.filter((q) => q.id !== p.id && s && sectionOf(q) === s).slice(0, 3);
-  const fill = related.length < 3 ? posts.filter((q) => q.id !== p.id && !related.includes(q)).slice(0, 3 - related.length) : [];
+  const related = posts.filter((q) => q.id !== p.id && s && sectionOf(q) === s).slice(0, 4);
+  const fill = related.length < 4 ? posts.filter((q) => q.id !== p.id && !related.includes(q)).slice(0, 4 - related.length) : [];
   const share = encodeURIComponent(SITE + p.path), st = encodeURIComponent(p.title);
+  const pc = primaryCat(p);
   const tagLinks = (p.tags || []).map((t) => tagBySlug[t]).filter(Boolean).map((t) => `<a href="/tag/${t.slug}/">${esc(t.name)}</a>`)
     .concat((p.categories || []).map((c) => catBySlug[c]).filter((c) => c && c.slug !== 'uncategorized').map((c) => `<a href="/category/${c.slug}/">${esc(c.name)}</a>`));
-  const fig = !p.image && p.graphic ? `<div class="a-figure">${p.graphic}</div>` : p.image ? `<figure class="a-figure"><img src="${esc(p.image.large || p.image.full)}" alt="${esc(p.image.alt || '')}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''} fetchpriority="high">${p.image.caption ? `<figcaption>${esc(p.image.caption)}</figcaption>` : ''}</figure>` : '';
-  const authorUrl = p.author && p.author.slug ? `/author/${p.author.slug}/` : null;
-  const body = `<article>
-<header class="a-head"><span class="kicker">${kickerOf(p)}</span><h1>${esc(p.title)}</h1>${showDek ? `<p class="dek">${esc(p.excerpt)}</p>` : ''}
-<div class="byline">${p.author ? (authorUrl && !p.isNew ? `<strong><a href="${authorUrl}">${esc(p.author.name)}</a></strong>` : `<strong>${esc(p.author.name)}</strong>`) : ''}<time datetime="${esc(p.date)}">${fmtDate(p.date)}</time><span>${mins(p)} min read</span></div></header>
-${fig}
-<div class="a-body">
-<div class="prose">${cleanHtml(p.html)}
-${tagLinks.length ? `<div class="tagline-row">${tagLinks.join('')}</div>` : ''}
-<div class="share"><span>Share:</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=${share}" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?url=${share}&amp;text=${st}" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/sharer/sharer.php?u=${share}" target="_blank" rel="noopener">Facebook</a><a href="mailto:?subject=${st}&amp;body=${share}">Email</a></div>
+  const fig = !p.image && p.graphic ? `<div class="ar-figure">${p.graphic}</div>` : p.image ? `<figure class="ar-figure"><img src="${esc(p.image.large || p.image.full)}" alt="${esc(p.image.alt || '')}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''} fetchpriority="high">${p.image.caption ? `<figcaption>${esc(p.image.caption)}</figcaption>` : ''}</figure>` : '';
+  const authorUrl = p.author && p.author.slug && !p.isNew ? `/author/${p.author.slug}/` : null;
+  const initials = p.author ? p.author.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() : 'SG';
+  const crumbLabel = s ? s.label : pc ? pc.name : 'Stories';
+  const crumbHref = s ? `/section/${s.key}/` : pc ? `/category/${pc.slug}/` : '/latest/';
+  const body = `<div class="wrap ar">
+<nav class="ar-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${crumbHref}">${esc(crumbLabel)}</a><span aria-hidden="true">/</span><span>${esc(trunc(p.title, 60))}</span></nav>
+<div class="ar-grid">
+<article class="ar-main">
+<header class="ar-head">
+<a class="ar-pill" href="${crumbHref}">${esc(crumbLabel)}</a>
+<h1>${esc(p.title)}</h1>
+<div class="ar-meta">
+<div class="ar-by"><span class="avatar ar-av" aria-hidden="true">${esc(initials)}</span><div><span class="ar-author">${p.author ? (authorUrl ? `<a href="${authorUrl}">${esc(p.author.name)}</a>` : esc(p.author.name)) : 'Startup Growth'}</span><span class="meta">Published <time datetime="${esc(p.date)}">${fmtDate(p.date)}</time> · ${mins(p)} min read</span></div></div>
+<div class="ar-share"><span>Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=${share}" target="_blank" rel="noopener" aria-label="Share on LinkedIn">${svg('linkedin')}</a><a href="https://twitter.com/intent/tweet?url=${share}&amp;text=${st}" target="_blank" rel="noopener" aria-label="Share on X">${svg('x')}</a><a href="https://www.facebook.com/sharer/sharer.php?u=${share}" target="_blank" rel="noopener" aria-label="Share on Facebook">${svg('facebook')}</a><a href="https://wa.me/?text=${st}%20${share}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">${svg('whatsapp')}</a><a href="mailto:?subject=${st}&amp;body=${share}" aria-label="Share by email">${svg('mail')}</a><button type="button" class="copy-link" data-url="${esc(SITE + p.path)}" aria-label="Copy link">${svg('link')}</button></div>
 </div>
-<aside class="a-side" aria-label="More">
-${p.keyPoints ? `<div class="box"><span class="lbl">Key points</span><ul>${p.keyPoints.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>` : ''}
-<a class="side-tool" href="${tool.href}"><span class="lbl">Tool</span><span class="t">${esc(tool.name)}</span><span class="x">${esc(tool.desc)}</span></a>
-<div class="box"><span class="lbl">Latest</span><ol class="mini">${recent.filter((q) => q.id !== p.id).slice(0, 5).map((q) => `<li><a href="${q.path}">${esc(q.title)}</a></li>`).join('')}</ol></div>
+</header>
+${fig}
+${showDek ? `<p class="ar-dek">${esc(p.excerpt)}</p>` : ''}
+${p.keyPoints ? `<div class="box ar-key"><span class="lbl">Key points</span><ul>${p.keyPoints.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>` : ''}
+<div class="prose ar-prose">${cleanHtml(p.html)}</div>
+${tagLinks.length ? `<div class="tagline-row">${tagLinks.join('')}</div>` : ''}
+${p.sources ? `<div class="small ar-sources"><strong>Sources</strong><br>${esc(p.sources)}</div>` : ''}
+${p.author ? `<div class="author-box"><span class="avatar" aria-hidden="true">${esc(initials)}</span><div style="display:flex;flex-direction:column;gap:2px"><span class="meta" style="font-size:12px;text-transform:uppercase;letter-spacing:.1em">Written by</span><span style="font-weight:700">${authorUrl ? `<a href="${authorUrl}">${esc(p.author.name)}</a>` : esc(p.author.name)}</span>${p.author.description ? `<span class="meta" style="font-size:14px">${esc(p.author.description)}</span>` : ''}</div></div>` : ''}
+</article>
+<aside class="ar-side" aria-label="More from Startup Growth">
+<div class="side-tools"><span class="lbl">Free founder tools</span><span class="meta" style="font-size:12px;margin-top:-6px">Built for Canadian rules and rates</span>${TOOLS.map((t) => `<a href="${t.href}"><span class="tool-mark" style="width:34px;height:34px;font-size:12px">${esc(t.mark)}</span><span><strong>${esc(t.name)}</strong><small>${esc(trunc(t.desc, 48))}</small></span><span aria-hidden="true">›</span></a>`).join('')}<a class="more" href="/tools/" style="padding:12px 0 0">All tools →</a></div>
+<div class="side-brief"><span class="t">Get the Founder Brief</span><p>Practical insight for Canadian founders, every Tuesday.</p><a class="btn btn-red" href="/subscription/">Subscribe free</a></div>
+<div class="side-latest"><span class="lbl">Latest</span>${recent.filter((q) => q.id !== p.id).slice(0, 4).map((q, i) => `<a href="${q.path}"><span class="tl-thumb sm">${thumbImg(q, i)}</span><span>${esc(trunc(q.title, 80))}</span></a>`).join('')}</div>
 </aside>
 </div>
-<footer class="wrap" style="max-width:1100px;padding-bottom:40px;display:flex;flex-direction:column;gap:24px">
-${p.sources ? `<div style="max-width:700px" class="small"><strong style="color:var(--ink);letter-spacing:.12em;text-transform:uppercase;font-size:12px">Sources</strong><br>${esc(p.sources)}</div>` : ''}
-${p.author ? `<div class="author-box"><span class="avatar" aria-hidden="true">${esc(p.author.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase())}</span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700">${esc(p.author.name)}</span>${p.author.description ? `<span class="meta" style="font-size:14px">${esc(p.author.description)}</span>` : ''}</div></div>` : ''}
-</footer>
-</article>
-<section class="next" aria-labelledby="next-h"><div class="wrap"><h2 id="next-h">Read next</h2><div class="grid-3">${related.concat(fill).map((q, i) => `<article class="card">${cover(q, i)}<div class="in"><span class="kicker">${esc(labelOf(q))}</span><h3><a href="${q.path}">${esc(q.title)}</a></h3></div></article>`).join('')}</div></div></section>
+</div>
+<section class="related" aria-labelledby="rel-h"><div class="wrap"><div class="topic-head">${eyebrow('Keep reading')}<h2 id="rel-h">Related stories</h2></div><div class="rel-grid">${related.concat(fill).map((q, i) => `<article class="rel-card"><a class="cover" href="${q.path}" tabindex="-1" aria-hidden="true">${thumbImg(q, i)}</a><div class="in"><span class="kicker">${esc(labelOf(q))}</span><h3><a href="${q.path}">${esc(q.title)}</a></h3></div></article>`).join('')}</div></div></section>
 ${newsletter(true)}`;
   out(p.path, layout({
     title: p.seoTitle ? p.seoTitle.replace(/\s*[-|–]\s*Startup Growth.*$/i, '') : p.title,

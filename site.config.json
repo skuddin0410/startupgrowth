@@ -30,7 +30,8 @@
         "capital",
         "finance",
         "tax"
-      ]
+      ],
+      "intro": "Raises, grants, tax credits and the investors backing Canadian startups."
     },
     {
       "key": "startups",
@@ -41,7 +42,8 @@
         "development",
         "marketplace",
         "manufacturing-startups"
-      ]
+      ],
+      "intro": "New companies, launches and the founders taking their first steps."
     },
     {
       "key": "scaleups",
@@ -54,7 +56,8 @@
         "sales",
         "marketing",
         "digital-marketing"
-      ]
+      ],
+      "intro": "Growth, sales, marketing and the lessons of scaling up."
     },
     {
       "key": "founders",
@@ -67,14 +70,16 @@
         "indigenous",
         "hiring",
         "recruitment"
-      ]
+      ],
+      "intro": "Leadership, hiring and the people building Canada's companies."
     },
     {
       "key": "interviews",
       "label": "Interviews",
       "categories": [
         "email-interview"
-      ]
+      ],
+      "intro": "In-depth conversations with founders and business leaders."
     },
     {
       "key": "tech",
@@ -85,7 +90,8 @@
         "innovation",
         "cybersecurity-for-small-businesses",
         "digital-transformation"
-      ]
+      ],
+      "intro": "AI, innovation and the technology changing how startups work."
     },
     {
       "key": "economy",
@@ -94,7 +100,8 @@
         "economy",
         "latest-news",
         "healthcare"
-      ]
+      ],
+      "intro": "The economic picture and policy shaping Canadian business."
     },
     {
       "key": "awards",
@@ -102,14 +109,16 @@
       "categories": [
         "awards-winner",
         "startup-growth-awards-2026"
-      ]
+      ],
+      "intro": "The CanadianSME Startup Growth Awards and their winners."
     },
     {
       "key": "podcast",
       "label": "Podcast",
       "categories": [
         "podcast"
-      ]
+      ],
+      "intro": "Conversations with Canadian builders and investors."
     }
   ],
   "navSections": [
@@ -143,5 +152,10 @@
     "until": "2026-12-03"
   },
   "toolsOwner": "Checked by [EDITOR NAME] · [DATE]",
-  "extraRedirects": []
+  "extraRedirects": [],
+  "homeTopics": [
+    "funding",
+    "tech",
+    "founders"
+  ]
 }
