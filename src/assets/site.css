@@ -42,6 +42,8 @@ p{margin:0}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
 .logo{display:flex;flex-direction:column;font-family:var(--head);font-weight:900;color:#fff;line-height:.92;font-size:22px;letter-spacing:-.01em}
 .logo:hover{color:#fff}
+.logo img{display:block;height:54px;width:auto}
+@media (max-width:860px){.logo img{height:46px}}
 .logo span{display:flex;align-items:center}
 .logo svg{width:.86em;height:.86em;margin:0 1px}
 .topbar-right{display:flex;align-items:center;gap:12px}

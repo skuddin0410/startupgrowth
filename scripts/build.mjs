@@ -94,7 +94,7 @@ const cover = (p, i, cls = '') => {
   return `<a class="cover ${cls}" href="${href}" tabindex="-1" aria-hidden="true"><span class="ph ${tone(i)}">${esc(word)}</span></a>`;
 };
 
-const LOGO = `<a class="logo" href="/" aria-label="Startup Growth home"><span>STARTUP</span><span>GR<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#D7262E"/><path d="M12 5.2l1.9 4.3 4.6.4-3.5 3 1.1 4.6L12 15.1l-4.1 2.4 1.1-4.6-3.5-3 4.6-.4z" fill="#fff"/></svg>WTH</span></a>`;
+const LOGO = `<a class="logo" href="/" aria-label="Startup Growth home"><img src="/assets/logo-white.png" alt="Startup Growth" width="115" height="44"></a>`;
 const ICON_SEARCH = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 const ICON_MENU = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 
@@ -121,7 +121,7 @@ function footer() {
   const soc = Object.entries(C.social || {}).filter(([, u]) => u && !u.startsWith('[')).map(([k, u]) => `<a href="${esc(u)}" rel="noopener">${esc({ linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook', x: 'X' }[k] || k)}</a>`).join('');
   return `<footer class="site-foot"><div class="wrap">
 <div class="foot-cols">
-<div style="display:flex;flex-direction:column;gap:12px"><span class="foot-brand">STARTUP<br>GROWTH</span><span style="font-size:14px;line-height:1.55">News, funding and tools for Canadian founders and the people who back them. Part of the CanadianSME family.</span></div>
+<div style="display:flex;flex-direction:column;gap:12px"><img src="/assets/logo-white.png" alt="Startup Growth" width="110" height="42" style="display:block"><span style="font-size:14px;line-height:1.55">News, funding and tools for Canadian founders and the people who back them. Part of the CanadianSME family.</span></div>
 <nav aria-label="Sections"><span class="h">Read</span>${sec}<a href="/latest/">All stories</a></nav>
 <nav aria-label="Founder tools"><span class="h">Founder tools</span><a href="/tools/funding-finder/">Funding Finder</a><a href="/tools/deadlines/">Founder Deadlines</a><a href="/tools/calculators/">SR&amp;ED and runway calculators</a><a href="/tools/checkers/">GST/HST and growth-incentive checkers</a><a href="/provinces/ontario/">Ontario hub</a></nav>
 <nav aria-label="Magazine"><span class="h">Magazine</span><a href="/about-us/">About us</a><a href="/our-authors/">Our authors</a><a href="/podcast/">Podcast</a><a href="/editorial-calender/">Editorial calendar</a><a href="/contact-us/">Contact</a>${soc}</nav>
