@@ -697,7 +697,7 @@ a.cover:hover img{transform:scale(1.03)}
 .pv-side a:hover{background:var(--paper)}
 .pv-side a.on{background:var(--red-soft);color:var(--red-text);font-weight:700}.pv-side a.on small{color:var(--red-text)}
 .pv-main{min-width:0;display:flex;flex-direction:column;gap:28px}
-.pv-hero{position:relative;border-radius:14px;overflow:hidden;color:#fff;padding:36px 32px 44px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;background:linear-gradient(90deg,rgba(17,17,20,.94) 0%,rgba(17,17,20,.78) 45%,rgba(17,17,20,.35) 100%),var(--bg,none) center/cover no-repeat,var(--ink)}
+.pv-hero{position:relative;border-radius:14px;overflow:hidden;color:#fff;padding:36px 32px 44px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;background:linear-gradient(90deg,rgba(17,17,20,.94) 0%,rgba(17,17,20,.78) 45%,rgba(17,17,20,.35) 100%);background-color:var(--ink);background-size:cover;background-position:center}
 .pv-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px 5px 5px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.06)}
 .pv-chip-ic{width:24px;height:24px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);font-size:9px}
 .pv-hero h1{font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.02em;display:flex;flex-direction:column;gap:6px}

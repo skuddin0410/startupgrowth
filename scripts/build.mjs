@@ -642,6 +642,7 @@ function pvSide(cur) {
 }
 const PV_FACT_ICON = ['%', '⛑', '$', '✎', '•', '•'];
 if (PROVINCES.length) {
+  for (const P of PROVINCES) if (P.region === 'North') P.kind = 'Territory';
   for (const P of PROVINCES) {
     const nm = P.name;
     const re = new RegExp('\\b' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
@@ -651,7 +652,7 @@ if (PROVINCES.length) {
     const fundingGroup = (P.groups || []).findIndex((g) => /funding/i.test(g.title));
     const body = `<div class="lst-crumbs"><div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/provinces/">Provinces</a><span aria-hidden="true">/</span><span>${esc(nm)}</span></nav></div></div>
 <div class="wrap pv">${pvSide(P.slug)}<div class="pv-main">
-<section class="pv-hero"${P.cityPhoto ? ` style="--bg:url('${esc(P.cityPhoto)}')"` : ''}>
+<section class="pv-hero"${P.cityPhoto ? ` style="background-image:linear-gradient(90deg,rgba(17,17,20,.94) 0%,rgba(17,17,20,.78) 45%,rgba(17,17,20,.35) 100%),url('${esc((P.cityPhoto.startsWith('/') ? BASE : '') + P.cityPhoto)}')"` : ''}>
 <span class="pv-chip">${pvIcon(P, 'pv-chip-ic')}${esc(P.kind)} guide · ${esc(P.code)}</span>
 <h1><span>Doing business in</span>${esc(nm)}</h1>
 <p class="pv-tag">${esc(P.tagline)}</p>
