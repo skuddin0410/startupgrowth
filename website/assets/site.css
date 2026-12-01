@@ -924,3 +924,11 @@ a.cover:hover img{transform:scale(1.03)}
 .tm-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 @media (max-width:900px){.pv-side{order:2}.pv-main{order:1}}
 @media (max-width:640px){.topbar-right .btn{white-space:nowrap;padding:10px 14px;font-size:14px}.topbar-right .tagline{display:none}}
+.mag-past{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15)}
+.mag-past .lbl{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.mag-past-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.mag-iss{display:flex;gap:10px;align-items:flex-start;color:#fff;font-size:13px;font-weight:600;line-height:1.3}
+.mag-iss img{flex:0 0 58px;width:58px;height:75px;object-fit:cover;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.mag-iss small{display:block;font-size:11px;font-weight:700;color:var(--red-on-dark);margin-bottom:3px}
+.mag-iss:hover span{text-decoration:underline}
+@media (max-width:760px){.mag-past-row{grid-template-columns:1fr}}
