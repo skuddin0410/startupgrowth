@@ -275,7 +275,6 @@ ${sl.background ? `<img class="hs-bg" src="${esc(sl.background)}" alt="" ${i ===
 <div class="hs-glow" aria-hidden="true"></div><img class="hs-mark" src="/assets/emblem.png" alt="" aria-hidden="true">${SKYLINE}
 <div class="wrap hs-inner">
 <div class="hs-copy">
-<img class="hs-logo" src="/assets/logo-white.png" alt="Startup Growth" width="146" height="56">
 <p class="hs-eyebrow">${(sl.eyebrow || []).map(esc).join('<span aria-hidden="true">|</span>')}</p>
 ${i === 0 ? '<h1' : '<h2'} class="hs-title">${head(sl.headline, sl.accent)}${i === 0 ? '</h1>' : '</h2>'}
 <span class="hs-rule" aria-hidden="true"></span>
