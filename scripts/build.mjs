@@ -21,6 +21,10 @@ const C = JSON.parse(await fs.readFile(path.join(ROOT, 'site.config.json'), 'utf
 const SITE = C.siteUrl.replace(/\/$/, '');
 const BUILD_DATE = new Date();
 const VERSION = BUILD_DATE.getTime().toString(36);
+// BASE_PATH: set when the site is served from a sub-folder (e.g. a GitHub Pages preview). Leave empty for the real domain.
+const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
+// PREVIEW=1: hide the build from search engines and show a preview banner.
+const PREVIEW = !!process.env.PREVIEW;
 
 const readJSON = async (p, fallback) => { try { return JSON.parse(await fs.readFile(path.join(ROOT, p), 'utf8')); } catch { return fallback; } };
 let posts = await readJSON('content/posts.json', null);
@@ -133,7 +137,8 @@ function layout({ title, description, url, image, type = 'website', active, body
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(trunc(description || C.tagline, 160))}">
 <link rel="canonical" href="${esc(canon)}">
-${noindex ? '<meta name="robots" content="noindex">' : ''}
+${noindex || PREVIEW ? '<meta name="robots" content="noindex">' : ''}
+<script>window.SG_BASE=${JSON.stringify(BASE)}</script>
 <meta property="og:site_name" content="${esc(C.siteName)}">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
@@ -150,6 +155,7 @@ ${published ? `<meta property="article:published_time" content="${esc(published)
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
+${PREVIEW ? '<div style="background:#FFE08A;color:#111114;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;text-align:center">Preview of the new startupgrowth.ca · articles copied from the current site · not yet live</div>' : ''}
 ${header(active)}
 <main id="main">
 ${body}
@@ -433,11 +439,11 @@ files.set('404.html', layout({ title: 'Page not found', description: 'Page not f
   body: `<section class="page-head"><div class="wrap"><h1>Page not found</h1><p>That page has moved or no longer exists. Try a search, or start from the latest stories.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px"><a class="btn btn-red" href="/search/">Search</a><a class="btn btn-line" href="/latest/">Latest stories</a></div></div></section><div class="wrap archive"><div class="list">${posts.slice(0, 5).map(rowItem).join('')}</div></div>` }));
 
 /* ---------- machine files ---------- */
-files.set('search-index.json', JSON.stringify(posts.map((p) => ({ t: p.title, e: trunc(p.excerpt, 200), c: labelOf(p), u: p.path, d: p.date, dl: fmtDate(p.date), i: p.image ? p.image.thumb : '' }))));
+files.set('search-index.json', JSON.stringify(posts.map((p) => ({ t: p.title, e: trunc(p.excerpt, 200), c: labelOf(p), u: BASE + p.path, d: p.date, dl: fmtDate(p.date), i: p.image ? (p.image.thumb.startsWith('/') ? BASE + p.image.thumb : p.image.thumb) : '' }))));
 const urls = [...files.keys()].filter((f) => f.endsWith('index.html') && !f.startsWith('search/')).map((f) => '/' + f.replace(/index\.html$/, ''));
 const lastmod = Object.fromEntries(posts.map((p) => [p.path, (p.modified || p.date).slice(0, 10)]));
 files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${esc(SITE + u)}</loc>${lastmod[u] ? `<lastmod>${lastmod[u]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
-files.set('robots.txt', `User-agent: *\nAllow: /\nDisallow: /search/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+files.set('robots.txt', PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /search/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const rssDate = (d) => new Date(d).toUTCString();
 files.set('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>${esc(C.siteName)}</title><link>${SITE}/</link><description>${esc(C.tagline)}</description><language>${C.language || 'en-CA'}</language>\n<atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n${posts.slice(0, 30).map((p) => `<item><title>${esc(p.title)}</title><link>${SITE}${p.path}</link><guid isPermaLink="true">${SITE}${p.path}</guid><pubDate>${rssDate(p.date)}</pubDate>${p.author ? `<dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">${esc(p.author.name)}</dc:creator>` : ''}<description>${esc(p.excerpt)}</description><content:encoded><![CDATA[${String(p.html).replace(/\]\]>/g, ']]&gt;').replace(/(src|href)="\//g, `$1="${SITE}/`)}]]></content:encoded></item>`).join('\n')}\n</channel></rss>\n`);
 files.set('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#111114"/><circle cx="32" cy="32" r="20" fill="#D7262E"/><path d="M32 18.5l3.6 8.2 8.9.8-6.7 5.8 2 8.7L32 37.4l-7.8 4.6 2-8.7-6.7-5.8 8.9-.8z" fill="#fff"/></svg>');
@@ -470,7 +476,11 @@ async function copyDir(src, dest) {
 }
 const assetCount = await copyDir(path.join(ROOT, 'src/assets'), path.join(DIST, 'assets'));
 const publicCount = await copyDir(path.join(ROOT, 'public'), DIST);
-for (const [rel, content] of files) {
+const withBase = (html) => !BASE ? html : html
+  .replace(/(\s(?:href|src|action)=")\/(?!\/)/g, `$1${BASE}/`)
+  .replace(/(\ssrcset=")([^"]*)"/g, (m, a, v) => a + v.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`) + '"');
+for (const [rel, raw] of files) {
+  const content = rel.endsWith('.html') ? withBase(raw) : raw;
   const f = path.join(DIST, rel);
   await fs.mkdir(path.dirname(f), { recursive: true });
   await fs.writeFile(f, content);

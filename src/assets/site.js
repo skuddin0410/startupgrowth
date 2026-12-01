@@ -55,7 +55,7 @@
           '<div class="body"><span class="kicker">' + esc(a.c) + '</span><h2><a href="' + esc(a.u) + '">' + esc(a.t) + '</a></h2><p>' + esc(a.e) + '</p><span class="meta">' + esc(a.dl) + '</span></div></article>';
       }).join('') || '<div class="empty">No articles match. Try fewer or different words.</div>';
     };
-    fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (data) {
+    fetch((window.SG_BASE || '') + '/search-index.json').then(function (r) { return r.json(); }).then(function (data) {
       index = data;
       var q0 = new URLSearchParams(location.search).get('q');
       if (q0) input.value = q0;

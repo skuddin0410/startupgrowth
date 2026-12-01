@@ -1,0 +1,74 @@
+# Copies all content from the current WordPress site (startupgrowth.ca), builds the new website,
+# publishes a preview at https://skuddin0410.github.io/startupgrowth/website/
+# and attaches the finished developer files (with every image) as a downloadable zip.
+#
+# Runs on every push to this branch, and on demand: Actions tab > "Build website" > Run workflow.
+name: Build website
+
+on:
+  push:
+    branches: [static-site]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-website
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Copy all content and images from WordPress
+        run: node scripts/import-wordpress.mjs
+
+      - name: Build the website (for startupgrowth.ca)
+        run: node scripts/build.mjs
+
+      - name: Package developer files
+        run: |
+          mkdir -p ../package
+          zip -qr ../package/startupgrowth-website.zip . -x ".git/*" "node_modules/*"
+          ls -la ../package
+
+      - name: Upload developer files
+        uses: actions/upload-artifact@v4
+        with:
+          name: startupgrowth-website-developer-files
+          path: ../package/startupgrowth-website.zip
+          retention-days: 90
+
+      - name: Save imported content to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content
+          git commit -m "Import content from startupgrowth.ca [skip ci]" || echo "No content changes"
+          git push || echo "Push skipped"
+
+      - name: Build the preview (served from a sub-folder, hidden from search engines)
+        run: |
+          # Preview links images to the current site to keep the repository small.
+          REMOTE_IMAGES=1 node scripts/import-wordpress.mjs
+          BASE_PATH=/startupgrowth/website PREVIEW=1 node scripts/build.mjs
+
+      - name: Publish the preview
+        run: |
+          git fetch origin main --depth 1
+          git worktree add ../pages origin/main
+          cd ../pages
+          git checkout -B main
+          rm -rf website
+          cp -r "$GITHUB_WORKSPACE/dist" website
+          git add -A website
+          git commit -m "Update website preview" || echo "No preview changes"
+          git push origin main

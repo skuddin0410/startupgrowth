@@ -41,7 +41,7 @@
       ff.innerHTML = list.map(function (p) {
         return '<article class="prog"><div class="top"><div><span class="by">' + esc(p.body) + '</span><h3>' + esc(p.name) + '</h3></div><div class="pills"><span class="pill dark">' + esc(p.typeLabel) + '</span><span class="pill">' + esc(p.useLabel) + '</span></div></div>' +
           '<p>' + esc(p.desc) + '</p><dl class="facts"><div><dt>How much</dt><dd>' + esc(p.amount) + '</dd></div><div><dt>Who can apply</dt><dd>' + esc(p.who) + '</dd></div><div><dt>Next deadline</dt><dd>' + esc(p.deadline) + '</dd></div></dl>' +
-          '<div class="foot"><span class="small">Source: ' + esc(p.source) + '</span><div class="seg">' + (p.guide ? '<a class="btn btn-line" href="' + esc(p.guide) + '">Our guide</a>' : '') + '<a class="btn btn-ink" href="' + esc(p.url) + '" target="_blank" rel="noopener">Official page ↗</a></div></div></article>';
+          '<div class="foot"><span class="small">Source: ' + esc(p.source) + '</span><div class="seg">' + (p.guide ? '<a class="btn btn-line" href="' + esc((window.SG_BASE || '') + p.guide) + '">Our guide</a>' : '') + '<a class="btn btn-ink" href="' + esc(p.url) + '" target="_blank" rel="noopener">Official page ↗</a></div></div></article>';
       }).join('') || '<div class="empty">No programs match these filters. Try another type, or get Funding Alerts by email.</div>';
     };
     var typeEl = $('#ff-type'), useEl = $('#ff-use');

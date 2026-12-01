@@ -30,6 +30,14 @@ Requires **Node.js 18 or newer**. No `npm install` needed: the scripts have no d
 - `/search/` (runs in the browser), `404.html`, `sitemap.xml`, `feed.xml` (RSS), `robots.txt`
 - Every page has its title, description, canonical URL, Open Graph/Twitter tags; articles also have NewsArticle structured data and keep their Yoast SEO titles and descriptions.
 
+## Automatic build on GitHub
+
+`.github/workflows/build-website.yml` runs on every push to the `static-site` branch (or manually from the
+Actions tab). It copies all content from startupgrowth.ca, builds the site, and:
+
+- publishes a **preview** (hidden from search engines) at https://skuddin0410.github.io/startupgrowth/website/
+- attaches the **finished developer files with every image** as a zip: Actions tab → latest "Build website" run → *Artifacts* → `startupgrowth-website-developer-files`. Inside, `dist/` is the website to upload.
+
 ## Launch checklist
 
 1. **Final content sync.** Just before switching, while WordPress is still live, re-run the import so nothing published in the meantime is lost:

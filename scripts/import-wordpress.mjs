@@ -28,7 +28,9 @@ const SOURCE_HOST = new URL(SOURCE).host;
 const API = SOURCE + '/wp-json/wp/v2';
 const CONTENT = path.join(ROOT, 'content');
 const PUBLIC = path.join(ROOT, 'public');
-const SKIP_IMAGES = process.argv.includes('--no-images');
+const SKIP_IMAGES = process.argv.includes('--no-images') || !!process.env.REMOTE_IMAGES;
+// REMOTE_IMAGES=1 keeps image addresses pointing at the old site (used for quick previews only).
+const REMOTE_IMAGES = !!process.env.REMOTE_IMAGES;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -78,7 +80,7 @@ function collectImages(html) {
 // Point links and images at the new site: same paths, no domain.
 function localize(html) {
   let out = String(html || '');
-  out = out.replace(UPLOAD_RE, (_, p) => p);
+  out = out.replace(UPLOAD_RE, (_, p) => (REMOTE_IMAGES ? SOURCE + p : p));
   const linkRe = new RegExp('href="https?://(?:www\\.)?' + SOURCE_HOST.replace(/^www\./, '').replace(/\./g, '\\.') + '(/[^"]*)?"', 'gi');
   out = out.replace(linkRe, (_, p) => 'href="' + (p || '/') + '"');
   // Strip things that only make sense inside WordPress.
