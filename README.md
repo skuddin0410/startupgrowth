@@ -83,7 +83,7 @@ Articles live in `content/posts.json`. The simplest options, in order:
 
 ## Notes
 
-- Fonts (Archivo, Inter) are self-hosted under SIL Open Font License; licences are in `src/assets/fonts/`.
+- Fonts (Plus Jakarta Sans, Inter) are self-hosted under SIL Open Font License; licences are in `src/assets/fonts/`.
 - Embedded podcasts (Simplecast), YouTube and LinkedIn images inside articles still load from those services.
 - The three new articles (`canada-growth-incentive-explained`, `sred-just-doubled`, `early-stage-money-is-drying-up`) are dated November 30, 2026. Set `"includeNewArticles": false` in `site.config.json` to leave them out.
 - Budget 2026 measures (Canada Growth Incentive, SR&ED expansion) are proposals until legislated; the site labels them as such.
