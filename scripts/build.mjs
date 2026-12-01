@@ -328,8 +328,71 @@ for (const a of Object.values(authors)) archive({ base: `/author/${a.slug}/`, ti
 const pageHead = (title, intro, crumb) => `<section class="page-head"><div class="wrap">${crumb ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>${esc(crumb)}</span></nav>` : ''}<h1>${esc(title)}</h1>${intro ? `<p>${esc(intro)}</p>` : ''}</div></section>`;
 const imported = Object.fromEntries(pages.map((p) => [p.slug, p]));
 const prosePage = (p, extra = '') => `<div class="a-body" style="padding-top:40px"><div class="prose">${cleanHtml(p ? p.html : '')}${extra}</div></div>`;
+// About us: designed page built from content/about.json (text copied from the old WordPress page).
+const about = await readJSON('content/about.json', null);
+// Find an image's address as it appears in the imported pages (local path, or the old site when previewing).
+const allPageHtml = pages.map((p) => p.html).join(' ');
+const imgUrl = (rel) => {
+  const re = new RegExp('(?:https?://[^"\'\\s,]*)?' + rel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const m = allPageHtml.match(re);
+  return m ? m[0] : rel;
+};
+if (about) {
+  const a = about;
+  const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+  const body = `
+<section class="ab-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>About us</span></nav>
+<span class="kicker" style="color:var(--red-on-dark)">About Startup Growth</span>
+<h1>${esc(a.headline)}</h1>
+<p class="ab-intro">${esc(a.intro)}</p>
+<ul class="ab-channels" aria-label="Where you'll find us">${a.channels.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+<div class="ab-ctas"><a class="btn btn-red" href="/subscription/">Subscribe free</a><a class="btn ab-btn-ghost" href="${esc(C.links.shareYourStory)}">Share your story</a></div>
+</div></section>
+
+<section class="wrap ab-what" aria-labelledby="ab-what-h">
+<div class="ab-what-text"><span class="kicker">Who we are</span><h2 id="ab-what-h">${esc(a.what.heading)}</h2>${a.what.paragraphs.map((t, i) => `<p${i === 0 ? ' class="ab-lead"' : ''}>${esc(t)}</p>`).join('')}
+<p class="ab-family">Part of the <strong>CanadianSME</strong> family of publications.</p></div>
+<figure class="ab-what-img"><img src="${esc(imgUrl(a.what.image))}" alt="Startup Growth Magazine" loading="lazy"></figure>
+</section>
+
+<section class="band" aria-labelledby="ab-aud-h"><div class="wrap ab-sec">
+<div class="sec-head"><div><span class="kicker">Our readers</span><h2 id="ab-aud-h">${esc(a.audience.heading)}</h2></div></div>
+<div class="ab-aud">${a.audience.items.map(([t, d], i) => `<div class="ab-aud-card"><h3>${esc(t.replace(/^The /, ''))}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+</div></section>
+
+<section class="wrap ab-why" aria-labelledby="ab-why-h">
+<div class="ab-why-quote"><span class="kicker">${esc(a.why.heading)}</span><blockquote id="ab-why-h">${esc(a.why.quote)}</blockquote></div>
+<div class="ab-why-text">${a.why.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
+</section>
+
+<section class="band-ink" aria-labelledby="ab-offer-h"><div class="wrap ab-sec">
+<div><span class="kicker" style="color:var(--red-on-dark)">For founders</span><h2 id="ab-offer-h" style="font-size:36px;margin-top:6px">${esc(a.offer.heading)}</h2></div>
+<div class="ab-offer">${a.offer.items.map(([t, d], i) => `<div class="ab-offer-item"><span class="ab-num" aria-hidden="true">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}
+<a class="ab-offer-item ab-offer-cta" href="/tools/"><h3>Founder tools</h3><p>Funding Finder, deadlines, SR&amp;ED and runway calculators, free for every founder.</p><span class="more" style="color:#fff">Open the tools →</span></a></div>
+</div></section>
+
+<section class="wrap ab-letter" aria-labelledby="ab-letter-h">
+<figure class="ab-letter-photo"><img src="${esc(imgUrl(a.letter.image))}" alt="${esc(a.letter.name)}" loading="lazy"><figcaption><strong>${esc(a.letter.name)}</strong><span>${esc(a.letter.role)}</span></figcaption></figure>
+<div class="ab-letter-text"><span class="kicker">From the editor</span><h2 id="ab-letter-h">${esc(a.letter.heading)}</h2>
+${a.letter.paragraphs.map((t, i) => `<p${i === 0 ? ' class="ab-dear"' : ''}>${esc(t)}</p>`).join('')}
+<p class="ab-sign">${esc(a.letter.signoff)}<br><strong>${esc(a.letter.name)}</strong><br><span>${esc(a.letter.role)}</span></p></div>
+</section>
+
+<section class="band" aria-labelledby="ab-team-h"><div class="wrap ab-sec">
+<div class="sec-head"><div><span class="kicker">The people behind the magazine</span><h2 id="ab-team-h">Meet the team</h2></div><a class="more" href="/our-authors/">Our authors →</a></div>
+<div class="ab-team">${a.team.map((m) => `<div class="ab-member"><div class="ab-photo">${m.image ? `<img src="${esc(imgUrl(m.image))}" alt="${esc(m.name)}" loading="lazy">` : `<span class="avatar">${esc(initials(m.name))}</span>`}</div><h3>${esc(m.name)}</h3><span>${esc(m.role)}</span></div>`).join('')}</div>
+</div></section>
+
+${newsletter()}
+<section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Building something in Canada? Tell us.</h2><p>Founders pitch their story, raise or milestone to our editors. We read every one.</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ink" href="${esc(C.links.shareYourStory)}">Share your story</a><a class="btn btn-line" href="/contact-us/">Contact us</a></div></div></section>`;
+  out('/about-us/', layout({ title: 'About us', description: a.intro, url: '/about-us/', body,
+    jsonld: { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Startup Growth Magazine', url: SITE + '/about-us/', publisher: { '@type': 'Organization', name: C.siteName, url: SITE + '/' } } }));
+}
+
 for (const p of pages) {
   if (['podcast', 'subscription', 'our-authors'].includes(p.slug)) continue;
+  if (p.slug === 'about-us' && about) continue;
   out(p.path, layout({ title: p.title, description: p.seoDescription || p.excerpt, url: p.path, body: pageHead(p.title, '', null) + prosePage(p) }));
 }
 {

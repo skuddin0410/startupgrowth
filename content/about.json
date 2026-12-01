@@ -1,0 +1,68 @@
+{
+  "_note": "Text for the About us page (/about-us/), taken from the old WordPress About page. Edit here and rebuild. Image paths are the old WordPress upload paths.",
+  "title": "About us",
+  "headline": "Canada's magazine for founders, startups and scaleups",
+  "intro": "Startup Growth Magazine is a digital-first publication for founders, innovators and growth-driven business leaders, built on the foundation and credibility of CanadianSME Small Business Magazine.",
+  "channels": ["Magazine", "Podcast", "Live events", "Newsletter"],
+  "what": {
+    "heading": "What is Startup Growth Magazine?",
+    "image": "/wp-content/uploads/2026/03/What-is-Startup-Growth-Magazine.jpg",
+    "paragraphs": [
+      "Startup Growth Magazine is a dynamic, digital-first publication dedicated to founders, innovators, and growth-driven business leaders. Building on the strong foundation and credibility of CanadianSME Small Business Magazine, Startup Growth Magazine focuses specifically on the startup ecosystem — from ideation and validation to rapid scaling and market expansion.",
+      "More than just a magazine, it is a strategic platform designed to guide entrepreneurs through every stage of growth. Whether you are refining your MVP, preparing for your first funding round, or expanding internationally, we provide the insights, connections, and resources needed to navigate the fast-paced startup landscape.",
+      "We are here to amplify breakthrough ideas, connect founders with opportunity, and celebrate the bold thinkers who are building tomorrow’s most impactful companies."
+    ]
+  },
+  "audience": {
+    "heading": "Who we're for",
+    "items": [
+      ["The Aspiring Entrepreneur", "Innovators with a powerful idea who need guidance on validation, business models, and building their first roadmap."],
+      ["The Early-Stage Startup", "Founders working toward product-market fit, traction, and their first funding round."],
+      ["The Scaling Company", "Growth-stage startups focused on team building, operational efficiency, customer acquisition, and market expansion."],
+      ["The Tech Innovator", "Builders leveraging AI, SaaS, fintech, healthtech, cleantech, and emerging technologies to disrupt industries."],
+      ["The Investor & Ecosystem Leader", "Venture capitalists, angel investors, incubators, and advisors shaping the startup ecosystem and supporting high-potential founders."]
+    ]
+  },
+  "why": {
+    "heading": "Why startups matter",
+    "quote": "When startups succeed, industries evolve, communities thrive, and new possibilities emerge for the next generation of entrepreneurs.",
+    "paragraphs": [
+      "Startups are the engines of innovation and economic transformation. They introduce disruptive technologies, create high-value jobs, and accelerate industry evolution. Across Canada, the startup ecosystem contributes billions to economic growth and positions the country as a competitive force in global markets.",
+      "Yet startups face significant challenges — access to capital, scaling sustainably, talent acquisition, regulatory complexity, and intense competition. The path from idea to impact requires not only ambition but also the right ecosystem of support.",
+      "By empowering founders with knowledge, visibility, and access to opportunity, we can strengthen Canada’s innovation landscape and accelerate the growth of high-impact companies."
+    ]
+  },
+  "offer": {
+    "heading": "What we do for founders",
+    "items": [
+      ["Tools and resources", "Actionable content on fundraising, product development, customer acquisition, scaling strategies, leadership, and emerging technologies."],
+      ["Visibility and reach", "Exposure across our website, social media, digital publications, newsletters, podcasts, and live events, connecting startups with a broad entrepreneurial audience."],
+      ["Networking and ecosystem access", "Meaningful connections between founders, mentors, investors, accelerators, and industry leaders."],
+      ["Access to capital and opportunities", "Funding sources, grants, venture capital insights, partnerships, and expansion opportunities, nationally and globally."],
+      ["Inspiration and founder stories", "Authentic stories of resilience, pivots, breakthroughs, and scale, so entrepreneurs stay bold, adaptive, and growth-focused."]
+    ]
+  },
+  "letter": {
+    "heading": "A letter from our Editorial Director",
+    "image": "/wp-content/uploads/2026/04/IMG-20260310-WA0028.jpg",
+    "paragraphs": [
+      "Dear Readers,",
+      "Welcome to the inaugural edition of Startup Growth Magazine — a publication created to spotlight bold ideas, ambitious founders, and the relentless pursuit of growth.",
+      "We are living in an era where startups are redefining industries, challenging traditional models, and building the future in real time. From early-stage innovators to scale-up success stories, entrepreneurs are driving economic transformation across Canada and beyond. Yet, the startup journey is never simple. It demands resilience, adaptability, access to capital, strong networks, and the courage to take calculated risks.",
+      "Startup Growth Magazine was built to support that journey.",
+      "Inside these pages, you’ll discover expert insights, actionable strategies, and powerful founder stories covering everything from fundraising and product-market fit to scaling operations, leadership, marketing, and emerging technologies. We’ll highlight the innovators disrupting industries, unpack the lessons behind their growth, and provide the practical tools you need to move from idea to execution — and from traction to scale.",
+      "But this magazine is more than content. It’s a growing ecosystem.",
+      "Through our publication, podcast conversations, and live events, we aim to connect founders, investors, mentors, and ecosystem leaders into one powerful community focused on sustainable and scalable growth.",
+      "Thank you for being part of this journey. Together, we will build companies that shape industries, strengthen communities, and define the future of entrepreneurship."
+    ],
+    "signoff": "Sincerely,",
+    "name": "Tehmina A Chaudhry",
+    "role": "Editorial Director – Startup Growth Magazine"
+  },
+  "team": [
+    { "name": "SK Uddin", "role": "Founder", "image": "/wp-content/uploads/2026/03/image-2.png" },
+    { "name": "Tehmina A Chaudhry", "role": "Editorial Director", "image": "/wp-content/uploads/2026/04/cropped-IMG-20260310-WA0028.jpg" },
+    { "name": "Hammad Siddiqui", "role": "Executive Director", "image": "/wp-content/uploads/2026/03/cropped-Hammad-headshot-1.jpg" },
+    { "name": "Raoof Uddin Shaik", "role": "Admin Manager", "image": "/wp-content/uploads/2026/04/1772909774338.jpg" }
+  ]
+}
