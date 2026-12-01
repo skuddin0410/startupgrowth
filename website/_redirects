@@ -7,6 +7,8 @@
 /wp-login.php  /  301
 /xmlrpc.php  /  301
 /category/:slug/feed/  /feed.xml  301
+/contact/  /contact-us/  301
+/our-authors/page/:n/  /our-authors/  301
 /sitemap_index.xml  /sitemap.xml  301
 /post-sitemap.xml  /sitemap.xml  301
 /wp-sitemap.xml  /sitemap.xml  301

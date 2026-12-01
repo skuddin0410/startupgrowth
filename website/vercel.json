@@ -33,6 +33,16 @@
       "permanent": true
     },
     {
+      "source": "/contact",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/our-authors/page/:n",
+      "destination": "/our-authors/",
+      "permanent": true
+    },
+    {
       "source": "/sitemap_index.xml",
       "destination": "/sitemap.xml",
       "permanent": true

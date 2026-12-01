@@ -123,3 +123,17 @@
     });
   });
 })();
+
+(function () {
+  document.querySelectorAll('.pd-vid').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.yt) + '?autoplay=1&rel=0';
+      f.title = 'Startup Growth Podcast video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      f.className = 'pd-frame';
+      b.replaceWith(f);
+    });
+  });
+})();
