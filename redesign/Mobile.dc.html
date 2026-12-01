@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Startup Growth — mobile homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111114;text-decoration:none}
+a:hover{color:#D7262E}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 2500px; font-family: 'Inter', system-ui, sans-serif; color: #111114; background: #FFFFFF">
+<header style="background: #111114; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" aria-label="Startup Growth home" style="display: flex; flex-direction: column; font-family: 'Archivo', sans-serif; font-weight: 900; color: #FFFFFF; line-height: 0.92; font-size: 18px">
+<span>STARTUP</span>
+<span style="display: flex; align-items: center">GR<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 15px; height: 15px; margin: 0 1px"><circle cx="12" cy="12" r="11" fill="#D7262E"></circle><path d="M12 5.2l1.9 4.3 4.6.4-3.5 3 1.1 4.6L12 15.1l-4.1 2.4 1.1-4.6-3.5-3 4.6-.4z" fill="#FFFFFF"></path></svg>WTH</span>
+</a>
+<div style="display: flex; gap: 8px; align-items: center">
+<a href="#newsletter" style="background: #D7262E; color: #FFFFFF; font-weight: 700; font-size: 13px; padding: 10px 14px; border-radius: 6px">Subscribe</a>
+<button type="button" aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 6px; border: 1px solid #3A3A42; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</div>
+</header>
+<nav aria-label="Sections" style="display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; border-bottom: 1px solid #E4E1DB">
+<a href="Tools.dc.html" style="flex: 0 0 auto; padding: 10px 14px; border-radius: 999px; background: #111114; color: #FFFFFF; font-size: 14px; font-weight: 700">Tools</a>
+<a href="FundingFinder.dc.html" style="flex: 0 0 auto; padding: 10px 14px; border-radius: 999px; border: 1px solid #CFCAC1; font-size: 14px; font-weight: 600">Funding</a>
+<a href="#" style="flex: 0 0 auto; padding: 10px 14px; border-radius: 999px; border: 1px solid #CFCAC1; font-size: 14px; font-weight: 600">Startups</a>
+<a href="#" style="flex: 0 0 auto; padding: 10px 14px; border-radius: 999px; border: 1px solid #CFCAC1; font-size: 14px; font-weight: 600">Founders</a>
+<a href="#" style="flex: 0 0 auto; padding: 10px 14px; border-radius: 999px; border: 1px solid #CFCAC1; font-size: 14px; font-weight: 600">AI &amp; Tech</a>
+<a href="ProvinceHub.dc.html" style="flex: 0 0 auto; padding: 10px 14px; border-radius: 999px; border: 1px solid #CFCAC1; font-size: 14px; font-weight: 600">Provinces</a>
+</nav>
+<a href="Deadlines.dc.html" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; background: #FBE9EA; font-size: 14px; line-height: 1.4">
+<span style="flex: 0 0 auto; background: #D7262E; color: #FFFFFF; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; padding: 4px 6px; border-radius: 4px">DEC 3</span>
+<span style="font-weight: 600">Canada Summer Jobs 2027 applications close. All deadlines →</span>
+</a>
+
+<main style="padding: 20px 16px; display: flex; flex-direction: column; gap: 24px">
+<article style="display: flex; flex-direction: column; gap: 10px">
+<a href="ArticleGrowthIncentive.dc.html" style="display: block"><dc-import name="VisualGrowthIncentive" radius="6px" hint-size="100%,200px"></dc-import></a>
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #B01C23">Budget 2026 · Explainer</span>
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; line-height: 1.08; font-weight: 800"><a href="ArticleGrowthIncentive.dc.html">The $15 million question: what Canada's new Growth Incentive means for founders</a></h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3D3D44">Who qualifies, when it starts, and what to ask your accountant before your next raise.</p>
+<span style="font-size: 13px; color: #55555C">November 30, 2026 · 7 min read</span>
+</article>
+<sc-for list="{{seconds}}" as="s" hint-placeholder-count="2">
+<article style="display: flex; gap: 14px; padding-top: 18px; border-top: 1px solid #E4E1DB">
+<div style="flex: 0 0 96px; height: 96px; border-radius: 6px; background: {{s.bg}}; color: #FFFFFF; display: flex; align-items: flex-end; padding: 8px; box-sizing: border-box"><span style="font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 900">{{s.big}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #B01C23">{{s.kicker}}</span>
+<a href="{{s.href}}" style="font-family: 'Archivo', sans-serif; font-size: 18px; line-height: 1.2; font-weight: 800">{{s.title}}</a>
+</div>
+</article>
+</sc-for>
+
+<section id="newsletter" aria-labelledby="m-nl" style="margin: 0 -16px; background: #111114; color: #FFFFFF; padding: 28px 16px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #FF6B70">Free · every Tuesday</span>
+<h2 id="m-nl" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">The Founder Brief</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFCFD5">Raises, funding calls and deadlines in a five-minute read.</p>
+<label for="m-email" style="font-size: 14px; font-weight: 600">Work email</label>
+<input id="m-email" type="email" placeholder="you@company.ca" style="height: 50px; border-radius: 6px; border: 1px solid #3A3A42; background: #1C1C21; color: #FFFFFF; padding: 0 14px; font-size: 16px; font-family: inherit">
+<button type="button" style="height: 50px; border-radius: 6px; border: none; background: #D7262E; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700">Subscribe</button>
+</section>
+
+<section aria-labelledby="m-tools" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="m-tools" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 800">Founder tools</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="4">
+<a href="{{t.href}}" style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid #E4E1DB; border-radius: 8px">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #111114; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 14px">{{t.mark}}</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2">{{t.name}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="m-latest" style="display: flex; flex-direction: column">
+<h2 id="m-latest" style="margin: 0 0 6px; font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 800">Latest</h2>
+<sc-for list="{{latest}}" as="l" hint-placeholder-count="6">
+<a href="#" style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid #E4E1DB">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #B01C23">{{l.cat}} · {{l.date}}</span>
+<span style="font-size: 16px; font-weight: 700; line-height: 1.3">{{l.title}}</span>
+</a>
+</sc-for>
+</section>
+
+<a href="#" style="display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 8px; background: #D7262E; color: #FFFFFF">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase">Awards</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 20px; font-weight: 800">Startup Growth Awards 2026 winners →</span>
+</a>
+</main>
+<footer style="background: #111114; color: #B9B9C0; padding: 28px 16px; display: flex; flex-direction: column; gap: 14px; font-size: 14px">
+<span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 18px; color: #FFFFFF">STARTUP GROWTH</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 18px"><a href="#" style="color: #B9B9C0">About</a><a href="#" style="color: #B9B9C0">Share your story</a><a href="#" style="color: #B9B9C0">Privacy</a><a href="#" style="color: #B9B9C0">Contact</a><a href="#" style="color: #B9B9C0">Français</a></div>
+<span style="font-size: 12px">© 2026 Startup Growth Magazine</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      seconds: [
+        { href: 'ArticleSRED.dc.html', big: '$6M', bg: '#111114', kicker: 'Tax & SR&ED', title: 'SR&ED just doubled. Here is how much more you could get back' },
+        { href: 'ArticleVCCrunch.dc.html', big: '−40%', bg: '#D7262E', kicker: 'Funding', title: 'Early-stage money is drying up. What founders are doing about it' }
+      ],
+      tools: [
+        { href: 'FundingFinder.dc.html', mark: '$', name: 'Funding Finder' },
+        { href: 'Deadlines.dc.html', mark: '31', name: 'Founder Deadlines' },
+        { href: 'Calculators.dc.html', mark: '%', name: 'SR&ED & runway' },
+        { href: 'Checkers.dc.html', mark: '✓', name: 'Checkers' }
+      ],
+      latest: [
+        { date: 'Nov 17', cat: 'AI & Tech', title: 'Where Canada Stands in AI Adoption' },
+        { date: 'Nov 17', cat: 'Funding', title: "Canada's Biggest Startup Deals of 2026: What Made Investors Say Yes" },
+        { date: 'Nov 17', cat: 'Growth', title: 'Canada Is About to Transfer $2 Trillion in Business Wealth' },
+        { date: 'Nov 11', cat: 'Opinion', title: "We're in a real crisis when the 'entrepreneurial class' believes handouts from government are the win" },
+        { date: 'Nov 6', cat: 'Founders', title: 'Why Startups Really Fail: The Warning Signs Investors Look For' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

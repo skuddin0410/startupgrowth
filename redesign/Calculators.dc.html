@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Startup Growth — SR&amp;ED and runway calculators</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111114;text-decoration:none}
+a:hover{color:#D7262E}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111114; background: #FFFFFF">
+<dc-import name="SiteHeader" active="Tax" hint-size="100%,124px"></dc-import>
+<main>
+<section aria-label="Introduction" style="background: #111114; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 44px; display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #B9B9C0; display: flex; gap: 8px"><a href="Tools.dc.html" style="color: #B9B9C0">Founder tools</a><span aria-hidden="true">/</span><span>Calculators</span></nav>
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 52px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em">SR&amp;ED and runway calculators</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #CFCFD5; max-width: 740px">Two numbers every founder should know: how much R&amp;D money could come back, and how long your cash will last.</p>
+<span style="font-size: 13px; color: #FF6B70; font-weight: 600">Rates checked by [EDITOR NAME] · [DATE]</span>
+</div>
+</section>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 28px; align-items: start">
+<section aria-labelledby="sred-h" style="border: 1px solid #E4E1DB; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="sred-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">SR&amp;ED credit estimator</h2>
+<span style="font-size: 15px; line-height: 1.5; color: #3D3D44">Federal credit only. Your province may add its own on top.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="sred-amt" style="font-size: 14px; font-weight: 700">Qualifying SR&amp;ED spending this year ($)</label>
+<input id="sred-amt" type="number" min="0" step="1000" value="{{spend}}" onInput="{{setSpend}}" style="height: 50px; padding: 0 14px; border-radius: 6px; border: 1px solid #CFCAC1; font-size: 17px; font-family: inherit">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="sred-type" style="font-size: 14px; font-weight: 700">Your company</span>
+<div role="group" aria-labelledby="sred-type" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{setCcpc}}" aria-pressed="{{ccpcOn}}" style="min-height: 44px; padding: 0 16px; border-radius: 6px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid #111114; background: {{ccpcBg}}; color: {{ccpcFg}}">Canadian-controlled private (CCPC)</button>
+<button type="button" onClick="{{setOther}}" aria-pressed="{{otherOn}}" style="min-height: 44px; padding: 0 16px; border-radius: 6px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid #111114; background: {{otherBg}}; color: {{otherFg}}">Other corporation</button>
+</div>
+</div>
+<div style="background: #111114; color: #FFFFFF; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; color: #CFCFD5">Estimated federal credit</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 48px; font-weight: 900; line-height: 1">{{total}}</span>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; font-size: 14px">
+<div><dt style="color: #CFCFD5">Enhanced 35%, refundable</dt><dd style="margin: 2px 0 0; font-weight: 700; font-size: 18px">{{enh}}</dd></div>
+<div><dt style="color: #CFCFD5">Basic 15%</dt><dd style="margin: 2px 0 0; font-weight: 700; font-size: 18px">{{basic}}</dd></div>
+</dl>
+<span style="font-size: 13px; line-height: 1.5; color: #CFCFD5">{{sredNote}}</span>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #55555C">Assumes the full $6M expenditure limit, which shrinks when prior-year taxable capital is between $15M and $75M, and is shared by associated companies. Eligible Canadian public corporations can also earn the enhanced rate. Estimate only.</p>
+</section>
+
+<section id="runway" aria-labelledby="run-h" style="border: 1px solid #E4E1DB; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="run-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">Runway calculator</h2>
+<span style="font-size: 15px; line-height: 1.5; color: #3D3D44">Most rounds take six months or more to close. Start before you need to.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="rw-cash" style="font-size: 14px; font-weight: 700">Cash in the bank ($)</label>
+<input id="rw-cash" type="number" min="0" step="1000" value="{{cash}}" onInput="{{setCash}}" style="height: 50px; padding: 0 12px; border-radius: 6px; border: 1px solid #CFCAC1; font-size: 17px; font-family: inherit; min-width: 0">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="rw-exp" style="font-size: 14px; font-weight: 700">Monthly expenses ($)</label>
+<input id="rw-exp" type="number" min="0" step="1000" value="{{exp}}" onInput="{{setExp}}" style="height: 50px; padding: 0 12px; border-radius: 6px; border: 1px solid #CFCAC1; font-size: 17px; font-family: inherit; min-width: 0">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="rw-rev" style="font-size: 14px; font-weight: 700">Monthly revenue ($)</label>
+<input id="rw-rev" type="number" min="0" step="1000" value="{{rev}}" onInput="{{setRev}}" style="height: 50px; padding: 0 12px; border-radius: 6px; border: 1px solid #CFCAC1; font-size: 17px; font-family: inherit; min-width: 0">
+</div>
+</div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" checked="{{addSred}}" onChange="{{toggleSred}}" style="width: 20px; height: 20px; accent-color: #D7262E">Add my SR&amp;ED refund from the estimator ({{enh}})</label>
+<div style="background: #F6F4F0; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px">
+<div><dt style="font-size: 13px; font-weight: 700; color: #55555C">Net burn / month</dt><dd style="margin: 4px 0 0; font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 800">{{burn}}</dd></div>
+<div><dt style="font-size: 13px; font-weight: 700; color: #55555C">Runway</dt><dd style="margin: 4px 0 0; font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 800; color: {{runColor}}">{{runway}}</dd></div>
+<div><dt style="font-size: 13px; font-weight: 700; color: #55555C">Cash runs out</dt><dd style="margin: 4px 0 0; font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 800">{{outDate}}</dd></div>
+</dl>
+<div style="border-top: 1px solid #E4E1DB; padding-top: 14px; font-size: 15px; line-height: 1.5"><strong>Start fundraising by {{raiseBy}}.</strong> {{advice}}</div>
+</div>
+</section>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px 64px">
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #55555C">General guidance, not tax or financial advice. SR&amp;ED rates from the Income Tax Act as amended by Bill C-15 (royal assent March 26, 2026). <a href="ArticleSRED.dc.html" style="color: #8E1A20; font-weight: 700">Read our SR&amp;ED explainer →</a></p>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { spend: '800000', ccpc: true, cash: '1200000', exp: '140000', rev: '35000', addSred: true };
+  }
+  renderVals() {
+    const s = this.state;
+    const cad = (n) => '$' + Math.round(isFinite(n) ? n : 0).toLocaleString('en-CA');
+    const spend = Math.max(0, parseFloat(s.spend) || 0);
+    const LIMIT = 6000000;
+    const enh = s.ccpc ? Math.min(spend, LIMIT) * 0.35 : 0;
+    const basic = s.ccpc ? Math.max(0, spend - LIMIT) * 0.15 : spend * 0.15;
+    const sel = (on) => on ? { bg: '#111114', fg: '#FFFFFF' } : { bg: '#FFFFFF', fg: '#111114' };
+    const a = sel(s.ccpc), b = sel(!s.ccpc);
+    const cash = Math.max(0, parseFloat(s.cash) || 0) + (s.addSred ? enh : 0);
+    const burn = (parseFloat(s.exp) || 0) - (parseFloat(s.rev) || 0);
+    const months = burn > 0 ? cash / burn : Infinity;
+    const fmtDate = (m) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + Math.floor(m)); return d.toLocaleDateString('en-CA', { month: 'long', year: 'numeric' }); };
+    const finite = isFinite(months);
+    return {
+      spend: s.spend, setSpend: (e) => this.setState({ spend: e.target.value }),
+      setCcpc: () => this.setState({ ccpc: true }), setOther: () => this.setState({ ccpc: false }),
+      ccpcOn: s.ccpc ? 'true' : 'false', otherOn: s.ccpc ? 'false' : 'true',
+      ccpcBg: a.bg, ccpcFg: a.fg, otherBg: b.bg, otherFg: b.fg,
+      total: cad(enh + basic), enh: cad(enh), basic: cad(basic),
+      sredNote: s.ccpc ? 'The 35% part is paid out as cash even if you have no taxable income. The 15% part mostly reduces tax you owe.' : 'Non-CCPCs earn the 15% basic credit, which reduces tax payable and is generally not refundable.',
+      cash: s.cash, exp: s.exp, rev: s.rev, addSred: s.addSred,
+      setCash: (e) => this.setState({ cash: e.target.value }),
+      setExp: (e) => this.setState({ exp: e.target.value }),
+      setRev: (e) => this.setState({ rev: e.target.value }),
+      toggleSred: () => this.setState({ addSred: !s.addSred }),
+      burn: burn > 0 ? cad(burn) : 'None',
+      runway: finite ? months.toFixed(1) + ' mo' : 'Profitable',
+      runColor: !finite ? '#1C6B3A' : months < 9 ? '#B01C23' : '#111114',
+      outDate: finite ? fmtDate(months) : 'Not at this rate',
+      raiseBy: finite ? (months <= 6 ? 'now' : fmtDate(months - 6)) : 'when it suits you',
+      advice: !finite ? 'You are covering costs from revenue. Raise to grow, not to survive.' : months <= 6 ? 'You have six months or less: cut burn and start conversations this week.' : 'That leaves six months to run a process before cash gets tight.'
+    };
+  }
+}
+</script>
+</body>
+</html>

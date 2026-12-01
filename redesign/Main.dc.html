@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Startup Growth — homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111114;text-decoration:none}
+a:hover{color:#D7262E}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111114; background: #FFFFFF">
+<dc-import name="SiteHeader" hint-size="100%,124px"></dc-import>
+
+<a href="Deadlines.dc.html" style="display: block; background: #FBE9EA; color: #111114; text-decoration: none">
+<div style="max-width: 1240px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px">
+<span style="background: #D7262E; color: #FFFFFF; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px">Deadline</span>
+<span style="font-weight: 600">Canada Summer Jobs 2027: employer applications close December 3, 2026 at 11:59 p.m. PT</span>
+<span style="color: #8E1A20; font-weight: 700">See all founder deadlines →</span>
+</div>
+</a>
+
+<main>
+<section aria-label="Top stories" style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 48px; display: flex; flex-wrap: wrap; gap: 40px">
+<article style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<a href="ArticleGrowthIncentive.dc.html" style="display: block; text-decoration: none">
+<dc-import name="VisualGrowthIncentive" hint-size="100%,420px"></dc-import>
+</a>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #D7262E">Budget 2026 · Explainer</span>
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 48px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em"><a href="ArticleGrowthIncentive.dc.html">The $15 million question: what Canada's new Growth Incentive means for founders and early employees</a></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #3D3D44">Budget 2026 proposes a capital gains exemption on qualifying startup shares. Who qualifies, when it starts, and what to ask your accountant before your next raise.</p>
+<span style="font-size: 14px; color: #55555C">Startup Growth Editorial Team · November 30, 2026 · 7 min read</span>
+</article>
+
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<sc-for list="{{seconds}}" as="s" hint-placeholder-count="2">
+<article style="display: flex; flex-direction: column; gap: 10px; padding-bottom: 24px; border-bottom: 1px solid #E4E1DB">
+<a href="{{s.href}}" style="display: block; text-decoration: none">
+<div style="height: 150px; border-radius: 6px; background: {{s.bg}}; color: {{s.fg}}; display: flex; align-items: flex-end; justify-content: space-between; padding: 18px; box-sizing: border-box">
+<span style="font-family: 'Archivo', sans-serif; font-size: 52px; font-weight: 900; line-height: 0.9; letter-spacing: -0.03em">{{s.big}}</span>
+<span style="font-size: 12px; font-weight: 700; opacity: 0.85">{{s.small}}</span>
+</div>
+</a>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #D7262E">{{s.kicker}}</span>
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 23px; line-height: 1.15; font-weight: 800"><a href="{{s.href}}">{{s.title}}</a></h2>
+<span style="font-size: 13px; color: #55555C">{{s.meta}}</span>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="latest-h" style="background: #F6F4F0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 id="latest-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">Latest</h2>
+<a href="#" style="font-size: 14px; font-weight: 700; color: #8E1A20">All stories →</a>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0 40px">
+<sc-for list="{{latest}}" as="l" hint-placeholder-count="6">
+<li style="display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid #E4E1DB">
+<span style="flex: 0 0 64px; font-size: 13px; font-weight: 700; color: #55555C; padding-top: 3px">{{l.date}}</span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #D7262E">{{l.cat}}</span>
+<a href="#" style="font-size: 17px; font-weight: 700; line-height: 1.3">{{l.title}}</a>
+</div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section id="newsletter" aria-labelledby="nl-h" style="background: #111114; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #FF6B70">Free · every Tuesday</span>
+<h2 id="nl-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 40px; line-height: 1.05; font-weight: 800">The Founder Brief</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFCFD5; max-width: 560px">The week's raises, open funding calls and the deadlines that matter, in a five-minute read. Add Funding Alerts to get new grants the day they open.</p>
+</div>
+<form style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px" onSubmit="{{noop}}">
+<label for="nl-email" style="font-size: 14px; font-weight: 600">Work email</label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<input id="nl-email" type="email" placeholder="you@company.ca" style="flex: 1 1 240px; height: 52px; border-radius: 6px; border: 1px solid #3A3A42; background: #1C1C21; color: #FFFFFF; padding: 0 16px; font-size: 16px; font-family: inherit">
+<button type="submit" style="height: 52px; padding: 0 24px; border-radius: 6px; border: none; background: #D7262E; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Subscribe</button>
+</div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #CFCFD5"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #D7262E">Also send me Funding Alerts</label>
+<span style="font-size: 12px; color: #9A9AA2">Unsubscribe any time. We never share your email.</span>
+</form>
+</div>
+</section>
+
+<section aria-labelledby="tools-h" style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 24px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="tools-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">Founder tools</h2>
+<span style="font-size: 15px; color: #55555C">Free, kept up to date by our editors, built for Canadian companies.</span>
+</div>
+<a href="Tools.dc.html" style="font-size: 14px; font-weight: 700; color: #8E1A20">All tools →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="4">
+<a href="{{t.href}}" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid #E4E1DB; border-radius: 8px; text-decoration: none; color: #111114; background: #FFFFFF">
+<span style="width: 40px; height: 40px; border-radius: 8px; background: #111114; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 15px">{{t.mark}}</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 19px; font-weight: 800">{{t.name}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #55555C">{{t.desc}}</span>
+<span style="font-size: 14px; font-weight: 700; color: #8E1A20; margin-top: auto">Open →</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="3">
+<section aria-label="{{row.name}}" style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 8px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 3px solid #111114; padding-top: 14px">
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 800">{{row.name}}</h2>
+<a href="{{row.href}}" style="font-size: 14px; font-weight: 700; color: #8E1A20">More →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
+<sc-for list="{{row.items}}" as="c" hint-placeholder-count="3">
+<article style="display: flex; flex-direction: column; gap: 10px">
+<div style="height: 160px; border-radius: 6px; background: {{c.bg}}; color: {{c.fg}}; padding: 16px; box-sizing: border-box; display: flex; align-items: flex-end">
+<span style="font-family: 'Archivo', sans-serif; font-size: 40px; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em">{{c.big}}</span>
+</div>
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 20px; line-height: 1.2; font-weight: 800"><a href="#">{{c.title}}</a></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3D3D44">{{c.sum}}</p>
+<span style="font-size: 13px; color: #55555C">{{c.date}}</span>
+</article>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<section aria-label="Magazine, awards and podcast" style="max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<a href="#" style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 8px; background: #F6F4F0; text-decoration: none; color: #111114">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #8E1A20">Digital edition</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.1">Read the October 2026 issue</span>
+<span style="font-size: 15px; line-height: 1.5; color: #3D3D44">Opens the full magazine in a new tab, so a broken embed never blanks the homepage.</span>
+<span style="font-size: 14px; font-weight: 700; color: #8E1A20">Open the issue ↗</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 8px; background: #D7262E; text-decoration: none; color: #FFFFFF">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase">Awards</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.1">CanadianSME Startup Growth Awards 2026</span>
+<span style="font-size: 15px; line-height: 1.5">Meet this year's winners, and nominate a company for 2027.</span>
+<span style="font-size: 14px; font-weight: 700">See the winners →</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 8px; background: #111114; text-decoration: none; color: #FFFFFF">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B70">Podcast</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.1">Founders, in their own words</span>
+<span style="font-size: 15px; line-height: 1.5; color: #CFCFD5">Conversations with Canadian builders and investors. [LATEST EPISODE TITLE]</span>
+<span style="font-size: 14px; font-weight: 700">Listen →</span>
+</a>
+</section>
+
+<section aria-labelledby="story-h" style="border-top: 1px solid #E4E1DB">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 520px">
+<h2 id="story-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 30px; font-weight: 800">Building something in Canada? Tell us.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D3D44">Founders pitch their story, raise or milestone to our editors. We read every one.</p>
+</div>
+<a href="#" style="background: #111114; color: #FFFFFF; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 6px">Share your story</a>
+</div>
+</section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      noop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      seconds: [
+        { href: 'ArticleSRED.dc.html', big: '$6M', small: 'SR&ED limit', bg: '#111114', fg: '#FFFFFF', kicker: 'Tax & SR&ED', title: 'SR&ED just doubled. Here is how much more your startup could get back', meta: 'November 30, 2026 · 6 min read' },
+        { href: 'ArticleVCCrunch.dc.html', big: '−40%', small: 'Q1 2026', bg: '#D7262E', fg: '#FFFFFF', kicker: 'Funding', title: 'Early-stage money is drying up. What founders are doing about it', meta: 'November 30, 2026 · 6 min read' }
+      ],
+      latest: [
+        { date: 'Nov 17', cat: 'AI & Tech', title: 'Where Canada Stands in AI Adoption' },
+        { date: 'Nov 17', cat: 'Funding', title: "Canada's Biggest Startup Deals of 2026: What Made Investors Say Yes" },
+        { date: 'Nov 17', cat: 'Growth', title: 'Canada Is About to Transfer $2 Trillion in Business Wealth' },
+        { date: 'Nov 17', cat: 'Growth', title: 'FOOD FORWARD Summit 2026 Builds a National Agenda' },
+        { date: 'Nov 11', cat: 'Opinion', title: "We're in a real crisis when the 'entrepreneurial class' believes handouts from government are the win" },
+        { date: 'Nov 6', cat: 'Founders', title: 'Why Startups Really Fail: The Warning Signs Investors Look For' }
+      ],
+      tools: [
+        { href: 'FundingFinder.dc.html', mark: '$', name: 'Funding Finder', desc: 'Federal grants, loans, tax credits and wage subsidies, filtered by what you need.' },
+        { href: 'Deadlines.dc.html', mark: '31', name: 'Founder Deadlines', desc: 'Tax filings, SR&ED, payroll and funding-call dates in one calendar.' },
+        { href: 'Calculators.dc.html', mark: '%', name: 'SR&ED & runway calculators', desc: 'Estimate your refundable credit and how many months of cash you have left.' },
+        { href: 'Checkers.dc.html', mark: '✓', name: 'Checkers', desc: 'Do I need to charge GST/HST? Could my shares qualify for the Growth Incentive?' }
+      ],
+      rows: [
+        { name: 'Funding & capital', href: 'FundingFinder.dc.html', items: [
+          { big: 'Deals', bg: '#111114', fg: '#FFFFFF', title: "Canada's Biggest Startup Deals of 2026: What Made Investors Say Yes", sum: 'The rounds that closed this year, and the patterns behind them.', date: 'November 17, 2026' },
+          { big: 'Capital', bg: '#EFEAE2', fg: '#111114', title: "Why Canada's Startup Capital Engine Is Stalling", sum: 'Where the money gaps are, from seed to growth stage.', date: 'September 16, 2026' },
+          { big: 'Exit', bg: '#2A2A30', fg: '#FFFFFF', title: 'Scale Here or Sell?', sum: 'The choice facing Canadian founders as acquirers come calling.', date: '[DATE]' }
+        ] },
+        { name: 'Founders', href: '#', items: [
+          { big: 'Fail', bg: '#D7262E', fg: '#FFFFFF', title: 'Why Startups Really Fail: The Warning Signs Investors Look For', sum: 'What investors watch for before they walk away.', date: 'November 6, 2026' },
+          { big: 'Health', bg: '#EFEAE2', fg: '#111114', title: "The Health Tech Founder's Guide to Compliance and Evidence", sum: 'Getting regulatory evidence right before you sell to the system.', date: 'October 19, 2026' },
+          { big: 'Read', bg: '#111114', fg: '#FFFFFF', title: '5 Books Every Entrepreneur Must Read', sum: 'The shelf our editors keep coming back to.', date: 'February 28, 2026' }
+        ] },
+        { name: 'AI & tech', href: '#', items: [
+          { big: 'AI', bg: '#2A2A30', fg: '#FFFFFF', title: 'Where Canada Stands in AI Adoption', sum: 'How Canadian companies compare, and where adoption is stalling.', date: 'November 17, 2026' },
+          { big: 'Eh!', bg: '#D7262E', fg: '#FFFFFF', title: 'Eh! Is Building the Social Network Canada Can Call Its Own', sum: 'A homegrown platform bets on Canadian users.', date: '[DATE]' },
+          { big: 'Use', bg: '#EFEAE2', fg: '#111114', title: 'From AI Experiments to Everyday Business Leverage', sum: 'Moving AI from pilot projects into daily work.', date: '[DATE]' }
+        ] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

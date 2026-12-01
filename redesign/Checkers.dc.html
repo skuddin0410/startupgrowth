@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Startup Growth — Checkers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111114;text-decoration:none}
+a:hover{color:#D7262E}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111114; background: #FFFFFF">
+<dc-import name="SiteHeader" active="Tools" hint-size="100%,124px"></dc-import>
+<main>
+<section aria-label="Introduction" style="background: #111114; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 44px; display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #B9B9C0; display: flex; gap: 8px"><a href="Tools.dc.html" style="color: #B9B9C0">Founder tools</a><span aria-hidden="true">/</span><span>Checkers</span></nav>
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 52px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em">Checkers</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #CFCFD5; max-width: 740px">Quick answers to two questions founders ask us most. Each result links to the official rules.</p>
+<span style="font-size: 13px; color: #FF6B70; font-weight: 600">Checked by [EDITOR NAME] · [DATE]</span>
+</div>
+</section>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 28px; align-items: start">
+<section aria-labelledby="gst-h" style="border: 1px solid #E4E1DB; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="gst-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">Do I need to charge GST/HST?</h2>
+<span style="font-size: 15px; line-height: 1.5; color: #3D3D44">Small suppliers under $30,000 don't have to register. Above that, you must.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="gst-rev" style="font-size: 14px; font-weight: 700">Taxable sales in the last four calendar quarters ($)</label>
+<input id="gst-rev" type="number" min="0" step="1000" value="{{gstRev}}" onInput="{{setGstRev}}" style="height: 50px; padding: 0 14px; border-radius: 6px; border: 1px solid #CFCAC1; font-size: 17px; font-family: inherit">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="gst-prov" style="font-size: 14px; font-weight: 700">Where is your customer?</label>
+<select id="gst-prov" value="{{prov}}" onChange="{{setProv}}" style="height: 50px; padding: 0 12px; border-radius: 6px; border: 1px solid #CFCAC1; font-size: 16px; font-family: inherit; background: #FFFFFF">
+<sc-for list="{{provs}}" as="p" hint-placeholder-count="13"><option value="{{p.code}}">{{p.name}}</option></sc-for>
+</select>
+</div>
+<div style="border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; background: {{gstBg}}; color: {{gstFg}}">
+<span style="font-family: 'Archivo', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.15">{{gstHead}}</span>
+<span style="font-size: 15px; line-height: 1.5">{{gstBody}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; background: #F6F4F0; border-radius: 10px; padding: 20px">
+<span style="font-size: 13px; font-weight: 700; color: #55555C">Rate on sales to {{provName}}</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 36px; font-weight: 900">{{rateLabel}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #3D3D44">{{rateNote}}</span>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #55555C">The test uses worldwide taxable sales of you and your associates, and also applies within a single quarter. Provincial sales taxes (BC, Manitoba, Saskatchewan, Quebec) are registered for separately. Source: CRA.</p>
+</section>
+
+<section id="cgi" aria-labelledby="cgi-h" style="border: 1px solid #E4E1DB; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; background: #FBE9EA; color: #8E1A20">Proposed · not yet law</span>
+<h2 id="cgi-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">Could my shares qualify for the Growth Incentive?</h2>
+<span style="font-size: 15px; line-height: 1.5; color: #3D3D44">Budget 2026's $15M capital gains exemption. Answer five questions.</span>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{qs}}" as="q" hint-placeholder-count="5">
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 8px; background: #FAF9F7; border: 1px solid #EFEAE2">
+<span style="flex: 1 1 260px; font-size: 15px; line-height: 1.45">{{q.text}}</span>
+<div role="group" aria-label="{{q.text}}" style="display: flex; gap: 6px">
+<button type="button" onClick="{{q.yes}}" aria-pressed="{{q.yesOn}}" style="min-width: 64px; min-height: 44px; border-radius: 6px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid #111114; background: {{q.yesBg}}; color: {{q.yesFg}}">Yes</button>
+<button type="button" onClick="{{q.no}}" aria-pressed="{{q.noOn}}" style="min-width: 64px; min-height: 44px; border-radius: 6px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid #111114; background: {{q.noBg}}; color: {{q.noFg}}">No</button>
+</div>
+</li>
+</sc-for>
+</ol>
+<div style="border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; background: {{cgiBg}}; color: {{cgiFg}}">
+<span style="font-family: 'Archivo', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.15">{{cgiHead}}</span>
+<span style="font-size: 15px; line-height: 1.5">{{cgiBody}}</span>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #55555C">Based on Budget 2026 as tabled on November 5, 2026. The final law may differ, and there are further conditions on the company's business. <a href="ArticleGrowthIncentive.dc.html" style="color: #8E1A20; font-weight: 700">Read our explainer →</a></p>
+</section>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { gstRev: '42000', prov: 'ON', ans: {} }; }
+  renderVals() {
+    const s = this.state;
+    const P = [
+      ['AB', 'Alberta', 5, 'GST only.'], ['BC', 'British Columbia', 5, 'GST, plus 7% PST where it applies.'], ['MB', 'Manitoba', 5, 'GST, plus 7% RST where it applies.'],
+      ['NB', 'New Brunswick', 15, 'HST.'], ['NL', 'Newfoundland and Labrador', 15, 'HST.'], ['NT', 'Northwest Territories', 5, 'GST only.'],
+      ['NS', 'Nova Scotia', 14, 'HST, down from 15% on April 1, 2025.'], ['NU', 'Nunavut', 5, 'GST only.'], ['ON', 'Ontario', 13, 'HST.'],
+      ['PE', 'Prince Edward Island', 15, 'HST.'], ['QC', 'Quebec', 5, 'GST, plus 9.975% QST collected for Revenu Québec.'], ['SK', 'Saskatchewan', 5, 'GST, plus 6% PST where it applies.'], ['YT', 'Yukon', 5, 'GST only.']
+    ];
+    const pr = P.find((p) => p[0] === s.prov) || P[8];
+    const rev = parseFloat(s.gstRev) || 0;
+    const must = rev > 30000;
+    const QS = [
+      ['ccpc', 'Was the company a Canadian-controlled private corporation when the shares were issued?'],
+      ['assets', 'Were its assets, with related companies, $100 million or less at that time?'],
+      ['date', 'Were the shares issued on or after November 5, 2026 (and before 2037)?'],
+      ['hold', 'Will you have held them for at least 36 months when you sell?'],
+      ['person', 'Do you hold them as a Canadian-resident individual (directly or through a partnership, not a trust)?']
+    ];
+    const ans = s.ans;
+    const set = (k, v) => () => this.setState({ ans: Object.assign({}, ans, { [k]: v }) });
+    const answered = QS.filter(([k]) => ans[k] !== undefined).length;
+    const fails = QS.filter(([k]) => ans[k] === false);
+    let cgiHead, cgiBody, cgiBg, cgiFg;
+    if (fails.length) {
+      cgiHead = 'Probably not, as proposed'; cgiBg = '#F6F4F0'; cgiFg = '#111114';
+      cgiBody = 'Each condition must be met. Check with your accountant: the Lifetime Capital Gains Exemption ($1.25M) may still apply.';
+    } else if (answered < QS.length) {
+      cgiHead = 'Answer all five questions'; cgiBg = '#F6F4F0'; cgiFg = '#111114';
+      cgiBody = answered + ' of 5 answered so far.';
+    } else {
+      cgiHead = 'You could qualify'; cgiBg = '#111114'; cgiFg = '#FFFFFF';
+      cgiBody = 'If the proposal becomes law as tabled, up to $15M of gains on these shares could be exempt. Confirm the company meets the active business conditions with your accountant.';
+    }
+    const btn = (on) => on ? { bg: '#111114', fg: '#FFFFFF' } : { bg: '#FFFFFF', fg: '#111114' };
+    return {
+      gstRev: s.gstRev, setGstRev: (e) => this.setState({ gstRev: e.target.value }),
+      prov: s.prov, setProv: (e) => this.setState({ prov: e.target.value }),
+      provs: P.map((p) => ({ code: p[0], name: p[1] })),
+      provName: pr[1], rateLabel: pr[2] + '%' + (pr[2] === 5 && ['BC', 'MB', 'QC', 'SK'].includes(pr[0]) ? ' + provincial' : ''), rateNote: pr[3],
+      gstHead: must ? 'Yes, you must register' : 'Not yet: you are a small supplier',
+      gstBody: must ? 'Your sales are over $30,000. Register with the CRA and start charging GST/HST within the deadlines the CRA sets.' : 'Under $30,000, registration is optional. Many startups register anyway to claim back GST/HST paid on their costs.',
+      gstBg: must ? '#D7262E' : '#E7F4EC', gstFg: must ? '#FFFFFF' : '#123D22',
+      qs: QS.map(([k, text]) => {
+        const y = btn(ans[k] === true), n = btn(ans[k] === false);
+        return { text, yes: set(k, true), no: set(k, false), yesOn: ans[k] === true ? 'true' : 'false', noOn: ans[k] === false ? 'true' : 'false', yesBg: y.bg, yesFg: y.fg, noBg: n.bg, noFg: n.fg };
+      }),
+      cgiHead, cgiBody, cgiBg, cgiFg
+    };
+  }
+}
+</script>
+</body>
+</html>

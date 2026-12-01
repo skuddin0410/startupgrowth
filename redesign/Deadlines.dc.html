@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Startup Growth — Founder Deadlines</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111114;text-decoration:none}
+a:hover{color:#D7262E}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111114; background: #FFFFFF">
+<dc-import name="SiteHeader" active="Tools" hint-size="100%,124px"></dc-import>
+<main>
+<section aria-label="Introduction" style="background: #111114; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 44px; display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #B9B9C0; display: flex; gap: 8px"><a href="Tools.dc.html" style="color: #B9B9C0">Founder tools</a><span aria-hidden="true">/</span><span>Founder Deadlines</span></nav>
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 52px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em">Founder Deadlines</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #CFCFD5; max-width: 740px">Federal tax, payroll, SR&amp;ED and funding dates in one place. Pick your fiscal year-end and we work out your company's own filing dates.</p>
+<span style="font-size: 13px; color: #FF6B70; font-weight: 600">Maintained by [EDITOR NAME] · last checked [DATE]</span>
+</div>
+</section>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<aside aria-label="Settings" style="flex: 0 1 300px; min-width: 260px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span id="f-ye" style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase">Your fiscal year-end (2026)</span>
+<div role="group" aria-labelledby="f-ye" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{yeChips}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.border}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span id="f-topic" style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase">Topic</span>
+<div role="group" aria-labelledby="f-topic" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{topicChips}}" as="c" hint-placeholder-count="6">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.border}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="background: #F6F4F0; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5">
+<span style="font-weight: 700">Assumptions</span>
+<span style="color: #3D3D44">Company dates assume a Canadian-controlled private corporation that claims the small business deduction (3-month balance-due date) and files GST/HST annually. Quebec companies also file with Revenu Québec.</span>
+</div>
+</aside>
+
+<section aria-label="Deadlines" style="flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">{{countLabel}}</h2>
+<a href="#" style="font-size: 14px; font-weight: 700; color: #8E1A20">Add to my calendar (.ics)</a>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<article style="display: flex; gap: 20px; padding: 20px; border: 1px solid #E4E1DB; border-radius: 10px; background: {{r.bg}}">
+<div style="flex: 0 0 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; background: {{r.dateBg}}; color: {{r.dateFg}}; padding: 10px 0">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">{{r.mon}}</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 30px; font-weight: 900; line-height: 1">{{r.day}}</span>
+<span style="font-size: 12px; font-weight: 600">{{r.year}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; background: #F6F4F0; color: #111114">{{r.topicLabel}}</span>
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: {{r.flagColor}}">{{r.flag}}</span>
+</div>
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 20px; line-height: 1.25; font-weight: 800">{{r.title}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3D3D44">{{r.desc}}</p>
+<span style="font-size: 12px; color: #55555C">Source: {{r.source}}</span>
+</div>
+</article>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 32px; border: 1px dashed #CFCAC1; border-radius: 10px; text-align: center; color: #55555C; font-size: 15px">No upcoming dates for this topic. Choose another topic.</div>
+</sc-if>
+
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 800">Recently changed, already in force</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5">
+<li style="padding: 14px 16px; border-left: 3px solid #111114; background: #F6F4F0"><strong>SR&amp;ED enhanced limit now $6M</strong> (Bill C-15, royal assent March 2026), for tax years beginning on or after December 16, 2024.</li>
+<li style="padding: 14px 16px; border-left: 3px solid #111114; background: #F6F4F0"><strong>Ontario small business rate cut</strong> from 3.2% to 2.2% on July 1, 2026.</li>
+<li style="padding: 14px 16px; border-left: 3px solid #111114; background: #F6F4F0"><strong>Canada Growth Incentive (proposed)</strong> would apply to qualifying shares issued from November 5, 2026.</li>
+</ul>
+<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: #55555C">Weekend and holiday due dates move to the next business day. General guidance only: confirm your dates with your accountant or the CRA.</p>
+</div>
+</section>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ye: 11, topic: 'all' }; }
+  renderVals() {
+    const { ye, topic } = this.state;
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const endPlus = (m, add) => new Date(2026, m + add + 1, 0);
+    const chip = (key, label, current, field) => {
+      const on = key === current;
+      return { label, on: on ? 'true' : 'false', bg: on ? '#111114' : '#FFFFFF', fg: on ? '#FFFFFF' : '#111114', border: on ? '#111114' : '#CFCAC1', pick: () => this.setState({ [field]: key }) };
+    };
+    const topics = [['all', 'All'], ['tax', 'Corporate tax'], ['sred', 'SR&ED'], ['gst', 'GST/HST'], ['payroll', 'Payroll'], ['funding', 'Funding']];
+    const label = Object.fromEntries(topics);
+    const yeName = MON[ye] + ' ' + endPlus(ye, 0).getDate();
+    const fixed = [
+      { d: new Date(2026, 11, 3), topic: 'funding', title: 'Canada Summer Jobs 2027 applications close', desc: '11:59 p.m. Pacific. Wage subsidy of up to 50% of minimum wage for private employers with 50 or fewer full-time staff.', source: 'ESDC' },
+      { d: new Date(2026, 11, 15), topic: 'payroll', title: 'Payroll remittance for November', desc: 'Source deductions (CPP, EI, income tax) for regular remitters are due the 15th of the following month.', source: 'CRA' },
+      { d: new Date(2027, 0, 1), topic: 'tax', title: 'Expanded small business rollover starts (proposed)', desc: 'Budget 2026: defer capital gains on qualifying shares when proceeds are reinvested in another Canadian small business.', source: 'Budget 2026' },
+      { d: new Date(2027, 0, 15), topic: 'payroll', title: 'Payroll remittance for December', desc: 'Regular remitters: December source deductions are due January 15.', source: 'CRA' },
+      { d: new Date(2027, 2, 1), topic: 'payroll', title: 'T4 and T4A slips and summary due', desc: 'The usual February 28 deadline falls on a Sunday, so filings are on time the next business day.', source: 'CRA' },
+      { d: new Date(2027, 3, 1), topic: 'funding', title: 'CanExport SMEs 2027–28 intake', desc: 'Opening date to be confirmed. The 2026–27 intake ran February 4 to August 31, 2026.', source: 'Trade Commissioner Service', tbc: true }
+    ];
+    const mine = [
+      { d: endPlus(ye, 3), topic: 'tax', title: 'Corporate tax balance due', desc: 'Three months after your ' + yeName + ' year-end, for a CCPC claiming the small business deduction (otherwise two months).', source: 'CRA', own: true },
+      { d: endPlus(ye, 3), topic: 'gst', title: 'Annual GST/HST return and payment', desc: 'Three months after your ' + yeName + ' year-end for annual filers.', source: 'CRA', own: true },
+      { d: endPlus(ye, 6), topic: 'tax', title: 'T2 corporate tax return due', desc: 'Six months after your ' + yeName + ' year-end.', source: 'CRA', own: true },
+      { d: endPlus(ye, 18), topic: 'sred', title: 'Last day to claim SR&ED for this tax year', desc: 'File Form T661 and the related schedule within 18 months of your ' + yeName + ' year-end. Late claims are not accepted.', source: 'CRA', own: true }
+    ];
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const list = fixed.concat(mine)
+      .filter((x) => topic === 'all' || x.topic === topic)
+      .sort((a, b) => a.d - b.d)
+      .map((x) => {
+        const past = x.d < today;
+        return {
+          title: x.title, desc: x.desc, source: x.source, topicLabel: label[x.topic],
+          mon: MON[x.d.getMonth()], day: x.tbc ? 'TBC' : String(x.d.getDate()), year: String(x.d.getFullYear()),
+          flag: past ? 'Passed' : x.own ? 'Your company' : x.tbc ? 'Date to be confirmed' : 'Everyone',
+          flagColor: past ? '#55555C' : x.own ? '#B01C23' : '#55555C',
+          bg: past ? '#FAF9F7' : '#FFFFFF',
+          dateBg: past ? '#E4E1DB' : x.own ? '#D7262E' : '#111114',
+          dateFg: past ? '#55555C' : '#FFFFFF'
+        };
+      });
+    return {
+      yeChips: [[2, 'Mar 31'], [5, 'Jun 30'], [8, 'Sep 30'], [11, 'Dec 31']].map(([k, l]) => chip(k, l, ye, 'ye')),
+      topicChips: topics.map(([k, l]) => chip(k, l, topic, 'topic')),
+      rows: list,
+      empty: list.length === 0,
+      countLabel: list.length + (list.length === 1 ? ' date' : ' dates')
+    };
+  }
+}
+</script>
+</body>
+</html>

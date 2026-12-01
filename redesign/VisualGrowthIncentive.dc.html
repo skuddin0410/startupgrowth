@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Graphic — Canada Growth Incentive</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<figure role="img" aria-label="Canada Growth Incentive, proposed in Budget 2026: up to 15 million dollars of capital gains exempt, per person, per business. For shares issued from November 5, 2026 and before 2037, by a Canadian-controlled private corporation with assets up to 100 million dollars, held at least 36 months." style="margin: 0; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; background: #111114; color: #FFFFFF; border-radius: {{radius}}; overflow: hidden; font-family: 'Inter', system-ui, sans-serif">
+<div style="width: 100%; height: 100%; box-sizing: border-box; padding: 5cqw; display: flex; gap: 4cqw">
+<div style="flex: 1 1 52%; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 1.2cqw">
+<span style="font-size: 1.5cqw; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FF6B70">Budget 2026 · Proposed</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 3.4cqw; font-weight: 800; line-height: 1.1">Canada Growth Incentive</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0.6cqw">
+<span style="font-family: 'Archivo', sans-serif; font-size: 15cqw; font-weight: 900; line-height: 0.85; letter-spacing: -0.04em">$15M</span>
+<span style="font-size: 2cqw; line-height: 1.3; color: #CFCFD5">of capital gains tax-free, per person, per business</span>
+</div>
+<span style="font-size: 1.25cqw; color: #9A9AA2">Source: Budget 2026 (tabled November 5, 2026). Not yet law.</span>
+</div>
+<div style="flex: 1 1 44%; display: flex; flex-direction: column; justify-content: center; gap: 1.6cqw">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
+<div style="display: flex; gap: 1.6cqw; align-items: flex-start; padding: 1.6cqw; border-radius: 0.8cqw; background: #1E1E24">
+<span style="flex: 0 0 auto; width: 3.4cqw; height: 3.4cqw; border-radius: 50%; background: #D7262E; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.6cqw">{{f.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 0.4cqw">
+<span style="font-size: 1.9cqw; font-weight: 700">{{f.head}}</span>
+<span style="font-size: 1.5cqw; line-height: 1.35; color: #CFCFD5">{{f.body}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</figure>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"radius":{"editor":"text","default":"8px"},"$preview":{"width":960,"height":540}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      radius: this.props.radius ?? '8px',
+      facts: [
+        { n: '1', head: 'New shares only', body: 'Issued on or after Nov 5, 2026 and before 2037' },
+        { n: '2', head: 'Smaller companies', body: 'A CCPC with assets of $100M or less when shares are issued' },
+        { n: '3', head: 'Hold for 3 years', body: 'At least 36 months before you sell' },
+        { n: '4', head: 'Rollover from 2027', body: 'Expanded small business rollover starts Jan 1, 2027' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Startup Growth — Founder tools</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111114;text-decoration:none}
+a:hover{color:#D7262E}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111114; background: #FFFFFF">
+<dc-import name="SiteHeader" active="Tools" hint-size="100%,124px"></dc-import>
+<main>
+<section aria-label="Introduction" style="background: #111114; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 52px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #FF6B70">Free for every founder</span>
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 52px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em">Founder tools</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #CFCFD5; max-width: 720px">Find funding, keep track of deadlines and run the numbers that matter, built on the official sources and checked by our editors every month.</p>
+</div>
+</section>
+
+<section aria-label="Tools" style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="6">
+<a href="{{t.href}}" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #E4E1DB; border-radius: 10px; text-decoration: none; color: #111114; background: {{t.bg}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<span style="width: 48px; height: 48px; border-radius: 10px; background: #111114; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 18px">{{t.mark}}</span>
+<span style="font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: {{t.tagBg}}; color: {{t.tagFg}}">{{t.tag}}</span>
+</div>
+<span style="font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 800; line-height: 1.15">{{t.name}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #3D3D44">{{t.desc}}</span>
+<span style="font-size: 14px; font-weight: 700; color: {{t.cta}}; margin-top: auto">{{t.action}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="acc-h" style="max-width: 1240px; margin: 0 auto; padding: 40px 32px">
+<div style="background: #F6F4F0; border-radius: 10px; padding: 36px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="acc-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">How we keep these tools accurate</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3D3D44">Tax rates, credit limits and deadlines change with every budget. Each tool names the editor who maintains it and the date every figure was last checked against the official source.</p>
+</div>
+<ul style="flex: 1 1 420px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5">
+<li style="display: flex; gap: 12px"><span style="color: #D7262E; font-weight: 900">1</span><span><strong>Named owner.</strong> Tools are maintained by [EDITOR NAME], our funding and tax editor.</span></li>
+<li style="display: flex; gap: 12px"><span style="color: #D7262E; font-weight: 900">2</span><span><strong>Monthly re-check</strong>, plus a same-week update after every federal or provincial budget.</span></li>
+<li style="display: flex; gap: 12px"><span style="color: #D7262E; font-weight: 900">3</span><span><strong>Proposals are labelled.</strong> Budget measures that are not law yet are marked "Proposed".</span></li>
+<li style="display: flex; gap: 12px"><span style="color: #D7262E; font-weight: 900">4</span><span><strong>Guidance, not advice.</strong> Every result links to the official page. Talk to an accountant before you file.</span></li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="dir-h" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="dir-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">Free help from public programs</h2>
+<span style="font-size: 15px; color: #55555C">Official services most founders never find. All free to use.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
+<sc-for list="{{dir}}" as="d" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border-top: 3px solid #111114; background: #FFFFFF">
+<span style="font-family: 'Archivo', sans-serif; font-size: 18px; font-weight: 800">{{d.name}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #3D3D44">{{d.desc}}</span>
+<a href="#" style="font-size: 14px; font-weight: 700; color: #8E1A20">{{d.site}} ↗</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="alert-h" style="background: #D7262E; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 44px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 8px">
+<h2 id="alert-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 30px; font-weight: 800">Never miss a funding call</h2>
+<span style="font-size: 16px; line-height: 1.5">Funding Alerts emails you the day a program opens, and again a week before it closes.</span>
+</div>
+<a href="Main.dc.html#newsletter" style="background: #111114; color: #FFFFFF; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 6px">Get Funding Alerts</a>
+</div>
+</section>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const live = { tag: 'Live', tagBg: '#E7F4EC', tagFg: '#1C6B3A', bg: '#FFFFFF', cta: '#8E1A20', action: 'Open tool →' };
+    const soon = { tag: 'Coming soon', tagBg: '#EFEAE2', tagFg: '#55555C', bg: '#FAF9F7', cta: '#55555C', action: 'Get notified when it launches' };
+    return {
+      tools: [
+        { ...live, href: 'FundingFinder.dc.html', mark: '$', name: 'Funding Finder', desc: 'Federal grants, loans, tax credits and wage subsidies for startups, with amounts, who can apply and the next deadline.' },
+        { ...live, href: 'Deadlines.dc.html', mark: '31', name: 'Founder Deadlines', desc: 'Corporate tax, SR&ED, payroll, GST/HST and funding-call dates in one calendar, filterable by topic and province.' },
+        { ...live, href: 'Calculators.dc.html', mark: '%', name: 'SR&ED credit estimator', desc: 'See roughly how much of your R&D spend could come back as a refundable credit under the new $6M limit.' },
+        { ...live, href: 'Calculators.dc.html#runway', mark: 'Mo', name: 'Runway calculator', desc: 'Cash, burn and revenue in; months of runway and your fundraising start date out.' },
+        { ...live, href: 'Checkers.dc.html', mark: '✓', name: 'GST/HST registration check', desc: 'Find out whether you must register, and the rate to charge in each province.' },
+        { ...live, href: 'Checkers.dc.html#cgi', mark: '15M', name: 'Growth Incentive checker', desc: 'Could your shares qualify for the proposed $15M capital gains exemption? Five questions.' },
+        { ...soon, href: '#', mark: 'VC', name: 'Canadian investor directory', desc: 'Angels, seed funds and VCs by stage, sector and province.' },
+        { ...soon, href: '#', mark: 'ESOP', name: 'Stock option tax explainer', desc: 'What employees pay, and when, on options in a Canadian private company.' }
+      ],
+      dir: [
+        { name: 'NRC IRAP advisers', desc: 'Industrial technology advisers who help innovative SMEs plan R&D projects and, in some cases, fund them.', site: 'nrc.canada.ca' },
+        { name: 'Innovation Canada', desc: 'Answers a few questions about your business and lists federal and provincial programs that fit.', site: 'innovation.canada.ca' },
+        { name: 'Trade Commissioner Service', desc: 'Market intelligence and introductions abroad for Canadian companies ready to export.', site: 'tradecommissioner.gc.ca' },
+        { name: 'BDC', desc: 'The federal development bank: loans, venture capital and advisory services for entrepreneurs.', site: 'bdc.ca' },
+        { name: 'CRA SR&ED program', desc: 'Official SR&ED guidance, eligibility self-assessment and filing information.', site: 'canada.ca' },
+        { name: 'CIPO', desc: "Canada's IP office, for patents, trademarks and industrial designs.", site: 'ised-isde.canada.ca' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

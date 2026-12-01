@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Startup Growth — Funding Finder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111114;text-decoration:none}
+a:hover{color:#D7262E}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111114; background: #FFFFFF">
+<dc-import name="SiteHeader" active="Funding" hint-size="100%,124px"></dc-import>
+<main>
+<section aria-label="Introduction" style="background: #111114; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 44px; display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #B9B9C0; display: flex; gap: 8px"><a href="Tools.dc.html" style="color: #B9B9C0">Founder tools</a><span aria-hidden="true">/</span><span>Funding Finder</span></nav>
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 52px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em">Funding Finder</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #CFCFD5; max-width: 740px">Federal grants, loans, tax credits, wage subsidies and equity open to Canadian startups. Filter by what you need; every listing links to the official program page.</p>
+<span style="font-size: 13px; color: #FF6B70; font-weight: 600">Listings checked by [EDITOR NAME] · [DATE]</span>
+</div>
+</section>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<aside aria-label="Filters" style="flex: 0 1 300px; min-width: 260px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span id="f-type" style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase">Type of support</span>
+<div role="group" aria-labelledby="f-type" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{typeChips}}" as="c" hint-placeholder-count="6">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.border}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span id="f-use" style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase">What it's for</span>
+<div role="group" aria-labelledby="f-use" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{useChips}}" as="c" hint-placeholder-count="6">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.border}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="f-prov" style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase">Your province or territory</label>
+<select id="f-prov" style="height: 46px; border-radius: 6px; border: 1px solid #CFCAC1; padding: 0 12px; font-size: 15px; font-family: inherit; background: #FFFFFF">
+<option>All of Canada</option><option>Alberta</option><option>British Columbia</option><option>Manitoba</option><option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Nova Scotia</option><option>Ontario</option><option>Prince Edward Island</option><option>Quebec</option><option>Saskatchewan</option><option>Territories</option>
+</select>
+<span style="font-size: 13px; line-height: 1.5; color: #55555C">Federal programs are open everywhere. Provincial programs appear here as each province hub launches.</span>
+</div>
+<div style="background: #F6F4F0; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700">Doing R&amp;D?</span>
+<span style="font-size: 14px; line-height: 1.5; color: #3D3D44">Estimate your SR&amp;ED refund before you plan the year's budget.</span>
+<a href="Calculators.dc.html" style="font-size: 14px; font-weight: 700; color: #8E1A20">Open the SR&amp;ED estimator →</a>
+</div>
+</aside>
+
+<section aria-label="Results" style="flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">{{countLabel}}</h2>
+<button type="button" onClick="{{reset}}" style="border: none; background: transparent; color: #8E1A20; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 44px">Clear filters</button>
+</div>
+<sc-for list="{{results}}" as="r" hint-placeholder-count="5">
+<article style="border: 1px solid #E4E1DB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 12px; font-weight: 600; color: #55555C">{{r.body}}</span>
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 24px; line-height: 1.2; font-weight: 800">{{r.name}}</h3>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #111114; color: #FFFFFF">{{r.typeLabel}}</span>
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #F6F4F0; color: #111114">{{r.useLabel}}</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3D3D44">{{r.desc}}</p>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 24px">
+<div><dt style="font-size: 12px; font-weight: 700; color: #55555C">How much</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 600">{{r.amount}}</dd></div>
+<div><dt style="font-size: 12px; font-weight: 700; color: #55555C">Who can apply</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 600">{{r.who}}</dd></div>
+<div><dt style="font-size: 12px; font-weight: 700; color: #55555C">Next deadline</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 700; color: {{r.dlColor}}">{{r.deadline}}</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid #EFEAE2">
+<span style="font-size: 12px; color: #55555C">Last checked [DATE] · Source: {{r.source}}</span>
+<div style="display: flex; gap: 10px">
+<a href="{{r.guide}}" style="font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 6px; border: 1px solid #111114; color: #111114">Our guide</a>
+<a href="#" style="font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 6px; background: #111114; color: #FFFFFF">Official page ↗</a>
+</div>
+</div>
+</article>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 32px; border: 1px dashed #CFCAC1; border-radius: 10px; text-align: center; color: #55555C; font-size: 15px">No programs match these filters yet. Try another type, or get Funding Alerts by email.</div>
+</sc-if>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #55555C">Amounts are summarised from the official program pages. Programs change between intakes, so always read the current guide before applying.</p>
+</section>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { type: 'all', use: 'all' }; }
+  renderVals() {
+    const { type, use } = this.state;
+    const types = [['all', 'All'], ['grant', 'Grants'], ['credit', 'Tax credits'], ['loan', 'Loans'], ['wage', 'Wage subsidies'], ['equity', 'Equity']];
+    const uses = [['all', 'All'], ['rd', 'R&D & innovation'], ['hire', 'Hiring'], ['export', 'Export'], ['capital', 'Growth capital'], ['defence', 'Defence & dual-use']];
+    const chip = (key, label, current, field) => {
+      const on = key === current;
+      return { label, on: on ? 'true' : 'false', bg: on ? '#111114' : '#FFFFFF', fg: on ? '#FFFFFF' : '#111114', border: on ? '#111114' : '#CFCAC1', pick: () => this.setState({ [field]: key }) };
+    };
+    const soonRed = '#B01C23', calm = '#111114';
+    const all = [
+      { name: 'SR&ED tax credit', body: 'Canada Revenue Agency', type: 'credit', typeLabel: 'Tax credit', use: 'rd', useLabel: 'R&D', desc: 'Canada’s largest R&D incentive. Bill C-15 doubled the limit for the enhanced refundable credit and restored eligibility for capital expenditures.', amount: '35% refundable on up to $6M of qualifying spend (CCPCs); 15% beyond', who: 'Canadian corporations doing eligible R&D', deadline: 'File within 18 months of your tax year-end', dlColor: calm, source: 'canada.ca', guide: 'ArticleSRED.dc.html' },
+      { name: 'NRC IRAP', body: 'National Research Council of Canada', type: 'grant', typeLabel: 'Advice + funding', use: 'rd', useLabel: 'R&D', desc: 'Advisers help you plan technology projects; funding, where offered, supports R&D toward market-ready products. The relationship starts with advice before any money.', amount: 'Set project by project with your adviser', who: 'Incorporated, for-profit SMEs operating in Canada', deadline: 'Ongoing', dlColor: calm, source: 'nrc.canada.ca', guide: '#' },
+      { name: 'IRAP defence & dual-use stream', body: 'National Research Council of Canada', type: 'grant', typeLabel: 'Advice + funding', use: 'defence', useLabel: 'Defence', desc: 'A dedicated stream for high-potential SMEs developing made-in-Canada defence and dual-use technologies, part of over $240M announced in January 2026.', amount: 'Set project by project', who: 'Innovative SMEs with defence or dual-use tech', deadline: 'Ongoing', dlColor: calm, source: 'nrc.canada.ca', guide: '#' },
+      { name: 'Canada Summer Jobs 2027', body: 'Employment and Social Development Canada', type: 'wage', typeLabel: 'Wage subsidy', use: 'hire', useLabel: 'Hiring', desc: 'Wage subsidies for summer jobs for youth aged 15 to 30. Jobs run 30 to 40 hours a week, between April 19 and August 28, 2027.', amount: 'Up to 50% of the provincial or territorial minimum wage', who: 'Private employers with 50 or fewer full-time staff', deadline: 'December 3, 2026 · 11:59 p.m. PT', dlColor: soonRed, source: 'canada.ca', guide: '#' },
+      { name: 'Mitacs Business Strategy Internship', body: 'Mitacs', type: 'wage', typeLabel: 'Shared-cost internship', use: 'hire', useLabel: 'Hiring', desc: 'Bring in a post-secondary student for a four-month innovation project. Mitacs matches your contribution to the intern’s stipend.', amount: '$10,000 or $15,000 per unit; you pay half', who: 'Canadian businesses, with a partner institution', deadline: 'Rolling, while funding lasts', dlColor: calm, source: 'mitacs.ca', guide: '#' },
+      { name: 'Canada Small Business Financing Program', body: 'ISED, through your bank', type: 'loan', typeLabel: 'Loan guarantee', use: 'capital', useLabel: 'Growth capital', desc: 'The government shares the risk with your lender, making a yes more likely for equipment, property, leaseholds and working capital.', amount: 'Up to $1.15M ($1M term loans, $150K line of credit)', who: 'Businesses with gross revenue of $10M or less', deadline: 'Ongoing, through participating lenders', dlColor: calm, source: 'ised-isde.canada.ca', guide: '#' },
+      { name: 'CanExport SMEs', body: 'Trade Commissioner Service', type: 'grant', typeLabel: 'Grant', use: 'export', useLabel: 'Export', desc: 'Shares the cost of entering new international markets: trade shows, market research, IP protection and adapting marketing.', amount: '$10,000 to $50,000 per project, up to 50% of costs', who: 'Canadian SMEs entering new markets', deadline: '2026–27 intake closed Aug 31, 2026 · next intake [DATE]', dlColor: calm, source: 'tradecommissioner.gc.ca', guide: '#' },
+      { name: 'BDC Venture Capital', body: 'Business Development Bank of Canada', type: 'equity', typeLabel: 'Equity', use: 'capital', useLabel: 'Growth capital', desc: 'Canada’s federal development bank invests directly in technology and life sciences companies and backs private venture funds.', amount: 'Set by the investment team', who: 'High-growth Canadian tech companies', deadline: 'Open, no deadline', dlColor: calm, source: 'bdc.ca', guide: 'ArticleVCCrunch.dc.html' }
+    ];
+    const results = all.filter((p) => (type === 'all' || p.type === type) && (use === 'all' || p.use === use));
+    return {
+      typeChips: types.map(([k, l]) => chip(k, l, type, 'type')),
+      useChips: uses.map(([k, l]) => chip(k, l, use, 'use')),
+      results,
+      empty: results.length === 0,
+      countLabel: results.length === 1 ? '1 program' : results.length + ' programs',
+      reset: () => this.setState({ type: 'all', use: 'all' })
+    };
+  }
+}
+</script>
+</body>
+</html>

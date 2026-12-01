@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Startup Growth — Ontario hub</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111114;text-decoration:none}
+a:hover{color:#D7262E}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111114; background: #FFFFFF">
+<dc-import name="SiteHeader" active="Provinces" hint-size="100%,124px"></dc-import>
+<main>
+<section aria-label="Introduction" style="background: #111114; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 44px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end">
+<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #B9B9C0; display: flex; gap: 8px"><a href="#" style="color: #B9B9C0">Provinces</a><span aria-hidden="true">/</span><span>Ontario</span></nav>
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -0.02em">Ontario</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #CFCFD5; max-width: 640px">Tax rates, provincial credits, and where to plug into Ontario's startup scene, alongside every federal program open to you.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; flex: 0 1 280px">
+<label for="prov-switch" style="font-size: 13px; font-weight: 700; color: #CFCFD5">Switch province</label>
+<select id="prov-switch" style="height: 48px; border-radius: 6px; border: 1px solid #3A3A42; background: #1C1C21; color: #FFFFFF; padding: 0 12px; font-size: 15px; font-family: inherit">
+<option>Ontario</option><option>British Columbia (coming soon)</option><option>Quebec (coming soon)</option><option>Alberta (coming soon)</option><option>Nova Scotia (coming soon)</option>
+</select>
+</div>
+</div>
+</section>
+
+<section aria-label="Key numbers" style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 8px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="padding: 22px; border-radius: 10px; background: #F6F4F0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; color: #55555C">Small business tax rate</span><span style="font-family: 'Archivo', sans-serif; font-size: 36px; font-weight: 900">11.2%</span><span style="font-size: 14px; line-height: 1.45; color: #3D3D44">Combined (9% federal + 2.2% Ontario) on the first $500K, since July 1, 2026</span></div>
+<div style="padding: 22px; border-radius: 10px; background: #F6F4F0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; color: #55555C">General corporate rate</span><span style="font-family: 'Archivo', sans-serif; font-size: 36px; font-weight: 900">26.5%</span><span style="font-size: 14px; line-height: 1.45; color: #3D3D44">Combined (15% + 11.5%) above the small business limit</span></div>
+<div style="padding: 22px; border-radius: 10px; background: #F6F4F0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; color: #55555C">Sales tax</span><span style="font-family: 'Archivo', sans-serif; font-size: 36px; font-weight: 900">13% HST</span><span style="font-size: 14px; line-height: 1.45; color: #3D3D44">One harmonized tax, filed with the CRA</span></div>
+<div style="padding: 22px; border-radius: 10px; background: #111114; color: #FFFFFF; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; color: #CFCFD5">Federal + Ontario R&amp;D credits</span><span style="font-family: 'Archivo', sans-serif; font-size: 36px; font-weight: 900">35% + 8%</span><span style="font-size: 14px; line-height: 1.45; color: #CFCFD5">Enhanced SR&amp;ED plus the Ontario Innovation Tax Credit, both refundable</span></div>
+</div>
+</section>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<section aria-labelledby="credits-h" style="flex: 2 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 id="credits-h" style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">Ontario credits and programs</h2>
+<sc-for list="{{programs}}" as="p" hint-placeholder-count="3">
+<article style="border: 1px solid #E4E1DB; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 21px; font-weight: 800">{{p.name}}</h3>
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #F6F4F0">{{p.tag}}</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3D3D44">{{p.desc}}</p>
+<span style="font-size: 14px; font-weight: 700">{{p.amount}}</span>
+<span style="font-size: 12px; color: #55555C">Source: {{p.source}} · checked [DATE]</span>
+</article>
+</sc-for>
+<div style="padding: 20px; border-radius: 10px; background: #FBE9EA; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 15px; font-weight: 600">Plus every federal program, from IRAP to Canada Summer Jobs.</span>
+<a href="FundingFinder.dc.html" style="font-size: 14px; font-weight: 700; color: #8E1A20">Open the Funding Finder →</a>
+</div>
+
+<h2 style="margin: 24px 0 0; font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800">Latest from Ontario</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{news}}" as="n" hint-placeholder-count="4">
+<li style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #E4E1DB">
+<span style="flex: 0 0 64px; font-size: 13px; font-weight: 700; color: #55555C">{{n.date}}</span>
+<a href="#" style="font-size: 17px; font-weight: 700; line-height: 1.3">{{n.title}}</a>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<aside aria-label="Ontario ecosystem" style="flex: 1 1 300px; min-width: 260px; display: flex; flex-direction: column; gap: 16px">
+<div style="border-top: 3px solid #111114; padding-top: 14px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 800">Where to plug in</h2>
+<sc-for list="{{hubs}}" as="h" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid #E4E1DB">
+<span style="font-size: 16px; font-weight: 700">{{h.name}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #3D3D44">{{h.desc}}</span>
+</div>
+</sc-for>
+</div>
+<div style="background: #111114; color: #FFFFFF; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-size: 20px; font-weight: 800">Ontario Founder Brief</span>
+<span style="font-size: 14px; line-height: 1.5; color: #CFCFD5">The national newsletter, with an Ontario section on top.</span>
+<a href="Main.dc.html#newsletter" style="align-self: flex-start; background: #D7262E; color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 12px 18px; border-radius: 6px">Subscribe</a>
+</div>
+</aside>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      programs: [
+        { name: 'Ontario Innovation Tax Credit', tag: 'Refundable credit', desc: 'Stacks on top of federal SR&ED for Canadian-controlled private corporations doing R&D in Ontario.', amount: '8% of eligible Ontario R&D spending, up to [LIMIT]', source: 'ontario.ca' },
+        { name: 'Ontario Made Manufacturing Investment Tax Credit', tag: 'Refundable credit', desc: 'For CCPC manufacturers investing in buildings, machinery and equipment used in Ontario.', amount: '15% since May 15, 2025, up to $3M a year', source: 'ontario.ca' },
+        { name: 'Ontario Research and Development Tax Credit', tag: 'Non-refundable credit', desc: 'Reduces Ontario tax for corporations of any size doing eligible R&D in the province.', amount: '3.5% of eligible spending', source: 'ontario.ca' }
+      ],
+      news: [
+        { date: 'Nov 17', title: 'FOOD FORWARD Summit 2026 Builds a National Agenda' },
+        { date: 'Jul 1', title: "Ontario's small business tax rate drops to 2.2%: what it means for your 2026 return" },
+        { date: '[DATE]', title: '[ONTARIO STORY HEADLINE]' },
+        { date: '[DATE]', title: '[ONTARIO STORY HEADLINE]' }
+      ],
+      hubs: [
+        { name: 'MaRS Discovery District', desc: 'Toronto innovation hub for health, climate, fintech and enterprise startups.' },
+        { name: 'Communitech', desc: "Waterloo Region's tech hub, supporting founders and scaleups." },
+        { name: 'Invest Ottawa', desc: "Ottawa's economic development agency and startup accelerator." },
+        { name: 'Regional Innovation Centres', desc: 'Ontario-wide network of local advisers for early-stage companies. [CHECK CURRENT NAME]' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

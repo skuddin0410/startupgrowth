@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111114;text-decoration:none}
+a:hover{color:#D7262E}
+</style>
+</helmet>
+<header style="font-family: 'Inter', system-ui, sans-serif; color: #111114; width: 100%">
+<div style="background: #111114">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" aria-label="Startup Growth home" style="display: flex; flex-direction: column; text-decoration: none; font-family: 'Archivo', sans-serif; font-weight: 900; color: #FFFFFF; line-height: 0.92; letter-spacing: -0.01em">
+<span style="font-size: 22px">STARTUP</span>
+<span style="font-size: 22px; display: flex; align-items: center">GR<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 19px; height: 19px; margin: 0 1px"><circle cx="12" cy="12" r="11" fill="#D7262E"></circle><path d="M12 5.2l1.9 4.3 4.6.4-3.5 3 1.1 4.6L12 15.1l-4.1 2.4 1.1-4.6-3.5-3 4.6-.4z" fill="#FFFFFF"></path></svg>WTH</span>
+</a>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="font-size: 13px; color: #B9B9C0; font-weight: 500">Canada's magazine for founders</span>
+<button type="button" aria-label="Search" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #3A3A42; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+</button>
+<a href="Main.dc.html#newsletter" style="background: #D7262E; color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 12px 20px; border-radius: 6px; text-decoration: none">Subscribe free</a>
+</div>
+</div>
+</div>
+<nav aria-label="Sections" style="background: #FFFFFF; border-bottom: 1px solid #E4E1DB">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 24px">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="8">
+<a href="{{n.href}}" style="padding: 16px 0; font-size: 14px; font-weight: 600; color: {{n.color}}; box-shadow: {{n.bar}}">{{n.label}}</a>
+</sc-for>
+<a href="Tools.dc.html" style="margin-left: 6px; padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 700; background: {{toolsBg}}; color: {{toolsFg}}; border: 1px solid #111114">Founder tools</a>
+</div>
+</nav>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["none","Funding","Startups","Scaleups","Founders","Tech","Tax","Provinces","Podcast","Tools"],"default":"none"},"$preview":{"width":1440,"height":200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'none';
+    const list = [
+      ['Funding', 'Funding', 'FundingFinder.dc.html'],
+      ['Startups', 'Startups', '#'],
+      ['Scaleups', 'Scaleups', '#'],
+      ['Founders', 'Founders', '#'],
+      ['Tech', 'AI & Tech', '#'],
+      ['Tax', 'Tax & SR&ED', 'Calculators.dc.html'],
+      ['Provinces', 'Provinces', 'ProvinceHub.dc.html'],
+      ['Podcast', 'Podcast', '#']
+    ];
+    return {
+      items: list.map(([k, label, href]) => ({
+        label, href,
+        color: k === active ? '#D7262E' : '#111114',
+        bar: k === active ? 'inset 0 -3px 0 #D7262E' : 'none'
+      })),
+      toolsBg: active === 'Tools' ? '#111114' : '#FFFFFF',
+      toolsFg: active === 'Tools' ? '#FFFFFF' : '#111114'
+    };
+  }
+}
+</script>
+</body>
+</html>
