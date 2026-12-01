@@ -53,14 +53,19 @@ if (C.includeNewArticles !== false) {
   for (const m of meta) {
     if (posts.some((p) => p.slug === m.slug)) continue;
     const html = await fs.readFile(path.join(ROOT, 'content/new-articles', m.slug + '.html'), 'utf8');
+    let graphic = null;
+    try { graphic = await fs.readFile(path.join(ROOT, 'content/new-articles', m.slug + '.graphic.html'), 'utf8'); } catch {}
+    const imgFile = path.join(ROOT, 'public/images/articles', m.slug + '.jpg');
+    const hasImg = fss.existsSync(imgFile);
+    const coverWord = { 'canada-growth-incentive-explained': '$15M', 'sred-just-doubled': '$6M', 'early-stage-money-is-drying-up': '−40%' }[m.slug];
     posts.push({
       id: 'new-' + m.slug, type: 'post', slug: m.slug, path: '/' + m.slug + '/',
       date: '2026-11-30T09:00:00', modified: '2026-12-01T09:00:00',
       title: m.title, excerpt: m.excerpt, kicker: m.kicker, keyPoints: m.keyPoints, sources: m.sources, minutes: m.minutes,
       author: { name: 'Startup Growth Editorial Team', slug: 'editorial-team' },
       categories: (cats[m.slug] || ['latest-news']).filter((c) => catBySlug[c] || true), tags: [],
-      image: { full: '/images/articles/' + m.slug + '.jpg', large: '/images/articles/' + m.slug + '.jpg', thumb: '/images/articles/' + m.slug + '.jpg', width: 1920, height: 1080, alt: m.title },
-      words: 0, html, isNew: true
+      image: hasImg ? { full: '/images/articles/' + m.slug + '.jpg', large: '/images/articles/' + m.slug + '.jpg', thumb: '/images/articles/' + m.slug + '.jpg', width: 1280, height: 720, alt: m.title } : null,
+      graphic, coverWord, words: 0, html, isNew: true
     });
   }
 }
@@ -85,7 +90,7 @@ const cleanHtml = (html) => String(html || '')
 const cover = (p, i, cls = '') => {
   const href = p.path;
   if (p.image && p.image.thumb) return `<a class="cover ${cls}" href="${href}" tabindex="-1" aria-hidden="true"><img src="${esc(p.image.thumb)}" alt="" loading="lazy" decoding="async"></a>`;
-  const word = labelOf(p).split(/[ &]/)[0];
+  const word = p.coverWord || labelOf(p).split(/[ &]/)[0];
   return `<a class="cover ${cls}" href="${href}" tabindex="-1" aria-hidden="true"><span class="ph ${tone(i)}">${esc(word)}</span></a>`;
 };
 
@@ -231,7 +236,7 @@ function archive({ base, title, intro, list, active, kicker }) {
   const seconds = take(featured.slice(1).concat(posts), 2);
   const latest = take(posts, 6);
   const rows = (C.homeRows || []).map((k) => sectionByKey[k]).filter(Boolean).map((s) => ({ s, items: take(posts.filter((p) => sectionOf(p) === s), 3) })).filter((r) => r.items.length);
-  const leadImg = lead.image ? `<a class="cover" href="${lead.path}" tabindex="-1" aria-hidden="true"><img src="${esc(lead.image.large)}" alt="" fetchpriority="high"></a>` : cover(lead, 0);
+  const leadImg = lead.image ? `<a class="cover" href="${lead.path}" tabindex="-1" aria-hidden="true"><img src="${esc(lead.image.large)}" alt="" fetchpriority="high"></a>` : lead.graphic ? `<a href="${lead.path}" style="display:block">${lead.graphic}</a>` : cover(lead, 0);
   const body = `
 <section class="wrap hero" aria-label="Top stories">
 <article class="hero-main">${leadImg}<span class="kicker">${kickerOf(lead)}</span><h1><a href="${lead.path}">${esc(lead.title)}</a></h1>${lead.excerpt ? `<p class="dek">${esc(trunc(lead.excerpt, 240))}</p>` : ''}<span class="meta">${lead.author ? esc(lead.author.name) + ' · ' : ''}${fmtDate(lead.date)} · ${mins(lead)} min read</span></article>
@@ -266,7 +271,7 @@ for (const p of posts) {
   const share = encodeURIComponent(SITE + p.path), st = encodeURIComponent(p.title);
   const tagLinks = (p.tags || []).map((t) => tagBySlug[t]).filter(Boolean).map((t) => `<a href="/tag/${t.slug}/">${esc(t.name)}</a>`)
     .concat((p.categories || []).map((c) => catBySlug[c]).filter((c) => c && c.slug !== 'uncategorized').map((c) => `<a href="/category/${c.slug}/">${esc(c.name)}</a>`));
-  const fig = p.image ? `<figure class="a-figure"><img src="${esc(p.image.large || p.image.full)}" alt="${esc(p.image.alt || '')}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''} fetchpriority="high">${p.image.caption ? `<figcaption>${esc(p.image.caption)}</figcaption>` : ''}</figure>` : '';
+  const fig = !p.image && p.graphic ? `<div class="a-figure">${p.graphic}</div>` : p.image ? `<figure class="a-figure"><img src="${esc(p.image.large || p.image.full)}" alt="${esc(p.image.alt || '')}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''} fetchpriority="high">${p.image.caption ? `<figcaption>${esc(p.image.caption)}</figcaption>` : ''}</figure>` : '';
   const authorUrl = p.author && p.author.slug ? `/author/${p.author.slug}/` : null;
   const body = `<article>
 <header class="a-head"><span class="kicker">${kickerOf(p)}</span><h1>${esc(p.title)}</h1>${showDek ? `<p class="dek">${esc(p.excerpt)}</p>` : ''}

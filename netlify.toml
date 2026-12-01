@@ -1,6 +1,11 @@
+# Netlify runs this on every deploy: copy all content + images from WordPress, then build the site.
+# After the move (once WordPress is switched off), change the command to just "node scripts/build.mjs".
 [build]
-  command = "npm run build"
+  command = "node scripts/import-wordpress.mjs && node scripts/build.mjs"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "20"
+  # PREVIEW hides the site from search engines and shows a "preview" banner.
+  # DELETE THIS LINE when the site goes live on startupgrowth.ca.
+  PREVIEW = "1"
