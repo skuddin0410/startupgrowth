@@ -364,6 +364,7 @@ ${topics.slice(2).map((t, i) => topicBlock(t.sec, t.items, i % 2 === 0)).join('\
 <p>Startup Growth Magazine is free to read: founder interviews, funding news and practical advice for Canada's startups and scaleups.</p>
 <ul><li><span class="mi" aria-hidden="true">✦</span><span><strong>Founder interviews</strong> with Canadian builders, investors and ecosystem leaders</span></li><li><span class="mi" aria-hidden="true">$</span><span><strong>Practical advice</strong> on funding, SR&amp;ED, hiring, AI and growth</span></li><li><span class="mi" aria-hidden="true">★</span><span><strong>Free to read</strong>, online or in the digital edition</span></li></ul>
 <div class="mag-btns"><a class="btn btn-red" href="${esc(C.links.latestIssue)}">Read the latest issue</a><a class="btn ab-btn-ghost" href="/subscription/">Subscribe free</a></div>
+${(slider && slider.issues || []).length ? `<div class="mag-past"><span class="lbl">Recent issues</span><div class="mag-past-row">${slider.issues.map((x) => `<a href="${esc(C.links.latestIssue)}" class="mag-iss"><img src="${esc(x.cover)}" alt="${esc(x.label + ': ' + x.title)}" loading="lazy" width="90" height="116"><span><small>${esc(x.label)}</small>${esc(x.title)}</span></a>`).join('')}</div></div>` : ''}
 </div></div></section>
 
 <section class="wrap explore" aria-labelledby="ex-h">

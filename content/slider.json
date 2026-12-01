@@ -3,48 +3,105 @@
   "autoplaySeconds": 7,
   "slides": [
     {
-      "eyebrow": ["Insights", "Stories", "Opportunities"],
+      "eyebrow": [
+        "Insights",
+        "Stories",
+        "Opportunities"
+      ],
       "headline": "Fuelling Canada's next generation of startups",
       "accent": "startups",
       "text": "Founder stories, funding news and practical tools to help Canadian startups launch, raise and scale.",
-      "primary": { "label": "Read latest issue", "href": "LATEST_ISSUE" },
-      "secondary": { "label": "Subscribe free", "href": "/subscription/" },
-      "cover": "",
-      "coverAlt": "Startup Growth Magazine, latest issue",
+      "primary": {
+        "label": "Read latest issue",
+        "href": "LATEST_ISSUE"
+      },
+      "secondary": {
+        "label": "Subscribe free",
+        "href": "/subscription/"
+      },
+      "cover": "/images/covers/october-2026.jpg",
+      "coverAlt": "Startup Growth Magazine, Issue 5, October 2026: Startup Growth Awards 2026 winners",
       "theme": "red"
     },
     {
-      "eyebrow": ["Founders", "Scaleups", "Investors"],
+      "eyebrow": [
+        "Founders",
+        "Scaleups",
+        "Investors"
+      ],
       "headline": "Stories of the founders building Canada",
       "accent": "founders",
       "text": "In-depth interviews with the people behind Canada's fastest-growing companies, and the lessons behind their growth.",
-      "primary": { "label": "Read the interviews", "href": "/section/interviews/" },
-      "secondary": { "label": "Share your story", "href": "SHARE_STORY" },
-      "cover": "",
-      "coverAlt": "Startup Growth Magazine cover",
+      "primary": {
+        "label": "Read the interviews",
+        "href": "/section/interviews/"
+      },
+      "secondary": {
+        "label": "Share your story",
+        "href": "SHARE_STORY"
+      },
+      "cover": "/images/covers/august-2026.jpg",
+      "coverAlt": "Startup Growth Magazine, Issue 3, August 2026: Harnessing AI to power B.C.’s next wave of startups",
       "theme": "plum"
     },
     {
-      "eyebrow": ["Funding", "Deadlines", "Calculators"],
+      "eyebrow": [
+        "Funding",
+        "Deadlines",
+        "Calculators"
+      ],
       "headline": "Free tools for Canadian founders",
       "accent": "Free tools",
       "text": "Find federal funding, track every filing deadline, and estimate your SR&ED refund and runway in minutes.",
-      "primary": { "label": "Open founder tools", "href": "/tools/" },
-      "secondary": { "label": "Funding Finder", "href": "/tools/funding-finder/" },
-      "cover": "",
-      "coverAlt": "Startup Growth Magazine cover",
+      "primary": {
+        "label": "Open founder tools",
+        "href": "/tools/"
+      },
+      "secondary": {
+        "label": "Funding Finder",
+        "href": "/tools/funding-finder/"
+      },
+      "cover": "/images/covers/july-2026.jpg",
+      "coverAlt": "Startup Growth Magazine, Issue 2, July 2026: Toronto Tech Week 2026",
       "theme": "ink"
     },
     {
-      "eyebrow": ["Awards", "Recognition", "Community"],
+      "eyebrow": [
+        "Awards",
+        "Recognition",
+        "Community"
+      ],
       "headline": "CanadianSME Startup Growth Awards 2026",
       "accent": "Awards",
       "text": "Celebrating the startups and founders shaping Canada's innovation economy. Meet this year's winners.",
-      "primary": { "label": "See the winners", "href": "/section/awards/" },
-      "secondary": { "label": "Watch the podcast", "href": "/podcast/" },
-      "cover": "",
-      "coverAlt": "Startup Growth Awards 2026",
+      "primary": {
+        "label": "See the winners",
+        "href": "/section/awards/"
+      },
+      "secondary": {
+        "label": "Watch the podcast",
+        "href": "/podcast/"
+      },
+      "cover": "/images/covers/october-2026.jpg",
+      "coverAlt": "Startup Growth Awards 2026 winners, Startup Growth Magazine October 2026",
       "theme": "gold"
+    }
+  ],
+  "issues": [
+    {
+      "cover": "/images/covers/october-2026.jpg",
+      "label": "Issue 5 · October 2026",
+      "title": "Startup Growth Awards 2026 winners"
+    },
+    {
+      "cover": "/images/covers/august-2026.jpg",
+      "label": "Issue 3 · August 2026",
+      "title": "Harnessing AI to power B.C.’s next wave of startups"
+    },
+    {
+      "cover": "/images/covers/july-2026.jpg",
+      "label": "Issue 2 · July 2026",
+      "title": "Toronto Tech Week 2026"
     }
   ]
 }
