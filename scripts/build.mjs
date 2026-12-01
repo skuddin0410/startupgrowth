@@ -29,6 +29,7 @@ const PREVIEW = !!process.env.PREVIEW;
 const readJSON = async (p, fallback) => { try { return JSON.parse(await fs.readFile(path.join(ROOT, p), 'utf8')); } catch { return fallback; } };
 let posts = await readJSON('content/posts.json', null);
 if (!posts) { console.error('content/posts.json not found. Run: node scripts/import-wordpress.mjs'); process.exit(1); }
+posts = posts.filter((p) => !/^test-post-/i.test(p.slug || '') && !/^test post\b/i.test(p.title || ''));
 const pages = await readJSON('content/pages.json', []);
 const PROVINCES = await readJSON('content/provinces.json', []);
 const categories = await readJSON('content/categories.json', []);
@@ -87,7 +88,8 @@ const labelOf = (p) => { const s = sectionOf(p); if (s) return s.label; const c 
 // Forms from WordPress plugins cannot work on a static site: swap them for a note.
 const cleanHtml = (html) => String(html || '')
   .replace(/<form[\s\S]*?<\/form>/gi, '<p class="small">[This form was part of the old WordPress site. Your developer should reconnect it — see README.]</p>')
-  .replace(/<p>\s*(&nbsp;|\u00a0)?\s*<\/p>/gi, '');
+  .replace(/<p>\s*(&nbsp;|\u00a0)?\s*<\/p>/gi, '')
+  .replace(/<h1(\s[^>]*)?>/gi, '<h2$1>').replace(/<\/h1>/gi, '</h2>');
 
 const cover = (p, i, cls = '') => {
   const href = p.path;
@@ -132,8 +134,13 @@ function footer() {
 </div></footer>`;
 }
 
-function layout({ title, description, url, image, type = 'website', active, body, jsonld, scripts = [], noindex = false, published, modified }) {
-  const full = title === C.siteName ? title : title + ' | Startup Growth';
+const ORG_LD = { '@context': 'https://schema.org', '@type': 'NewsMediaOrganization', '@id': SITE + '/#org', name: C.siteName, alternateName: 'Startup Growth', url: SITE + '/', slogan: 'Canada’s Premier Startup & Scale-Up Magazine', logo: { '@type': 'ImageObject', url: SITE + '/assets/logo-dark.png', width: 313, height: 120 }, areaServed: { '@type': 'Country', name: 'Canada' }, parentOrganization: { '@type': 'Organization', name: 'CanadianSME Small Business Magazine', url: 'https://canadiansme.ca/' }, address: { '@type': 'PostalAddress', streetAddress: '6345 Dixie Rd, Unit 202', addressLocality: 'Mississauga', addressRegion: 'ON', addressCountry: 'CA' }, email: 'info@startupgrowth.ca', sameAs: Object.values(C.social || {}).filter((u) => /^https?:/.test(u || '')) };
+function layout({ title, description, url, image, imageAlt, type = 'website', active, body, jsonld, scripts = [], noindex = false, published, modified, crumbs, seoTitle }) {
+  const full = seoTitle || (title === C.siteName ? title : title.length > 52 ? title : title + ' | Startup Growth');
+  const ld = [ORG_LD];
+  if (jsonld) ld.push(jsonld);
+  if (crumbs && crumbs.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) });
+  const desc = trunc(description || C.tagline, 158);
   const canon = SITE + url;
   const og = image ? (image.startsWith('http') ? image : SITE + image) : SITE + '/images/og-default.jpg';
   return `<!doctype html>
@@ -142,26 +149,39 @@ function layout({ title, description, url, image, type = 'website', active, body
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
-<meta name="description" content="${esc(trunc(description || C.tagline, 160))}">
+<meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canon)}">
-${noindex || PREVIEW ? '<meta name="robots" content="noindex">' : ''}
+<link rel="alternate" hreflang="en-CA" href="${esc(canon)}">
+<link rel="alternate" hreflang="x-default" href="${esc(canon)}">
+${noindex || PREVIEW ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'}
+<meta name="theme-color" content="#111114">
+<meta name="geo.region" content="CA">
+<meta name="geo.placename" content="Canada">
 <script>window.SG_BASE=${JSON.stringify(BASE)}</script>
 <meta property="og:site_name" content="${esc(C.siteName)}">
+<meta property="og:locale" content="en_CA">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(trunc(description || C.tagline, 200))}">
 <meta property="og:url" content="${esc(canon)}">
 <meta property="og:image" content="${esc(og)}">
+<meta property="og:image:alt" content="${esc(imageAlt || title)}">
+${image ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(og)}">
 ${published ? `<meta property="article:published_time" content="${esc(published)}">` : ''}${modified ? `\n<meta property="article:modified_time" content="${esc(modified)}">` : ''}
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${VERSION}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Startup Growth Magazine" href="/feed.xml">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
+<script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 ${PREVIEW ? '<div style="background:#FFE08A;color:#111114;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;text-align:center">Preview of the new startupgrowth.ca · articles copied from the current site · not yet live</div>' : ''}
 ${header(active)}
 <main id="main">
@@ -253,7 +273,9 @@ function archive({ base, title, intro, list, active, kicker, head = '' }) {
 <form class="lst-search" action="/search/" role="search"><label class="sr-only" for="lsq">Search all articles</label><input id="lsq" type="search" name="q" placeholder="Search all articles" autocomplete="off"><button type="submit" aria-label="Search">${ICON_SEARCH}</button></form></section>
 <div class="wrap lst">${archiveSide(base)}<div class="lst-main"><div class="lst-grid">${slice.map(lcard).join('') || '<div class="empty">No stories here yet.</div>'}</div>
 <div class="lst-foot"><span>Showing <strong>${list.length ? from : 0}–${to}</strong> of ${list.length}</span>${pager2(base, page, total)}</div></div></div>`;
-    out(url, layout({ title: page > 1 ? `${title} (page ${page})` : title, description: intro || `${title} — stories from Startup Growth Magazine.`, url, active, body }));
+    const kw = kicker === 'Author' ? `${title}, author at Startup Growth` : kicker === 'All stories' ? 'Latest Canadian startup news' : kicker === 'Section' ? `${title} news for Canadian startups` : kicker === 'Tag' ? `${title}: stories for Canadian founders` : `${title}: Canadian startup articles`;
+    out(url, layout({ title: page > 1 ? `${title} (page ${page})` : title, seoTitle: `${kw}${page > 1 ? ` (page ${page})` : ''} | Startup Growth`, description: (intro ? trunc(intro, 110) + ' ' : `${title} for Canadian founders, startups and scaleups. `) + `Read ${list.length} ${list.length === 1 ? 'story' : 'stories'} from Startup Growth Magazine, Canada’s startup and scale-up magazine.`, url, active, body,
+      crumbs: [[kicker === 'All stories' ? 'All stories' : title, base]], jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + url, inLanguage: 'en-CA', isPartOf: { '@type': 'WebSite', url: SITE + '/', name: C.siteName } } }));
   }
 }
 
@@ -381,7 +403,7 @@ ${PROVINCES.length ? `<section class="band pv-home" aria-labelledby="pv-h"><div 
 <a class="promo paper" href="/latest/"><span class="kicker">Archive</span><span class="t">Every story, newest first</span><p>Browse all ${posts.length} articles from Startup Growth.</p><span class="more">All stories →</span></a>
 </div>
 <section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Building something in Canada? Tell us.</h2><p>Founders pitch their story, raise or milestone to our editors. We read every one.</p></div><a class="btn btn-ink" href="${esc(C.links.shareYourStory)}">Share your story</a></div></section>`;
-  out('/', layout({ title: C.siteName, description: 'News, funding and tools for Canadian founders, startups and scaleups.', url: '/', body,
+  out('/', layout({ title: C.siteName, seoTitle: 'Startup Growth Magazine: Canadian startup news, funding and founder stories', description: 'Canada’s premier startup and scale-up magazine: funding news, founder interviews, provincial guides and free tools for Canadian startups.', url: '/', body,
     jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: C.siteName, url: SITE + '/', potentialAction: { '@type': 'SearchAction', target: SITE + '/search/?q={q}', 'query-input': 'required name=q' } } }));
 }
 
@@ -443,11 +465,14 @@ ${STORY_BANNER()}
 ${newsletter(true)}`;
   out(p.path, layout({
     title: p.seoTitle ? p.seoTitle.replace(/\s*[-|–]\s*Startup Growth.*$/i, '') : p.title,
-    description: p.seoDescription || p.excerpt, url: p.path, image: p.image && p.image.large, type: 'article', active: s && s.key, body,
-    published: p.date, modified: p.modified,
-    jsonld: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: p.title, description: p.excerpt, datePublished: p.date, dateModified: p.modified,
-      image: p.image ? [SITE + p.image.large] : undefined, author: p.author ? { '@type': p.isNew ? 'Organization' : 'Person', name: p.author.name } : undefined,
-      publisher: { '@type': 'Organization', name: C.siteName, logo: { '@type': 'ImageObject', url: SITE + '/favicon.svg' } }, mainEntityOfPage: SITE + p.path }
+    description: p.seoDescription || p.excerpt, url: p.path, image: p.image && p.image.large, imageAlt: (p.image && p.image.alt) || p.title, type: 'article', active: s && s.key, body,
+    published: p.date, modified: p.modified, crumbs: [[crumbLabel, crumbHref], [p.title, p.path]],
+    jsonld: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: trunc(p.title, 110), description: p.seoDescription || p.excerpt, datePublished: p.date, dateModified: p.modified || p.date,
+      inLanguage: 'en-CA', isAccessibleForFree: true, articleSection: crumbLabel, keywords: (p.tags || []).map((t) => tagBySlug[t] && tagBySlug[t].name).filter(Boolean).join(', ') || undefined,
+      wordCount: String(p.html || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length,
+      image: p.image ? [/^https?:/.test(p.image.large) ? p.image.large : SITE + p.image.large] : [SITE + '/images/og-default.jpg'],
+      author: p.author ? { '@type': p.isNew ? 'Organization' : 'Person', name: p.author.name, url: p.author.slug && !p.isNew ? SITE + `/author/${p.author.slug}/` : SITE + '/' } : { '@type': 'Organization', name: C.siteName, url: SITE + '/' },
+      publisher: { '@id': SITE + '/#org' }, mainEntityOfPage: { '@type': 'WebPage', '@id': SITE + p.path } }
   }));
 }
 
@@ -542,7 +567,7 @@ for (const p of pages) {
   out(p.path, layout({ title: p.title, description: p.seoDescription || p.excerpt, url: p.path, body: pageHead(p.title, '', null) + prosePage(p) }));
 }
 {
-  out('/subscription/', layout({ title: 'Subscribe', description: 'Get The Founder Brief, free every Tuesday.', url: '/subscription/',
+  out('/subscription/', layout({ title: 'Subscribe', description: 'Subscribe free to The Founder Brief: Canadian startup news, funding calls and deadlines in your inbox every Tuesday, plus the Startup Growth digital magazine.', url: '/subscription/',
     body: pageHead('Subscribe', 'Free, every Tuesday: the raises, funding calls and deadlines that matter to Canadian founders.', 'Subscribe') + newsletter(true) + (imported['subscription'] && imported['subscription'].html.trim() ? prosePage(imported['subscription']) : '') }));
   for (const [slug, title] of [['privacy', 'Privacy policy'], ['terms', 'Terms of use']]) {
     if (imported[slug]) continue;
@@ -690,14 +715,14 @@ ${local.length ? `<section class="pv-block" aria-labelledby="pv-ls">${eyebrow('F
 <div class="pv-cta"><a class="pv-cta-a" href="/tools/funding-finder/"><span class="lbl">Funding finder</span><strong>Grants and financing for ${esc(nm)}</strong><span class="more">See programs →</span></a>
 <div class="pv-cta-b"><strong>${esc(nm)} deadlines in your inbox</strong><p>The Founder Brief flags CRA and provincial dates for where you operate.</p><a class="btn btn-red" href="/subscription/">Subscribe free</a></div></div>
 </div></div>`;
-    out(`/provinces/${P.slug}/`, layout({ title: P.seoTitle || `${nm}: startup and small business guide`, description: P.tagline, url: `/provinces/${P.slug}/`, active: 'provinces', image: P.cityPhoto || undefined, body,
+    out(`/provinces/${P.slug}/`, layout({ title: P.seoTitle || `${nm}: startup and small business guide`, seoTitle: `Start a business in ${nm}: taxes, grants and registration | Startup Growth`, description: `${P.tagline} A guide for founders starting and growing a business in ${nm}.`, crumbs: [['Provinces', '/provinces/'], [nm, `/provinces/${P.slug}/`]], url: `/provinces/${P.slug}/`, active: 'provinces', image: P.cityPhoto || undefined, body,
       jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: `Doing business in ${nm}`, description: P.tagline, url: SITE + `/provinces/${P.slug}/` } }));
   }
   const nat = ((PROVINCES[0].stats || [])[1] || {}).note || '';
   const natNum = (nat.match(/[\d,]+/) || [''])[0];
   const pimg = (P) => P.cityPhoto ? `<img src="${esc(P.cityPhoto)}" alt="" loading="lazy">` : '';
   const fv = (P, i) => ((P.facts || [])[i] || {}).value || '—';
-  out('/provinces/', layout({ title: 'Provinces and territories: startup and small business guides', description: 'Sales tax, workers’ compensation, payroll tax, registration and funding for every Canadian province and territory.', url: '/provinces/', active: 'provinces',
+  out('/provinces/', layout({ title: 'Provinces and territories: startup and small business guides', seoTitle: 'Start a business in Canada: guides for every province and territory | Startup Growth', crumbs: [['Provinces', '/provinces/']], description: 'Sales tax, workers’ compensation, payroll tax, registration and funding for every Canadian province and territory.', url: '/provinces/', active: 'provinces',
     body: `<section class="pvx-hero"><div class="wrap pvx-hero-in">
 <div class="pvx-hero-txt"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Provinces</span></nav>${eyebrow('Where you build', true)}
 <h1>Business in your <span>province</span></h1>
@@ -733,7 +758,7 @@ if (TEAM) {
   const T = TEAM, L = T.leader;
   const teamNames = new Set([L.name, ...T.members.map((m) => m.name)].map((n) => n.toLowerCase()));
   const contributors = authorList.filter((a) => !teamNames.has(a.name.toLowerCase())).slice(0, 8);
-  out('/our-team/', layout({ title: 'Our team', description: 'Meet the team behind Startup Growth Magazine.', url: '/our-team/',
+  out('/our-team/', layout({ title: 'Our team', description: 'Meet the team behind Startup Growth Magazine, Canada’s premier startup and scale-up magazine: editors, writers and the people behind our podcast and awards.', url: '/our-team/',
     body: `<section class="tm-hero"><div class="wrap tm-hero-in"><div class="tm-hero-txt"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/about-us/">About</a><span aria-hidden="true">/</span><span>Our team</span></nav>${eyebrow('Our team', true)}<h1>The people behind <span>Startup Growth</span></h1><p>Meet the team that publishes Startup Growth Magazine, hosts the Startup Growth Podcast and celebrates Canada’s founders at the CanadianSME Startup Growth Awards.</p><div class="tm-btns"><a class="btn btn-red" href="/contact-us/">Contact the team →</a><a class="btn pv-ghost" href="/about-us/">About Startup Growth</a></div></div>
 <div class="tm-tiles" aria-hidden="true"><span class="t1"><img src="/assets/logo-white.png" alt="" width="150" height="58"><b>Magazine</b></span><span class="t2"><b>Podcast</b><i>Founders, in their own words</i></span><span class="t3"><b>Awards</b><i>Startup Growth Awards</i></span></div></div></section>
 <section class="wrap tm-lead" aria-labelledby="tm-l">${personAv(L, 'tm-lead-av')}<div>${eyebrow(L.role)}<h2 id="tm-l">${esc(L.name)}</h2><p>${esc(L.bio)}</p><div class="tm-links"><a href="mailto:${esc(L.email)}">✉ ${esc(L.email)}</a><a href="${tel(L.phone)}">☏ ${esc(L.phone)}</a></div></div></section>
@@ -763,7 +788,7 @@ ${contributors.length ? `<section class="wrap" style="padding-top:48px;padding-b
 {
   const top = authorList.slice(0, 3), rest = authorList.slice(3);
   const latestOf = (a) => a.list[0];
-  out('/our-authors/', layout({ title: 'Our authors', description: 'The writers and editors behind Startup Growth Magazine.', url: '/our-authors/',
+  out('/our-authors/', layout({ title: 'Our authors', description: 'Meet the editors, reporters, founders and experts who write about Canadian startups, funding and growth for Startup Growth Magazine.', url: '/our-authors/',
     body: `<div class="lst-crumbs"><div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/about-us/">About</a><span aria-hidden="true">/</span><span>Our authors</span></nav></div></div>
 <section class="wrap lst-head"><div class="lst-head-txt">${eyebrow('Contributors')}<h1>Our authors</h1><p>The editors, reporters and founders who write for Startup Growth: ${authorList.length} contributors and ${posts.filter((p) => !p.isNew).length} stories about Canada’s startups.</p></div><div class="au-head-btns"><a class="btn btn-ink" href="mailto:info@startupgrowth.ca?subject=Writing%20for%20Startup%20Growth">Write for us</a><a class="btn btn-line" href="/our-team/">Meet the team</a></div></section>
 <section class="wrap au-top" aria-label="Most published">${top.map((a, i) => { const l = latestOf(a); return `<article class="au-feat"><a class="au-feat-h" href="/author/${a.slug}/"><span class="au-av au-av-lg" aria-hidden="true">${esc(initialsOf(a.name))}</span><span><span class="kicker">${TEAM && TEAM.leader && TEAM.leader.name === a.name ? esc(TEAM.leader.role) : 'Contributor'}</span><strong>${esc(a.name)}</strong><span class="meta">${a.list.length} stories</span></span></a>${l ? `<div class="au-latest"><span class="lbl">Latest</span><a href="${l.path}">${esc(l.title)}</a><span class="meta">${fmtDate(l.date)}</span></div>` : ''}<a class="more" href="/author/${a.slug}/">All stories by ${esc(a.name.split(' ')[0])} →</a></article>`; }).join('')}</section>
@@ -800,7 +825,7 @@ files.set('404.html', layout({ title: 'Page not found', description: 'Page not f
 files.set('search-index.json', JSON.stringify(posts.map((p) => ({ t: p.title, e: trunc(p.excerpt, 200), c: labelOf(p), u: BASE + p.path, d: p.date, dl: fmtDate(p.date), i: p.image ? (p.image.thumb.startsWith('/') ? BASE + p.image.thumb : p.image.thumb) : '' }))));
 const urls = [...files.keys()].filter((f) => f.endsWith('index.html') && !f.startsWith('search/')).map((f) => '/' + f.replace(/index\.html$/, ''));
 const lastmod = Object.fromEntries(posts.map((p) => [p.path, (p.modified || p.date).slice(0, 10)]));
-files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${esc(SITE + u)}</loc>${lastmod[u] ? `<lastmod>${lastmod[u]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${esc(SITE + u)}</loc><lastmod>${lastmod[u] || BUILD_DATE.toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 files.set('robots.txt', PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /search/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const rssDate = (d) => new Date(d).toUTCString();
 files.set('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>${esc(C.siteName)}</title><link>${SITE}/</link><description>${esc(C.tagline)}</description><language>${C.language || 'en-CA'}</language>\n<atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n${posts.slice(0, 30).map((p) => `<item><title>${esc(p.title)}</title><link>${SITE}${p.path}</link><guid isPermaLink="true">${SITE}${p.path}</guid><pubDate>${rssDate(p.date)}</pubDate>${p.author ? `<dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">${esc(p.author.name)}</dc:creator>` : ''}<description>${esc(p.excerpt)}</description><content:encoded><![CDATA[${String(p.html).replace(/\]\]>/g, ']]&gt;').replace(/(src|href)="\//g, `$1="${SITE}/`)}]]></content:encoded></item>`).join('\n')}\n</channel></rss>\n`);

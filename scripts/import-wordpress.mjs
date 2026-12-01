@@ -190,6 +190,7 @@ async function main() {
   const pages = (await getAll('pages', embed)).map(mapPost).filter((p) => !skip.has(p.slug));
 
   // Author names and SEO tags: read them from each published article page when the API doesn't expose them.
+  function decodeEntities(t) { return String(t).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&rsquo;/g, '’').replace(/&lsquo;/g, '‘').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&ndash;/g, '–').replace(/&mdash;/g, '—').replace(/&hellip;/g, '…'); }
   const needMeta = posts.filter((p) => !p.author || !p.seoDescription);
   if (needMeta.length && !process.env.SKIP_PAGE_META) {
     let done = 0, idx = 0;
@@ -202,7 +203,11 @@ async function main() {
           if (res.ok) {
             const html = await res.text();
             const head = html.slice(0, html.indexOf('</head>') > 0 ? html.indexOf('</head>') : 200000);
-            if (!p.seoDescription) p.seoDescription = attr(head, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) || attr(head, /<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']*)["']/i) || null;
+            if (!p.seoDescription) {
+              const metas = head.match(/<meta\b[^>]*>/gi) || [];
+              const pick = (key) => { for (const m of metas) { const k = (m.match(/\b(?:name|property)\s*=\s*["']([^"']+)["']/i) || [])[1]; if (k && k.toLowerCase() === key) { const c = (m.match(/\bcontent\s*=\s*"([^"]*)"/i) || m.match(/\bcontent\s*=\s*'([^']*)'/i) || [])[1]; if (c) return decodeEntities(c).trim(); } } return null; };
+              p.seoDescription = pick('description') || pick('og:description') || null;
+            }
             if (!p.seoTitle) { const t = attr(head, /<title[^>]*>([^<]*)<\/title>/i); if (t) p.seoTitle = t; }
             if (!p.author) {
               const a = html.match(/<a[^>]+href=["'][^"']*\/author\/([^\/"']+)\/?["'][^>]*>([\s\S]*?)<\/a>/i);
