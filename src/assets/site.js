@@ -64,3 +64,47 @@
     input.addEventListener('input', run);
   }
 })();
+
+/* Homepage slider: autoplay (paused on hover/focus and for reduced motion), dots, arrows, keys, swipe. */
+(function () {
+  'use strict';
+  var root = document.querySelector('.hs');
+  if (!root) return;
+  var slides = root.querySelectorAll('.hs-slide');
+  var dots = root.querySelectorAll('.hs-dot');
+  if (slides.length < 2) { var c = root.querySelector('.hs-controls'); if (c) c.hidden = true; return; }
+  var cur = 0, timer = null, paused = false;
+  var delay = (parseFloat(root.getAttribute('data-autoplay')) || 7) * 1000;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(n) {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) {
+      var on = i === cur;
+      s.classList.toggle('is-active', on);
+      if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      s.querySelectorAll('a').forEach(function (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
+    });
+    dots.forEach(function (d, i) { d.classList.toggle('is-active', i === cur); if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+  }
+  function start() { stop(); if (!still && !paused) timer = setInterval(function () { go(cur + 1); }, delay); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  root.querySelector('.hs-next').addEventListener('click', function () { go(cur + 1); start(); });
+  root.querySelector('.hs-prev').addEventListener('click', function () { go(cur - 1); start(); });
+  dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); start(); }); });
+  root.addEventListener('mouseenter', function () { paused = true; stop(); });
+  root.addEventListener('mouseleave', function () { paused = false; start(); });
+  root.addEventListener('focusin', function () { paused = true; stop(); });
+  root.addEventListener('focusout', function () { paused = false; start(); });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { go(cur + 1); } else if (e.key === 'ArrowLeft') { go(cur - 1); }
+  });
+  var x0 = null;
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); start(); }
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  start();
+})();

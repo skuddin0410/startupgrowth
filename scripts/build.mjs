@@ -226,6 +226,40 @@ function archive({ base, title, intro, list, active, kicker }) {
   }
 }
 
+/* ---------- homepage slider (content/slider.json) ---------- */
+const slider = await readJSON('content/slider.json', null);
+const SKYLINE = '<svg class="hs-sky" aria-hidden="true" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 220V170h40v-30h30v40h25v-60h35v60h20v-90h40v90h18v-40h30v40h22V95h12l6-50 6 50h12v125h20v-70h45v70h25v-110h30v110h20v-55h40v55h30V60h8V20h6l3-20 3 20h6v40h8v160h25v-80h35v80h20v-120h40v120h30v-65h28v65h22v-95h36v95h24v-45h30v45h28V80h44v140h20v-60h30v60h26v-100h34v100h24v-50h40v50h30v-85h30v85h28v-40h36v40h30v-120h40v120h24v-60h40v60H1440V220z" fill="currentColor"/></svg>';
+function sliderHtml() {
+  if (!slider || !slider.slides || !slider.slides.length) return '';
+  const link = (h) => h === 'LATEST_ISSUE' ? C.links.latestIssue : h === 'SHARE_STORY' ? C.links.shareYourStory : h;
+  const head = (t, a) => {
+    if (!a) return esc(t);
+    const i = t.toLowerCase().indexOf(a.toLowerCase());
+    if (i < 0) return esc(t);
+    return esc(t.slice(0, i)) + '<span class="hs-accent">' + esc(t.slice(i, i + a.length)) + '</span>' + esc(t.slice(i + a.length));
+  };
+  const n = slider.slides.length;
+  const slides = slider.slides.map((sl, i) => `<div class="hs-slide hs-${esc(sl.theme || 'red')}${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}"${i === 0 ? '' : ' aria-hidden="true"'}>
+${sl.background ? `<img class="hs-bg" src="${esc(sl.background)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>` : ''}
+<div class="hs-glow" aria-hidden="true"></div><img class="hs-mark" src="/assets/emblem.png" alt="" aria-hidden="true">${SKYLINE}
+<div class="wrap hs-inner">
+<div class="hs-copy">
+<img class="hs-logo" src="/assets/logo-white.png" alt="Startup Growth" width="146" height="56">
+<p class="hs-eyebrow">${(sl.eyebrow || []).map(esc).join('<span aria-hidden="true">|</span>')}</p>
+${i === 0 ? '<h1' : '<h2'} class="hs-title">${head(sl.headline, sl.accent)}${i === 0 ? '</h1>' : '</h2>'}
+<span class="hs-rule" aria-hidden="true"></span>
+<p class="hs-text">${esc(sl.text)}</p>
+<div class="hs-btns">${sl.primary ? `<a class="hs-btn" href="${esc(link(sl.primary.href))}"${i ? ' tabindex="-1"' : ''}>${esc(sl.primary.label)} <span aria-hidden="true">→</span></a>` : ''}${sl.secondary ? `<a class="hs-link" href="${esc(link(sl.secondary.href))}"${i ? ' tabindex="-1"' : ''}><span class="hs-play" aria-hidden="true">›</span>${esc(sl.secondary.label)}</a>` : ''}</div>
+</div>
+<div class="hs-cover">${sl.cover ? `<img src="${esc(sl.cover)}" alt="${esc(sl.coverAlt || 'Magazine cover')}" ${i === 0 ? '' : 'loading="lazy"'}>` : `<div class="hs-cover-ph" role="img" aria-label="Cover coming soon"><img src="/assets/logo-white.png" alt="" width="150" height="58"><span class="hs-ph-issue">Startup Growth Magazine</span><span class="hs-ph-mid">Cover<br>coming soon</span><span class="hs-ph-foot">Canada's magazine for founders</span></div>`}</div>
+</div></div>`).join('');
+  const dots = slider.slides.map((sl, i) => `<button type="button" class="hs-dot${i === 0 ? ' is-active' : ''}" aria-label="Show slide ${i + 1}"${i === 0 ? ' aria-current="true"' : ''} data-i="${i}"></button>`).join('');
+  return `<section class="hs" aria-roledescription="carousel" aria-label="Featured" data-autoplay="${Number(slider.autoplaySeconds) || 7}">
+<div class="hs-track">${slides}</div>
+<div class="wrap hs-controls"><div class="hs-dots">${dots}</div><div class="hs-arrows"><button type="button" class="hs-arrow hs-prev" aria-label="Previous slide">‹</button><button type="button" class="hs-arrow hs-next" aria-label="Next slide">›</button></div></div>
+</section>`;
+}
+
 /* ---------- homepage ---------- */
 {
   const used = new Set();
@@ -237,9 +271,10 @@ function archive({ base, title, intro, list, active, kicker }) {
   const latest = take(posts, 6);
   const rows = (C.homeRows || []).map((k) => sectionByKey[k]).filter(Boolean).map((s) => ({ s, items: take(posts.filter((p) => sectionOf(p) === s), 3) })).filter((r) => r.items.length);
   const leadImg = lead.image ? `<a class="cover" href="${lead.path}" tabindex="-1" aria-hidden="true"><img src="${esc(lead.image.large)}" alt="" fetchpriority="high"></a>` : lead.graphic ? `<a href="${lead.path}" style="display:block">${lead.graphic}</a>` : cover(lead, 0);
-  const body = `
+  const hs = sliderHtml();
+  const body = `${hs}
 <section class="wrap hero" aria-label="Top stories">
-<article class="hero-main">${leadImg}<span class="kicker">${kickerOf(lead)}</span><h1><a href="${lead.path}">${esc(lead.title)}</a></h1>${lead.excerpt ? `<p class="dek">${esc(trunc(lead.excerpt, 240))}</p>` : ''}<span class="meta">${lead.author ? esc(lead.author.name) + ' · ' : ''}${fmtDate(lead.date)} · ${mins(lead)} min read</span></article>
+<article class="hero-main">${leadImg}<span class="kicker">${kickerOf(lead)}</span>${hs ? '<h2 class="lead-h">' : '<h1>'}<a href="${lead.path}">${esc(lead.title)}</a>${hs ? '</h2>' : '</h1>'}${lead.excerpt ? `<p class="dek">${esc(trunc(lead.excerpt, 240))}</p>` : ''}<span class="meta">${lead.author ? esc(lead.author.name) + ' · ' : ''}${fmtDate(lead.date)} · ${mins(lead)} min read</span></article>
 <div class="hero-side">${seconds.map((p, i) => `<article class="card">${cover(p, i + 1)}<span class="kicker">${kickerOf(p)}</span><h2><a href="${p.path}">${esc(p.title)}</a></h2><span class="meta">${fmtDate(p.date)} · ${mins(p)} min read</span></article>`).join('')}</div>
 </section>
 <section class="band" aria-labelledby="latest-h"><div class="wrap sec" style="padding-bottom:40px">

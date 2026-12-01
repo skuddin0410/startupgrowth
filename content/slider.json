@@ -1,0 +1,50 @@
+{
+  "_note": "Homepage slider. Add a magazine cover by putting the image in public/images/covers/ and setting \"cover\" to its path, e.g. \"/images/covers/december-2026.jpg\" (portrait, about 3:4, at least 900px tall). Optional \"background\": a wide photo path to use behind the slide. \"accent\" is the word in the headline shown in colour. Leave \"cover\" empty to show the placeholder frame.",
+  "autoplaySeconds": 7,
+  "slides": [
+    {
+      "eyebrow": ["Insights", "Stories", "Opportunities"],
+      "headline": "Fuelling Canada's next generation of startups",
+      "accent": "startups",
+      "text": "Founder stories, funding news and practical tools to help Canadian startups launch, raise and scale.",
+      "primary": { "label": "Read latest issue", "href": "LATEST_ISSUE" },
+      "secondary": { "label": "Subscribe free", "href": "/subscription/" },
+      "cover": "",
+      "coverAlt": "Startup Growth Magazine, latest issue",
+      "theme": "red"
+    },
+    {
+      "eyebrow": ["Founders", "Scaleups", "Investors"],
+      "headline": "Stories of the founders building Canada",
+      "accent": "founders",
+      "text": "In-depth interviews with the people behind Canada's fastest-growing companies, and the lessons behind their growth.",
+      "primary": { "label": "Read the interviews", "href": "/section/interviews/" },
+      "secondary": { "label": "Share your story", "href": "SHARE_STORY" },
+      "cover": "",
+      "coverAlt": "Startup Growth Magazine cover",
+      "theme": "plum"
+    },
+    {
+      "eyebrow": ["Funding", "Deadlines", "Calculators"],
+      "headline": "Free tools for Canadian founders",
+      "accent": "Free tools",
+      "text": "Find federal funding, track every filing deadline, and estimate your SR&ED refund and runway in minutes.",
+      "primary": { "label": "Open founder tools", "href": "/tools/" },
+      "secondary": { "label": "Funding Finder", "href": "/tools/funding-finder/" },
+      "cover": "",
+      "coverAlt": "Startup Growth Magazine cover",
+      "theme": "ink"
+    },
+    {
+      "eyebrow": ["Awards", "Recognition", "Community"],
+      "headline": "CanadianSME Startup Growth Awards 2026",
+      "accent": "Awards",
+      "text": "Celebrating the startups and founders shaping Canada's innovation economy. Meet this year's winners.",
+      "primary": { "label": "See the winners", "href": "/section/awards/" },
+      "secondary": { "label": "Watch the podcast", "href": "/podcast/" },
+      "cover": "",
+      "coverAlt": "Startup Growth Awards 2026",
+      "theme": "gold"
+    }
+  ]
+}
