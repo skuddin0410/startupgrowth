@@ -31,6 +31,9 @@ jobs:
       - name: Copy all content and images from WordPress
         run: node scripts/import-wordpress.mjs
 
+      - name: Copy the province and territory guides from canadiansme.ca
+        run: node scripts/import-provinces.mjs
+
       - name: Build the website (for startupgrowth.ca)
         run: node scripts/build.mjs
 
@@ -50,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content
+          git add content public/images/provinces
           git commit -m "Import content from startupgrowth.ca [skip ci]" || echo "No content changes"
           git push || echo "Push skipped"
 

@@ -30,6 +30,7 @@ const readJSON = async (p, fallback) => { try { return JSON.parse(await fs.readF
 let posts = await readJSON('content/posts.json', null);
 if (!posts) { console.error('content/posts.json not found. Run: node scripts/import-wordpress.mjs'); process.exit(1); }
 const pages = await readJSON('content/pages.json', []);
+const PROVINCES = await readJSON('content/provinces.json', []);
 const categories = await readJSON('content/categories.json', []);
 const tags = await readJSON('content/tags.json', []);
 
@@ -44,6 +45,7 @@ const tagBySlug = Object.fromEntries(tags.map((t) => [t.slug, t]));
 const sectionOfCat = {};
 for (const s of C.sections) for (const c of s.categories) sectionOfCat[c] = s;
 const sectionByKey = Object.fromEntries(C.sections.map((s) => [s.key, s]));
+const initialsOf = (n) => String(n || '').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const tone = (i) => 'tone-' + (Math.abs(i) % 4);
 
 /* ---------- new articles written for the relaunch ---------- */
@@ -111,7 +113,7 @@ function header(active) {
 <a class="btn btn-red" href="/subscription/">Subscribe free</a>
 <button type="button" class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mainnav">${ICON_MENU}</button></div>
 </div></div>
-<nav class="mainnav" id="mainnav" aria-label="Sections"><div class="wrap">${links}<a class="tools-link${active === 'tools' ? ' on' : ''}" href="/tools/">Founder tools</a></div></nav>
+<nav class="mainnav" id="mainnav" aria-label="Sections"><div class="wrap">${links}<a href="/provinces/"${active === 'provinces' ? ' class="on" aria-current="page"' : ''}>Provinces</a><a class="tools-link${active === 'tools' ? ' on' : ''}" href="/tools/">Founder tools</a></div></nav>
 ${alert}
 </header>`;
 }
@@ -123,8 +125,8 @@ function footer() {
 <div class="foot-cols">
 <div style="display:flex;flex-direction:column;gap:12px"><img src="/assets/logo-white.png" alt="Startup Growth" width="110" height="42" style="display:block"><span style="font-size:14px;line-height:1.55">News, funding and tools for Canadian founders and the people who back them. Part of the CanadianSME family.</span></div>
 <nav aria-label="Sections"><span class="h">Read</span>${sec}<a href="/latest/">All stories</a></nav>
-<nav aria-label="Founder tools"><span class="h">Founder tools</span><a href="/tools/funding-finder/">Funding Finder</a><a href="/tools/deadlines/">Founder Deadlines</a><a href="/tools/calculators/">SR&amp;ED and runway calculators</a><a href="/tools/checkers/">GST/HST and growth-incentive checkers</a><a href="/provinces/ontario/">Ontario hub</a></nav>
-<nav aria-label="Magazine"><span class="h">Magazine</span><a href="/about-us/">About us</a><a href="/our-authors/">Our authors</a><a href="/podcast/">Podcast</a><a href="/editorial-calender/">Editorial calendar</a><a href="/contact-us/">Contact</a>${soc}</nav>
+<nav aria-label="Founder tools"><span class="h">Founder tools</span><a href="/tools/funding-finder/">Funding Finder</a><a href="/tools/deadlines/">Founder Deadlines</a><a href="/tools/calculators/">SR&amp;ED and runway calculators</a><a href="/tools/checkers/">GST/HST and growth-incentive checkers</a><a href="/provinces/">Province guides</a></nav>
+<nav aria-label="Magazine"><span class="h">Magazine</span><a href="/about-us/">About us</a><a href="/our-authors/">Our authors</a><a href="/podcast/">Podcast</a><a href="/our-team/">Our team</a><a href="/editorial-calender/">Editorial calendar</a><a href="/contact-us/">Contact</a>${soc}</nav>
 </div>
 <div class="foot-legal"><span>© ${BUILD_DATE.getFullYear()} Startup Growth Magazine · General information, not tax, legal or investment advice.</span><div><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></div></div>
 </div></footer>`;
@@ -167,7 +169,7 @@ ${body}
 </main>
 ${footer()}
 <script src="/assets/site.js?v=${VERSION}" defer></script>
-${scripts.map((s) => `<script src="${s}?v=${VERSION}" defer></script>`).join('\n')}
+${scripts.map((s) => `<script src="${/^https?:/.test(s) ? s : s + '?v=' + VERSION}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -214,14 +216,43 @@ function pager(base, page, total) {
   return `<nav class="pager" aria-label="Pages">${parts.join('')}</nav>`;
 }
 
-function archive({ base, title, intro, list, active, kicker }) {
+const cardImg = (p, i) => p.image ? `<img src="${esc(p.image.thumb || p.image.large)}" alt="" loading="lazy" decoding="async">` : p.graphic ? `<span class="ph ${tone(i)}">${esc(p.coverWord || labelOf(p).split(/[ &]/)[0])}</span>` : `<span class="ph ${tone(i)}">${esc(p.coverWord || labelOf(p).split(/[ &]/)[0])}</span>`;
+const lcard = (p, i) => `<article class="lcard"><a class="lc-img" href="${p.path}" tabindex="-1" aria-hidden="true">${cardImg(p, i)}</a><div class="lc-body"><span class="kicker">${esc(labelOf(p))}</span><h2><a href="${p.path}">${esc(p.title)}</a></h2>${p.excerpt ? `<p>${esc(trunc(p.excerpt, 150))}</p>` : ''}<span class="meta">${fmtShort(p.date)}, ${new Date(p.date).getFullYear()} · ${mins(p)} min read</span></div></article>`;
+function pager2(base, page, total) {
+  if (total <= 1) return '';
+  const link = (n) => (n === 1 ? base : `${base}page/${n}/`);
+  const parts = [];
+  if (page > 1) parts.push(`<a class="pg-txt" href="${link(page - 1)}" rel="prev">← Prev</a>`);
+  for (let n = 1; n <= total; n++) {
+    if (n === 1 || n === total || Math.abs(n - page) <= 1) parts.push(n === page ? `<span class="cur" aria-current="page">${n}</span>` : `<a href="${link(n)}">${n}</a>`);
+    else if (parts[parts.length - 1] !== '<span class="gap">…</span>') parts.push('<span class="gap">…</span>');
+  }
+  if (page < total) parts.push(`<a class="pg-txt" href="${link(page + 1)}" rel="next">Next →</a>`);
+  return `<nav class="pager2" aria-label="Pages">${parts.join('')}</nav>`;
+}
+let ARCHIVE_SIDE = null;
+function archiveSide(base) {
+  if (!ARCHIVE_SIDE) {
+    const secs = C.sections.map((s) => ({ href: `/section/${s.key}/`, name: s.label, n: posts.filter((p) => (p.categories || []).some((c) => s.categories.includes(c))).length })).filter((x) => x.n);
+    const cats = categories.filter((c) => c.slug !== 'uncategorized').map((c) => ({ href: `/category/${c.slug}/`, name: c.name, n: posts.filter((p) => (p.categories || []).includes(c.slug)).length })).filter((x) => x.n >= 3).sort((a, b) => a.name.localeCompare(b.name));
+    ARCHIVE_SIDE = { secs, cats };
+  }
+  const li = (x) => `<a href="${x.href}"${x.href === base ? ' class="on" aria-current="page"' : ''}><span>${esc(x.name)}</span><small>${x.n}</small></a>`;
+  return `<aside class="lst-side" aria-label="Browse articles"><div class="lst-side-in"><span class="lbl">Sections</span><a href="/latest/"${base === '/latest/' ? ' class="on" aria-current="page"' : ''}><span>All articles</span><small>${posts.length}</small></a><span class="sep" aria-hidden="true"></span>${ARCHIVE_SIDE.secs.map(li).join('')}<span class="lbl" style="margin-top:14px">Categories</span>${ARCHIVE_SIDE.cats.map(li).join('')}<span class="lbl" style="margin-top:14px">Provinces</span><a href="/provinces/"><span>All provinces &amp; territories</span><small>13</small></a></div></aside>`;
+}
+function archive({ base, title, intro, list, active, kicker, head = '' }) {
   const per = C.postsPerPage || 12;
   const total = Math.max(1, Math.ceil(list.length / per));
+  const crumb = kicker === 'All stories' ? '' : `<a href="/latest/">Latest</a><span aria-hidden="true">/</span>`;
   for (let page = 1; page <= total; page++) {
     const slice = list.slice((page - 1) * per, page * per);
     const url = page === 1 ? base : `${base}page/${page}/`;
-    const body = `<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>${esc(kicker || 'Section')}</span></nav><h1>${esc(title)}</h1>${intro ? `<p>${esc(intro)}</p>` : ''}<span class="owner">${list.length} ${list.length === 1 ? 'story' : 'stories'}${page > 1 ? ` · page ${page} of ${total}` : ''}</span></div></section>
-<div class="wrap archive"><div class="list">${slice.map(rowItem).join('') || '<div class="empty">No stories here yet.</div>'}</div>${pager(base, page, total)}</div>`;
+    const from = (page - 1) * per + 1, to = (page - 1) * per + slice.length;
+    const body = `<div class="lst-crumbs"><div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>${crumb}<span>${esc(title)}</span></nav></div></div>
+<section class="wrap lst-head">${head}<div class="lst-head-txt">${eyebrow(kicker || 'Section')}<h1>${esc(title)}</h1><p>${intro ? esc(trunc(intro, 420)) + ' ' : ''}${list.length} ${list.length === 1 ? 'article' : 'articles'}, newest first.${page > 1 ? ` Page ${page} of ${total}.` : ''}</p></div>
+<form class="lst-search" action="/search/" role="search"><label class="sr-only" for="lsq">Search all articles</label><input id="lsq" type="search" name="q" placeholder="Search all articles" autocomplete="off"><button type="submit" aria-label="Search">${ICON_SEARCH}</button></form></section>
+<div class="wrap lst">${archiveSide(base)}<div class="lst-main"><div class="lst-grid">${slice.map(lcard).join('') || '<div class="empty">No stories here yet.</div>'}</div>
+<div class="lst-foot"><span>Showing <strong>${list.length ? from : 0}–${to}</strong> of ${list.length}</span>${pager2(base, page, total)}</div></div></div>`;
     out(url, layout({ title: page > 1 ? `${title} (page ${page})` : title, description: intro || `${title} — stories from Startup Growth Magazine.`, url, active, body }));
   }
 }
@@ -260,6 +291,10 @@ ${i === 0 ? '<h1' : '<h2'} class="hs-title">${head(sl.headline, sl.accent)}${i =
 </section>`;
 }
 
+const REGIONS = ['West', 'Prairies', 'Central', 'Atlantic', 'North'];
+const pvSummary = (P) => (P.facts || []).slice(0, 3).map((f) => f.value).filter((v) => v && v !== 'None').join(', ');
+const pvIcon = (P, cls = 'pv-ic') => P.icon ? `<img class="${cls}" src="${esc(P.icon)}" alt="" width="44" height="44" loading="lazy">` : `<span class="${cls} pv-ic-txt" aria-hidden="true">${esc(P.code)}</span>`;
+const pvCards = () => PROVINCES.map((P) => `<a class="pv-card" href="/provinces/${P.slug}/"><span class="pv-card-top">${pvIcon(P)}<span class="pv-card-n">${esc(P.name)}</span><span class="pv-arrow" aria-hidden="true">→</span></span><span class="pv-card-x">${esc(pvSummary(P))}</span></a>`).join('');
 /* ---------- homepage ---------- */
 const thumbImg = (p, i, size = 'thumb') => p.image && p.image[size] ? `<img src="${esc(p.image[size])}" alt="" loading="lazy" decoding="async">` : `<span class="ph ${tone(i)}">${esc(p.coverWord || labelOf(p).split(/[ &]/)[0])}</span>`;
 const eyebrow = (t, dark) => `<span class="eyebrow${dark ? ' on-dark' : ''}">${esc(t)}</span>`;
@@ -335,6 +370,8 @@ ${topics.slice(2).map((t, i) => topicBlock(t.sec, t.items, i % 2 === 0)).join('\
 <div class="topic-head">${eyebrow('Browse')}<h2 id="ex-h">Explore by topic</h2><p class="meta" style="font-size:16px;max-width:620px">Pick a subject and dive in: every topic is packed with interviews, guides and stories from Canada's startup scene.</p></div>
 <div class="ex-grid">${explore.map((x) => `<a class="ex-card" href="/section/${x.sec.key}/"><span class="ex-img">${x.latest ? thumbImg(x.latest, x.i) : ''}<span class="ex-arrow" aria-hidden="true">↗</span></span><span class="ex-count">${x.n} ${x.n === 1 ? 'story' : 'stories'}</span><span class="ex-name">${esc(x.sec.label)}</span><span class="ex-desc">${esc(x.sec.intro || '')}</span>${x.latest ? `<span class="ex-latest"><span>Latest</span>${esc(trunc(x.latest.title, 70))}</span>` : ''}</a>`).join('')}</div>
 </section>
+
+${PROVINCES.length ? `<section class="band pv-home" aria-labelledby="pv-h"><div class="wrap"><div class="topic-head">${eyebrow('Where you build')}<h2 id="pv-h">Business in your <span style="color:var(--red)">province</span></h2><p class="meta" style="font-size:16px;max-width:620px">Sales tax, workers’ compensation, payroll tax and provincial programs, tracked province by province.</p></div><div class="pv-grid">${pvCards()}</div></div></section>` : ''}
 
 <div class="wrap promo-grid">
 <a class="promo red" href="/section/awards/"><span class="kicker" style="color:#fff">Awards</span><span class="t">CanadianSME Startup Growth Awards 2026</span><p>Meet this year's winners, and nominate a company for 2027.</p><span style="font-weight:700;font-size:14px">See the winners →</span></a>
@@ -428,7 +465,7 @@ for (const t of tags) {
 }
 const authors = {};
 for (const p of posts) if (p.author && p.author.slug && !p.isNew) (authors[p.author.slug] = authors[p.author.slug] || { ...p.author, list: [] }).list.push(p);
-for (const a of Object.values(authors)) archive({ base: `/author/${a.slug}/`, title: a.name, intro: a.description, list: a.list, kicker: 'Author' });
+for (const a of Object.values(authors)) archive({ base: `/author/${a.slug}/`, title: a.name, intro: a.description || `Stories by ${a.name} for Startup Growth Magazine.`, list: a.list, kicker: 'Author', head: `<span class="lst-av" aria-hidden="true">${esc(initialsOf(a.name))}</span>` });
 
 /* ---------- pages copied from WordPress ---------- */
 const pageHead = (title, intro, crumb) => `<section class="page-head"><div class="wrap">${crumb ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>${esc(crumb)}</span></nav>` : ''}<h1>${esc(title)}</h1>${intro ? `<p>${esc(intro)}</p>` : ''}</div></section>`;
@@ -497,22 +534,13 @@ ${newsletter()}
 }
 
 for (const p of pages) {
-  if (['podcast', 'subscription', 'our-authors'].includes(p.slug)) continue;
+  if (['podcast', 'subscription', 'our-authors', 'contact-us'].includes(p.slug)) continue;
   if (p.slug === 'about-us' && about) continue;
   out(p.path, layout({ title: p.title, description: p.seoDescription || p.excerpt, url: p.path, body: pageHead(p.title, '', null) + prosePage(p) }));
 }
 {
-  const pod = posts.filter((p) => (p.categories || []).includes('podcast'));
-  const p = imported['podcast'];
-  out('/podcast/', layout({ title: 'Podcast', description: 'Conversations with Canadian founders and investors.', url: '/podcast/', active: 'podcast',
-    body: pageHead('Podcast', 'Founders, in their own words: conversations with Canadian builders and investors.', 'Podcast') +
-      (p && p.html && p.html.trim() ? prosePage(p) : '') + `<div class="wrap archive"><div class="list">${pod.map(rowItem).join('') || '<div class="empty">Episodes coming soon.</div>'}</div></div>` }));
   out('/subscription/', layout({ title: 'Subscribe', description: 'Get The Founder Brief, free every Tuesday.', url: '/subscription/',
     body: pageHead('Subscribe', 'Free, every Tuesday: the raises, funding calls and deadlines that matter to Canadian founders.', 'Subscribe') + newsletter(true) + (imported['subscription'] && imported['subscription'].html.trim() ? prosePage(imported['subscription']) : '') }));
-  const list = Object.values(authors).sort((a, b) => b.list.length - a.list.length);
-  out('/our-authors/', layout({ title: 'Our authors', description: 'The writers and editors behind Startup Growth Magazine.', url: '/our-authors/',
-    body: pageHead('Our authors', 'The writers and editors behind Startup Growth Magazine.', 'Our authors') + (imported['our-authors'] && imported['our-authors'].html.trim() ? prosePage(imported['our-authors']) : '') +
-      `<div class="wrap archive"><div class="grid-3">${list.map((a) => `<a class="tool-card" href="/author/${a.slug}/"><span class="avatar" aria-hidden="true">${esc(a.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase())}</span><span class="n">${esc(a.name)}</span>${a.description ? `<span class="x">${esc(trunc(a.description, 160))}</span>` : ''}<span class="more">${a.list.length} ${a.list.length === 1 ? 'story' : 'stories'} →</span></a>`).join('')}</div></div>` }));
   for (const [slug, title] of [['privacy', 'Privacy policy'], ['terms', 'Terms of use']]) {
     if (imported[slug]) continue;
     out(`/${slug}/`, layout({ title, description: title, url: `/${slug}/`, noindex: true, body: pageHead(title, '', null) + `<div class="a-body"><div class="prose"><p>[${title.toUpperCase()} — your lawyer or developer adds the text here. A privacy policy is required for newsletter sign-ups.]</p></div></div>` }));
@@ -526,7 +554,7 @@ const toolHead = (title, intro, owner) => `<section class="page-head"><div class
   const extra = [
     { href: '/tools/calculators/#runway', mark: 'Mo', name: 'Runway calculator', desc: 'Cash, burn and revenue in; months of runway and your fundraising start date out.' },
     { href: '/tools/checkers/#cgi', mark: '15M', name: 'Growth Incentive checker', desc: 'Could your shares qualify for the proposed $15M capital gains exemption? Five questions.' },
-    { href: '/provinces/ontario/', mark: 'ON', name: 'Ontario hub', desc: 'Tax rates, provincial credits and where to plug into the Ontario startup scene.' }
+    { href: '/provinces/', mark: 'CA', name: 'Province guides', desc: 'Sales tax, payroll, registration and funding for all 13 provinces and territories.' }
   ];
   const dir = [
     ['NRC IRAP advisers', 'Industrial technology advisers who help innovative SMEs plan R&D projects and, in some cases, fund them.', 'https://nrc.canada.ca/en/support-technology-innovation'],
@@ -589,8 +617,7 @@ out('/tools/checkers/', layout({ title: 'GST/HST and Growth Incentive checkers',
 <ol class="qs" id="cgi-qs"></ol><div class="verdict" id="cgi-verdict" aria-live="polite"></div>
 <p class="small">Based on Budget 2026 as tabled on November 5, 2026. The final law may differ, and there are further conditions on the company's business. <a href="/canada-growth-incentive-explained/">Read our explainer →</a></p></section>
 </div>` }));
-out('/provinces/ontario/', layout({ title: 'Ontario startup hub', description: 'Ontario tax rates, provincial R&D and manufacturing credits, and where to plug into the startup scene.', url: '/provinces/ontario/', active: 'tools',
-  body: `<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/tools/">Founder tools</a><span aria-hidden="true">/</span><span>Provinces</span></nav><h1>Ontario</h1><p>Tax rates, provincial credits, and where to plug into Ontario's startup scene, alongside every federal program open to you.</p><span class="owner">Checked by [EDITOR NAME] · [DATE]. More provinces coming soon.</span></div></section>
+const ONTARIO_HUB = `<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/tools/">Founder tools</a><span aria-hidden="true">/</span><span>Provinces</span></nav><h1>Ontario</h1><p>Tax rates, provincial credits, and where to plug into Ontario's startup scene, alongside every federal program open to you.</p><span class="owner">Checked by [EDITOR NAME] · [DATE]. More provinces coming soon.</span></div></section>
 <section class="wrap" style="padding-top:40px"><div class="stat-grid">
 <div class="stat"><span class="l">Small business tax rate</span><span class="v">11.2%</span><span class="x">Combined (9% federal + 2.2% Ontario) on the first $500K, since July 1, 2026</span></div>
 <div class="stat"><span class="l">General corporate rate</span><span class="v">26.5%</span><span class="x">Combined (15% + 11.5%) above the small business limit</span></div>
@@ -604,7 +631,137 @@ ${[['Ontario Innovation Tax Credit', 'Refundable credit', 'Stacks on top of fede
 </section>
 <aside class="filters" aria-label="Ontario ecosystem"><div style="border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:22px">Where to plug in</h2>
 ${[['MaRS Discovery District', 'Toronto innovation hub for health, climate, fintech and enterprise startups.'], ['Communitech', "Waterloo Region's tech hub, supporting founders and scaleups."], ['Invest Ottawa', "Ottawa's economic development agency and startup accelerator."]].map(([n, d]) => `<div style="padding-bottom:14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px"><strong>${esc(n)}</strong><span style="font-size:14px;color:var(--body)">${esc(d)}</span></div>`).join('')}</div></aside>
-</div>` }));
+</div>`;
+
+/* ---------- provinces (content/provinces.json, copied from canadiansme.ca by scripts/import-provinces.mjs) ---------- */
+function pvSide(cur) {
+  return `<aside class="pv-side" aria-label="Provinces and territories"><div class="pv-side-in"><span class="lbl">Provinces &amp; territories</span>${REGIONS.map((r) => {
+    const list = PROVINCES.filter((P) => P.region === r);
+    return list.length ? `<span class="rg">${r}</span>${list.map((P) => `<a href="/provinces/${P.slug}/"${P.slug === cur ? ' class="on" aria-current="page"' : ''}><span>${esc(P.name)}</span><small>${esc(P.code)}</small></a>`).join('')}` : '';
+  }).join('')}</div></aside>`;
+}
+const PV_FACT_ICON = ['%', '⛑', '$', '✎', '•', '•'];
+if (PROVINCES.length) {
+  for (const P of PROVINCES) {
+    const nm = P.name;
+    const re = new RegExp('\\b' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+    const local = posts.filter((p) => re.test(p.title) || re.test(p.excerpt || '')).slice(0, 4);
+    const ext = (u) => /^https?:/.test(u || '') ? ' target="_blank" rel="noopener"' : '';
+    const ontarioExtra = P.slug === 'ontario' ? (ONTARIO_HUB.match(/<section class="results">[\s\S]*?<\/section>/) || [''])[0].replace(/ · checked \[DATE\]/g, '').replace('<section class="results">', '<section class="pv-block pv-extra" aria-label="Ontario credits for startups"><span class="eyebrow">For startups</span>') : '';
+    const fundingGroup = (P.groups || []).findIndex((g) => /funding/i.test(g.title));
+    const body = `<div class="lst-crumbs"><div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/provinces/">Provinces</a><span aria-hidden="true">/</span><span>${esc(nm)}</span></nav></div></div>
+<div class="wrap pv">${pvSide(P.slug)}<div class="pv-main">
+<section class="pv-hero"${P.cityPhoto ? ` style="--bg:url('${esc(P.cityPhoto)}')"` : ''}>
+<span class="pv-chip">${pvIcon(P, 'pv-chip-ic')}${esc(P.kind)} guide · ${esc(P.code)}</span>
+<h1><span>Doing business in</span>${esc(nm)}</h1>
+<p class="pv-tag">${esc(P.tagline)}</p>
+<div class="pv-btns"><a class="btn btn-red" href="#start-guide">Start a business here →</a><a class="btn pv-ghost" href="#funding">Grants &amp; funding</a><a class="btn pv-ghost" href="#what-to-watch">What to watch in ${esc(nm)}</a></div>
+<div class="pv-facts">${(P.facts || []).map((f, i) => `<div class="pv-fact"><span class="pv-fi" aria-hidden="true">${PV_FACT_ICON[i]}</span><span class="l">${esc(f.label)}</span><span class="v">${esc(f.value)}</span><span class="x">${esc(f.note)}</span></div>`).join('')}</div>
+${P.photoCredit ? `<span class="pv-credit">Photo: ${esc(P.photoCredit.place)} by ${P.photoCredit.url ? `<a href="${esc(P.photoCredit.url)}" target="_blank" rel="noopener">${esc(P.photoCredit.by)}</a>` : esc(P.photoCredit.by)}, ${esc(P.photoCredit.license)}</span>` : ''}
+</section>
+
+<section class="pv-block pv-glance" aria-labelledby="pv-gl">
+<div class="pv-gl-l">${eyebrow('About the ' + P.kind.toLowerCase())}<h2 id="pv-gl">${esc(nm)} at a glance</h2>
+<dl><div><dt>Capital</dt><dd>${esc(P.capital || '')}</dd></div><div><dt>Largest city</dt><dd>${esc(P.largestCity || '')}</dd></div><div class="full"><dt>Key industries</dt><dd class="chips-row">${(P.industries || []).map((x) => `<span class="pv-pill">${esc(x)}</span>`).join('')}</dd></div>
+${P.network ? `<div class="full"><dt>Local business network</dt><dd>${P.network.url ? `<a href="${esc(P.network.url)}" target="_blank" rel="noopener">${esc(P.network.name)} ↗</a>` : esc(P.network.name)}</dd></div>` : ''}</dl></div>
+<div class="pv-gl-r"><div class="pv-who-h"><span class="lbl">Who’s who for small business</span>${P.cabinetUrl ? `<a href="${esc(P.cabinetUrl)}" target="_blank" rel="noopener">Full cabinet ↗</a>` : ''}</div>
+${(P.people || []).map((x) => `<a class="pv-person" href="${esc(x.url || '#')}"${ext(x.url)}><span class="avatar" aria-hidden="true">${esc(initialsOf(x.name))}</span><span><small>${esc(x.role)}</small><strong>${esc(x.name)}</strong><span>${esc(x.title)}</span></span></a>`).join('')}</div>
+</section>
+
+${(P.stats || []).length ? `<section class="pv-stats" aria-label="${esc(nm)} small business statistics">${P.stats.map((x) => `<div><span class="v">${esc(x.value)}</span><span class="l">${esc(x.label)}</span><span class="x">${esc(x.note)}</span></div>`).join('')}</section>
+<p class="pv-src">Source: ${P.statsSource && P.statsSource.url ? `<a href="${esc(P.statsSource.url)}" target="_blank" rel="noopener">${esc(P.statsSource.text)}</a>` : 'Innovation, Science and Economic Development Canada'}.</p>` : ''}
+
+<section class="pv-block prose pv-about">${(P.about || []).map((x) => x.h ? `<h${x.h}>${esc(x.text)}</h${x.h}>` : `<p>${esc(x.p)}</p>`).join('')}</section>
+
+<section class="pv-block" id="start-guide" aria-labelledby="pv-st">${eyebrow('Step-by-step guide')}<h2 id="pv-st">How to start a business in ${esc(nm)}</h2>
+<ol class="pv-steps">${(P.steps || []).map((x) => `<li><span class="n" aria-hidden="true">${x.n}</span><div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.linkText || 'Official site')} ↗</a>` : ''}</div></li>`).join('')}</ol></section>
+
+${(P.watch || []).length ? `<section class="pv-watch" id="what-to-watch" aria-labelledby="pv-w"><h2 id="pv-w">What to watch in ${esc(nm)}</h2><ol>${P.watch.map((w, i) => `<li><span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><p>${esc(w)}</p></li>`).join('')}</ol></section>` : ''}
+
+<div class="pv-groups">${(P.groups || []).map((g, gi) => `<section class="pv-group"${gi === fundingGroup ? ' id="funding"' : ''} aria-label="${esc(g.title)}"><h2>${esc(g.title)}</h2>${g.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener"><span><strong>${esc(l.name)}</strong><small>${esc(l.desc || '')}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</section>`).join('')}</div>
+${fundingGroup < 0 ? '<span id="funding"></span>' : ''}
+${ontarioExtra}
+${local.length ? `<section class="pv-block" aria-labelledby="pv-ls">${eyebrow('From the magazine')}<h2 id="pv-ls">Startup Growth stories from ${esc(nm)}</h2><div class="lst-grid">${local.map(lcard).join('')}</div></section>` : ''}
+<p class="pv-rev">${esc(P.reviewed || '')}</p>
+<div class="pv-cta"><a class="pv-cta-a" href="/tools/funding-finder/"><span class="lbl">Funding finder</span><strong>Grants and financing for ${esc(nm)}</strong><span class="more">See programs →</span></a>
+<div class="pv-cta-b"><strong>${esc(nm)} deadlines in your inbox</strong><p>The Founder Brief flags CRA and provincial dates for where you operate.</p><a class="btn btn-red" href="/subscription/">Subscribe free</a></div></div>
+</div></div>`;
+    out(`/provinces/${P.slug}/`, layout({ title: P.seoTitle || `${nm}: startup and small business guide`, description: P.tagline, url: `/provinces/${P.slug}/`, active: 'provinces', image: P.cityPhoto || undefined, body,
+      jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: `Doing business in ${nm}`, description: P.tagline, url: SITE + `/provinces/${P.slug}/` } }));
+  }
+  out('/provinces/', layout({ title: 'Provinces and territories: startup and small business guides', description: 'Sales tax, workers’ compensation, payroll tax, registration and funding for every Canadian province and territory.', url: '/provinces/', active: 'provinces',
+    body: `<div class="lst-crumbs"><div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Provinces</span></nav></div></div>
+<section class="wrap lst-head"><div class="lst-head-txt">${eyebrow('Where you build')}<h1>Business in your province</h1><p>Sales tax, workers’ compensation, payroll tax, registration and funding: what founders need to know, tracked province by province.</p></div></section>
+<div class="wrap" style="padding-bottom:64px">${REGIONS.map((r) => { const list = PROVINCES.filter((P) => P.region === r); return list.length ? `<h2 class="pv-region">${r}</h2><div class="pv-grid">${list.map((P) => `<a class="pv-card" href="/provinces/${P.slug}/"><span class="pv-card-top">${pvIcon(P)}<span class="pv-card-n">${esc(P.name)}</span><span class="pv-arrow" aria-hidden="true">→</span></span><span class="pv-card-x">${esc(pvSummary(P))}</span></a>`).join('')}</div>` : ''; }).join('')}</div>` }));
+} else {
+  out('/provinces/ontario/', layout({ title: 'Ontario startup hub', description: 'Ontario tax rates and credits.', url: '/provinces/ontario/', active: 'provinces', body: ONTARIO_HUB }));
+}
+
+/* ---------- team, contact, authors, podcast ---------- */
+const TEAM = await readJSON('content/team.json', null);
+const personAv = (x, cls = 'tm-av') => x.photo ? `<img class="${cls}" src="${esc(x.photo)}" alt="" loading="lazy">` : `<span class="${cls}" aria-hidden="true">${esc(initialsOf(x.name))}</span>`;
+const tel = (n) => 'tel:' + String(n).replace(/[^\d+]/g, '');
+const authorList = Object.values(authors).sort((a, b) => b.list.length - a.list.length);
+if (TEAM) {
+  const T = TEAM, L = T.leader;
+  const teamNames = new Set([L.name, ...T.members.map((m) => m.name)].map((n) => n.toLowerCase()));
+  const contributors = authorList.filter((a) => !teamNames.has(a.name.toLowerCase())).slice(0, 8);
+  out('/our-team/', layout({ title: 'Our team', description: 'Meet the team behind Startup Growth Magazine.', url: '/our-team/',
+    body: `<section class="tm-hero"><div class="wrap tm-hero-in"><div class="tm-hero-txt"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/about-us/">About</a><span aria-hidden="true">/</span><span>Our team</span></nav>${eyebrow('Our team', true)}<h1>The people behind <span>Startup Growth</span></h1><p>Meet the team that publishes Startup Growth Magazine, hosts the Startup Growth Podcast and celebrates Canada’s founders at the CanadianSME Startup Growth Awards.</p><div class="tm-btns"><a class="btn btn-red" href="/contact-us/">Contact the team →</a><a class="btn pv-ghost" href="/about-us/">About Startup Growth</a></div></div>
+<div class="tm-tiles" aria-hidden="true"><span class="t1"><img src="/assets/logo-white.png" alt="" width="150" height="58"><b>Magazine</b></span><span class="t2"><b>Podcast</b><i>Founders, in their own words</i></span><span class="t3"><b>Awards</b><i>Startup Growth Awards</i></span></div></div></section>
+<section class="wrap tm-lead" aria-labelledby="tm-l">${personAv(L, 'tm-lead-av')}<div>${eyebrow(L.role)}<h2 id="tm-l">${esc(L.name)}</h2><p>${esc(L.bio)}</p><div class="tm-links"><a href="mailto:${esc(L.email)}">✉ ${esc(L.email)}</a><a href="${tel(L.phone)}">☏ ${esc(L.phone)}</a></div></div></section>
+<section class="band" aria-labelledby="tm-m"><div class="wrap" style="padding-top:64px;padding-bottom:64px"><div class="topic-head">${eyebrow('Meet the team')}<h2 id="tm-m">Here to help Canadian founders grow</h2></div>
+<div class="tm-grid">${T.members.map((m) => `<div class="tm-card">${personAv(m)}<strong>${esc(m.name)}</strong><span class="meta">${esc(m.role || 'Startup Growth team')}</span><a href="mailto:${esc(m.email)}">${esc(m.email)}</a><a href="${tel(m.phone)}">${esc(m.phone)}</a></div>`).join('')}</div></div></section>
+<section class="wrap" style="padding-top:64px;padding-bottom:24px" aria-labelledby="tm-r"><div class="topic-head">${eyebrow('Get in touch')}<h2 id="tm-r">Reach the right team</h2><p class="meta" style="font-size:16px">Tell us what you need and we will connect you with the right person.</p></div>
+<div class="tm-routes">${T.routes.map((r) => `<div class="tm-route"><span class="kicker">${esc(r.kicker)}</span><strong>${esc(r.title)}</strong><p>${esc(r.text)}</p><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div>`).join('')}</div></section>
+${contributors.length ? `<section class="wrap" style="padding-top:48px;padding-bottom:24px" aria-labelledby="tm-c"><div class="sec-head"><div>${eyebrow('Contributors')}<h2 id="tm-c" style="font-size:34px;margin-top:6px">Writers who cover Canada’s startups</h2></div><a class="more" href="/our-authors/">All authors →</a></div>
+<div class="tm-contrib">${contributors.map((a) => `<a href="/author/${a.slug}/"><span class="avatar" aria-hidden="true">${esc(initialsOf(a.name))}</span><span><strong>${esc(a.name)}</strong><small>${a.list.length} ${a.list.length === 1 ? 'story' : 'stories'}</small></span></a>`).join('')}</div></section>` : ''}
+<section class="wrap" style="padding-top:48px;padding-bottom:64px" aria-labelledby="tm-e"><div class="topic-head">${eyebrow('Meet us in person')}<h2 id="tm-e">Where to find the team</h2></div>
+<div class="tm-events">${T.events.map((e) => `<a class="tm-event" href="${esc(e.url)}"${/^https?:/.test(e.url) ? ' target="_blank" rel="noopener"' : ''}><span class="kicker">${esc(e.kicker)}</span><span class="meta">${esc(e.where)}</span><strong>${esc(e.name)}</strong><p>${esc(e.text)}</p><span class="more">${esc(e.label)} ${/^https?:/.test(e.url) ? '↗' : '→'}</span></a>`).join('')}</div></section>
+<section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Want to work with us?</h2><p>Write for Startup Growth, be a podcast guest, or reach Canada’s founders with your brand.</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ink" href="/contact-us/">Contact the team →</a><a class="btn btn-line" href="mailto:${esc(T.routes[1].email)}">Advertise with us</a></div></div></section>` }));
+
+  const K = T.contact;
+  out('/contact-us/', layout({ title: 'Contact us', description: 'Contact Startup Growth Magazine: advertising, story pitches, podcast guests and general enquiries.', url: '/contact-us/',
+    body: `<div class="lst-crumbs"><div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav></div></div>
+<div class="wrap ct"><div class="ct-info"><h1>Contact Startup Growth</h1><p class="ct-intro">${esc(K.intro)}</p>
+<dl>${K.rows.map((r) => `<div><dt>${esc(r.label)}</dt><dd><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></dd></div>`).join('')}
+<div><dt>Phone</dt><dd>${K.phones.map((n) => `<a href="${tel(n)}">${esc(n)}</a>`).join('<br>')}</dd></div>
+<div><dt>Office</dt><dd>${K.office.map(esc).join('<br>')}</dd></div></dl>
+<div class="ct-more"><a href="/our-team/">Meet the team →</a><a href="${esc(C.links.shareYourStory)}">Share your story →</a></div></div>
+<div class="ct-form" aria-label="Contact form"><span class="lbl">Send us a message</span><div data-fillout-id="${esc(K.filloutId)}" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize data-fillout-domain="${esc(K.filloutDomain)}" style="width:100%;min-height:560px"></div>
+<noscript><p>Our form needs JavaScript. Email <a href="mailto:${esc(K.rows[2].email)}">${esc(K.rows[2].email)}</a> instead.</p></noscript></div></div>`,
+    scripts: ['https://server.fillout.com/embed/v1/'] }));
+}
+
+{
+  const top = authorList.slice(0, 3), rest = authorList.slice(3);
+  const latestOf = (a) => a.list[0];
+  out('/our-authors/', layout({ title: 'Our authors', description: 'The writers and editors behind Startup Growth Magazine.', url: '/our-authors/',
+    body: `<div class="lst-crumbs"><div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/about-us/">About</a><span aria-hidden="true">/</span><span>Our authors</span></nav></div></div>
+<section class="wrap lst-head"><div class="lst-head-txt">${eyebrow('Contributors')}<h1>Our authors</h1><p>The editors, reporters and founders who write for Startup Growth: ${authorList.length} contributors and ${posts.filter((p) => !p.isNew).length} stories about Canada’s startups.</p></div><div class="au-head-btns"><a class="btn btn-ink" href="mailto:info@startupgrowth.ca?subject=Writing%20for%20Startup%20Growth">Write for us</a><a class="btn btn-line" href="/our-team/">Meet the team</a></div></section>
+<section class="wrap au-top" aria-label="Most published">${top.map((a, i) => { const l = latestOf(a); return `<article class="au-feat"><a class="au-feat-h" href="/author/${a.slug}/"><span class="au-av au-av-lg" aria-hidden="true">${esc(initialsOf(a.name))}</span><span><span class="kicker">${TEAM && TEAM.leader && TEAM.leader.name === a.name ? esc(TEAM.leader.role) : 'Contributor'}</span><strong>${esc(a.name)}</strong><span class="meta">${a.list.length} stories</span></span></a>${l ? `<div class="au-latest"><span class="lbl">Latest</span><a href="${l.path}">${esc(l.title)}</a><span class="meta">${fmtDate(l.date)}</span></div>` : ''}<a class="more" href="/author/${a.slug}/">All stories by ${esc(a.name.split(' ')[0])} →</a></article>`; }).join('')}</section>
+<section class="wrap au-all" aria-labelledby="au-h"><h2 id="au-h">All contributors</h2><div class="au-grid">${rest.map((a) => { const l = latestOf(a); return `<a class="au-card" href="/author/${a.slug}/"><span class="au-av" aria-hidden="true">${esc(initialsOf(a.name))}</span><span class="au-txt"><strong>${esc(a.name)}</strong><span class="meta">${a.list.length} ${a.list.length === 1 ? 'story' : 'stories'}</span>${l ? `<span class="au-l">${esc(trunc(l.title, 80))}</span>` : ''}</span></a>`; }).join('')}</div></section>
+<section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Have expertise founders need?</h2><p>We publish practical, first-hand writing on funding, growth, hiring and building in Canada.</p></div><a class="btn btn-ink" href="mailto:info@startupgrowth.ca?subject=Writing%20for%20Startup%20Growth">Pitch an article</a></div></section>` }));
+}
+
+{
+  const pod = posts.filter((p) => (p.categories || []).includes('podcast'));
+  const ph = (imported['podcast'] && imported['podcast'].html) || '';
+  const vids = [...new Set([...ph.matchAll(/youtube\.com\/embed\/([\w-]{6,})/g)].map((m) => m[1]))];
+  const yt = (C.social && C.social.youtube && !C.social.youtube.startsWith('[') ? C.social.youtube : null) || (ph.match(/https:\/\/www\.youtube\.com\/c\/[\w-]+/) || [null])[0];
+  const hero = imgUrl('/wp-content/uploads/2026/06/Untitled-design-14-1.jpg');
+  const [f, ...more] = pod;
+  out('/podcast/', layout({ title: 'Startup Growth Podcast', description: 'Conversations with Canadian founders, investors and ecosystem leaders who are building and scaling companies.', url: '/podcast/', active: 'podcast',
+    body: `<section class="pd-hero"><div class="wrap pd-hero-in"><div class="pd-hero-txt"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Podcast</span></nav>${eyebrow('Startup Growth Podcast', true)}<h1>Founders, in their own words</h1><p>Conversations with startup founders, investors, innovators and ecosystem leaders building and scaling companies in Canada. Real experiences and practical lessons on launching, raising capital, entering new markets and building high-performing teams.</p>
+<div class="pd-btns">${f ? `<a class="btn btn-red" href="${f.path}">▶ Latest episode</a>` : ''}${yt ? `<a class="btn pv-ghost" href="${esc(yt)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}<a class="btn pv-ghost" href="mailto:info@startupgrowth.ca?subject=Podcast%20guest">Be a guest</a></div>
+<ul class="pd-facts"><li><strong>${pod.length}</strong><span>episodes</span></li><li><strong>${vids.length}</strong><span>video interviews</span></li><li><strong>Free</strong><span>to watch and read</span></li></ul></div>
+<div class="pd-art"><img src="${esc(hero)}" alt="Studio microphone" loading="eager"></div></div></section>
+${f ? `<section class="wrap pd-feat" aria-labelledby="pd-f"><a class="pd-feat-img" href="${f.path}" tabindex="-1" aria-hidden="true">${cardImg(f, 0)}<span class="pd-play" aria-hidden="true">▶</span></a><div>${eyebrow('Latest episode')}<h2 id="pd-f"><a href="${f.path}">${esc(f.title)}</a></h2>${f.excerpt ? `<p>${esc(trunc(f.excerpt, 260))}</p>` : ''}<span class="meta">${f.author ? 'Hosted by ' + esc(f.author.name) + ' · ' : ''}${fmtDate(f.date)}</span><a class="btn btn-ink" href="${f.path}" style="align-self:flex-start">Listen and read →</a></div></section>` : ''}
+${more.length ? `<section class="band"><div class="wrap" style="padding-top:56px;padding-bottom:56px"><div class="topic-head">${eyebrow('Podcast series')}<h2>More episodes</h2></div><div class="lst-grid lst-grid-4">${more.map(lcard).join('')}</div></div></section>` : ''}
+${vids.length ? `<section class="wrap" style="padding-top:56px;padding-bottom:56px" aria-labelledby="pd-v"><div class="sec-head"><div>${eyebrow('Video series')}<h2 id="pd-v" style="font-size:34px;margin-top:6px">Watch the interviews</h2></div>${yt ? `<a class="more" href="${esc(yt)}" target="_blank" rel="noopener">YouTube channel ↗</a>` : ''}</div>
+<div class="pd-vids">${vids.map((v) => `<button type="button" class="pd-vid" data-yt="${esc(v)}" aria-label="Play video"><img src="https://i.ytimg.com/vi/${esc(v)}/hqdefault.jpg" alt="" loading="lazy"><span class="pd-play" aria-hidden="true">▶</span></button>`).join('')}</div></section>` : ''}
+<section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Building something worth talking about?</h2><p>We’re always looking for Canadian founders and investors with a story to tell.</p></div><a class="btn btn-ink" href="mailto:info@startupgrowth.ca?subject=Podcast%20guest">Pitch yourself as a guest</a></div></section>` }));
+}
 
 /* ---------- search, 404 ---------- */
 out('/search/', layout({ title: 'Search', description: 'Search every Startup Growth story.', url: '/search/', noindex: true,
@@ -626,7 +783,7 @@ const redirects = [
   ['/feed', '/feed.xml', 301], ['/feed/', '/feed.xml', 301], ['/comments/feed/', '/feed.xml', 301],
   ['/page/:n/', '/latest/page/:n/', 301], ['/page/:n', '/latest/page/:n/', 301],
   ['/wp-admin/*', '/', 301], ['/wp-login.php', '/', 301], ['/xmlrpc.php', '/', 301],
-  ['/category/:slug/feed/', '/feed.xml', 301], ['/sitemap_index.xml', '/sitemap.xml', 301], ['/post-sitemap.xml', '/sitemap.xml', 301], ['/wp-sitemap.xml', '/sitemap.xml', 301]
+  ['/category/:slug/feed/', '/feed.xml', 301], ['/contact/', '/contact-us/', 301], ['/our-authors/page/:n/', '/our-authors/', 301], ['/sitemap_index.xml', '/sitemap.xml', 301], ['/post-sitemap.xml', '/sitemap.xml', 301], ['/wp-sitemap.xml', '/sitemap.xml', 301]
 ].concat(C.extraRedirects || []);
 files.set('_redirects', redirects.map((r) => r.join('  ')).join('\n') + '\n/*  /404.html  404\n');
 files.set('_headers', `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/wp-content/uploads/*\n  Cache-Control: public, max-age=2592000\n/images/*\n  Cache-Control: public, max-age=2592000\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
