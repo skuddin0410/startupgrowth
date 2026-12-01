@@ -693,10 +693,33 @@ ${local.length ? `<section class="pv-block" aria-labelledby="pv-ls">${eyebrow('F
     out(`/provinces/${P.slug}/`, layout({ title: P.seoTitle || `${nm}: startup and small business guide`, description: P.tagline, url: `/provinces/${P.slug}/`, active: 'provinces', image: P.cityPhoto || undefined, body,
       jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: `Doing business in ${nm}`, description: P.tagline, url: SITE + `/provinces/${P.slug}/` } }));
   }
+  const nat = ((PROVINCES[0].stats || [])[1] || {}).note || '';
+  const natNum = (nat.match(/[\d,]+/) || [''])[0];
+  const pimg = (P) => P.cityPhoto ? `<img src="${esc(P.cityPhoto)}" alt="" loading="lazy">` : '';
+  const fv = (P, i) => ((P.facts || [])[i] || {}).value || '—';
   out('/provinces/', layout({ title: 'Provinces and territories: startup and small business guides', description: 'Sales tax, workers’ compensation, payroll tax, registration and funding for every Canadian province and territory.', url: '/provinces/', active: 'provinces',
-    body: `<div class="lst-crumbs"><div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Provinces</span></nav></div></div>
-<section class="wrap lst-head"><div class="lst-head-txt">${eyebrow('Where you build')}<h1>Business in your province</h1><p>Sales tax, workers’ compensation, payroll tax, registration and funding: what founders need to know, tracked province by province.</p></div></section>
-<div class="wrap" style="padding-bottom:64px">${REGIONS.map((r) => { const list = PROVINCES.filter((P) => P.region === r); return list.length ? `<h2 class="pv-region">${r}</h2><div class="pv-grid">${list.map((P) => `<a class="pv-card" href="/provinces/${P.slug}/"><span class="pv-card-top">${pvIcon(P)}<span class="pv-card-n">${esc(P.name)}</span><span class="pv-arrow" aria-hidden="true">→</span></span><span class="pv-card-x">${esc(pvSummary(P))}</span></a>`).join('')}</div>` : ''; }).join('')}</div>` }));
+    body: `<section class="pvx-hero"><div class="wrap pvx-hero-in">
+<div class="pvx-hero-txt"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Provinces</span></nav>${eyebrow('Where you build', true)}
+<h1>Business in your <span>province</span></h1>
+<p>Sales tax, workers’ compensation, payroll tax, registration and funding: what founders need to know, tracked for all 13 provinces and territories.</p>
+<div class="pvx-jump">${REGIONS.map((r) => `<a href="#rg-${r.toLowerCase()}">${r}</a>`).join('')}</div>
+<ul class="pvx-stats"><li><strong>13</strong><span>provinces &amp; territories</span></li>${natNum ? `<li><strong>${esc(natNum)}</strong><span>small employer businesses in Canada</span></li>` : ''}</ul></div>
+<div class="pvx-mosaic" aria-hidden="true">${PROVINCES.filter((P) => P.cityPhoto).slice(0, 5).map((P) => `<span>${pimg(P)}<b>${esc(P.name)}</b></span>`).join('')}</div>
+</div></section>
+
+${REGIONS.map((r, ri) => { const list = PROVINCES.filter((P) => P.region === r); return list.length ? `<section class="pvx-region${ri % 2 ? ' band' : ''}" id="rg-${r.toLowerCase()}" aria-labelledby="rgh-${r.toLowerCase()}"><div class="wrap">
+<div class="pvx-rh">${eyebrow(r === 'North' ? 'The territories' : 'Region')}<h2 id="rgh-${r.toLowerCase()}">${esc(r === 'Central' ? 'Central Canada' : r === 'West' ? 'West Coast' : r === 'North' ? 'The North' : r)}</h2><span class="pvx-count">${list.length} ${list.length === 1 ? 'guide' : 'guides'}</span></div>
+<div class="pvx-grid">${list.map((P) => `<a class="pvx-card" href="/provinces/${P.slug}/"><span class="pvx-img">${pimg(P)}<span class="pvx-code">${esc(P.code)}</span></span><span class="pvx-body"><span class="pvx-name">${pvIcon(P)}<strong>${esc(P.name)}</strong></span><span class="pvx-tag">${esc(trunc(P.tagline || '', 120))}</span><span class="pvx-facts"><span><small>Sales tax</small>${esc(fv(P, 0))}</span><span><small>Workers’ comp</small>${esc(fv(P, 1))}</span></span><span class="pvx-go">Read the guide <span aria-hidden="true">→</span></span></span></a>`).join('')}</div>
+</div></section>` : ''; }).join('')}
+
+<section class="wrap pvx-compare" aria-labelledby="cmp-h">${eyebrow('Compare')}<h2 id="cmp-h">Taxes and registration at a glance</h2>
+<div class="pvx-table-wrap"><table class="pvx-table"><thead><tr><th scope="col">Province or territory</th><th scope="col">Sales tax</th><th scope="col">Workers’ comp</th><th scope="col">Payroll tax</th><th scope="col">Register with</th></tr></thead><tbody>
+${PROVINCES.map((P) => `<tr><th scope="row"><a href="/provinces/${P.slug}/">${esc(P.name)}</a></th><td>${esc(fv(P, 0))}</td><td>${esc(fv(P, 1))}</td><td>${esc(fv(P, 2))}</td><td>${esc(fv(P, 3))}</td></tr>`).join('')}
+</tbody></table></div>
+<p class="meta" style="margin-top:12px">Rates and programs change. Each guide links to the official source; confirm before you file or apply.</p></section>
+
+<section class="wrap pv-cta" style="padding-bottom:72px"><a class="pv-cta-a" href="/tools/funding-finder/"><span class="lbl">Funding finder</span><strong>Grants and financing for Canadian startups</strong><span class="more">See programs →</span></a>
+<div class="pv-cta-b"><strong>Provincial deadlines in your inbox</strong><p>The Founder Brief flags CRA and provincial dates for where you operate.</p><a class="btn btn-red" href="/subscription/">Subscribe free</a></div></section>` }));
 } else {
   out('/provinces/ontario/', layout({ title: 'Ontario startup hub', description: 'Ontario tax rates and credits.', url: '/provinces/ontario/', active: 'provinces', body: ONTARIO_HUB }));
 }

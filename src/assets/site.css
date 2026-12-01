@@ -936,3 +936,55 @@ a.cover:hover img{transform:scale(1.03)}
 .side-banner{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:box-shadow .2s,transform .2s}
 .side-banner img{display:block;width:100%;height:auto}
 .side-banner:hover{box-shadow:0 12px 28px rgba(0,0,0,.12);transform:translateY(-2px)}
+
+/* ---------- provinces index ---------- */
+.pvx-hero{background:radial-gradient(90% 120% at 0% 100%,rgba(215,38,46,.38),transparent 55%),var(--ink);color:#fff;overflow:hidden}
+.pvx-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:44px;padding-bottom:56px}
+.pvx-hero-txt{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.pvx-hero h1{font-size:clamp(36px,4.6vw,56px);line-height:1.04;letter-spacing:-.015em}
+.pvx-hero h1 span{color:var(--red-on-dark)}
+.pvx-hero p{font-size:17px;line-height:1.6;color:var(--on-dark);max-width:560px}
+.pvx-jump{display:flex;flex-wrap:wrap;gap:8px}
+.pvx-jump a{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.pvx-jump a:hover{background:#fff;color:var(--ink)}
+.pvx-stats{list-style:none;margin:8px 0 0;padding:0;display:flex;gap:32px;flex-wrap:wrap}
+.pvx-stats li{display:flex;flex-direction:column}
+.pvx-stats strong{font-family:var(--head);font-size:30px;font-weight:800}
+.pvx-stats span{font-size:13px;color:rgba(255,255,255,.7)}
+.pvx-mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:170px 170px;gap:10px}
+.pvx-mosaic span{position:relative;border-radius:12px;overflow:hidden;background:var(--ink-3)}
+.pvx-mosaic span:first-child{grid-row:1/3}
+.pvx-mosaic img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.pvx-mosaic b{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.pvx-region{padding:56px 0}
+.pvx-rh{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.pvx-rh .eyebrow{width:100%}
+.pvx-rh h2{font-size:clamp(28px,3vw,36px)}
+.pvx-count{font-size:13px;font-weight:700;color:var(--muted);padding-bottom:6px}
+.pvx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.pvx-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--ink);transition:box-shadow .2s,transform .2s}
+.pvx-card:hover{box-shadow:0 14px 32px rgba(0,0,0,.1);transform:translateY(-3px)}
+.pvx-img{position:relative;display:block;aspect-ratio:16/9;background:var(--ink-3);overflow:hidden}
+.pvx-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pvx-card:hover .pvx-img img{transform:scale(1.04)}
+.pvx-code{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:4px 8px}
+.pvx-body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+.pvx-name{display:flex;align-items:center;gap:10px}
+.pvx-name .pv-ic{flex:0 0 36px;width:36px;height:36px}
+.pvx-name strong{font-family:var(--head);font-size:19px;line-height:1.2}
+.pvx-tag{font-size:14px;line-height:1.5;color:var(--muted)}
+.pvx-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.pvx-facts>span{display:flex;flex-direction:column;font-size:14px;font-weight:700}
+.pvx-facts small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red-text)}
+.pvx-go{font-size:14px;font-weight:700;color:var(--red-text)}
+.pvx-compare{padding-top:64px;padding-bottom:48px;display:flex;flex-direction:column;gap:10px}
+.pvx-compare h2{font-size:clamp(28px,3vw,36px);margin-bottom:12px}
+.pvx-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.pvx-table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+.pvx-table th,.pvx-table td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.pvx-table thead th{background:var(--ink);color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.pvx-table tbody tr:nth-child(even){background:var(--paper)}
+.pvx-table tbody th a{color:var(--ink);font-weight:700}
+.pvx-table tbody th a:hover{color:var(--red-text)}
+@media (max-width:900px){.pvx-hero-in{grid-template-columns:1fr}.pvx-mosaic{grid-template-rows:120px 120px}}
+@media (max-width:640px){.pvx-mosaic{display:none}}
