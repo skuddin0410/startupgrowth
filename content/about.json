@@ -3,7 +3,12 @@
   "title": "About us",
   "headline": "Canada's magazine for founders, startups and scaleups",
   "intro": "Startup Growth Magazine is a digital-first publication for founders, innovators and growth-driven business leaders, built on the foundation and credibility of CanadianSME Small Business Magazine.",
-  "channels": ["Magazine", "Podcast", "Live events", "Newsletter"],
+  "channels": [
+    "Magazine",
+    "Podcast",
+    "Live events",
+    "Newsletter"
+  ],
   "what": {
     "heading": "What is Startup Growth Magazine?",
     "image": "/wp-content/uploads/2026/03/What-is-Startup-Growth-Magazine.jpg",
@@ -16,11 +21,26 @@
   "audience": {
     "heading": "Who we're for",
     "items": [
-      ["The Aspiring Entrepreneur", "Innovators with a powerful idea who need guidance on validation, business models, and building their first roadmap."],
-      ["The Early-Stage Startup", "Founders working toward product-market fit, traction, and their first funding round."],
-      ["The Scaling Company", "Growth-stage startups focused on team building, operational efficiency, customer acquisition, and market expansion."],
-      ["The Tech Innovator", "Builders leveraging AI, SaaS, fintech, healthtech, cleantech, and emerging technologies to disrupt industries."],
-      ["The Investor & Ecosystem Leader", "Venture capitalists, angel investors, incubators, and advisors shaping the startup ecosystem and supporting high-potential founders."]
+      [
+        "The Aspiring Entrepreneur",
+        "Innovators with a powerful idea who need guidance on validation, business models, and building their first roadmap."
+      ],
+      [
+        "The Early-Stage Startup",
+        "Founders working toward product-market fit, traction, and their first funding round."
+      ],
+      [
+        "The Scaling Company",
+        "Growth-stage startups focused on team building, operational efficiency, customer acquisition, and market expansion."
+      ],
+      [
+        "The Tech Innovator",
+        "Builders leveraging AI, SaaS, fintech, healthtech, cleantech, and emerging technologies to disrupt industries."
+      ],
+      [
+        "The Investor & Ecosystem Leader",
+        "Venture capitalists, angel investors, incubators, and advisors shaping the startup ecosystem and supporting high-potential founders."
+      ]
     ]
   },
   "why": {
@@ -35,11 +55,26 @@
   "offer": {
     "heading": "What we do for founders",
     "items": [
-      ["Tools and resources", "Actionable content on fundraising, product development, customer acquisition, scaling strategies, leadership, and emerging technologies."],
-      ["Visibility and reach", "Exposure across our website, social media, digital publications, newsletters, podcasts, and live events, connecting startups with a broad entrepreneurial audience."],
-      ["Networking and ecosystem access", "Meaningful connections between founders, mentors, investors, accelerators, and industry leaders."],
-      ["Access to capital and opportunities", "Funding sources, grants, venture capital insights, partnerships, and expansion opportunities, nationally and globally."],
-      ["Inspiration and founder stories", "Authentic stories of resilience, pivots, breakthroughs, and scale, so entrepreneurs stay bold, adaptive, and growth-focused."]
+      [
+        "Tools and resources",
+        "Actionable content on fundraising, product development, customer acquisition, scaling strategies, leadership, and emerging technologies."
+      ],
+      [
+        "Visibility and reach",
+        "Exposure across our website, social media, digital publications, newsletters, podcasts, and live events, connecting startups with a broad entrepreneurial audience."
+      ],
+      [
+        "Networking and ecosystem access",
+        "Meaningful connections between founders, mentors, investors, accelerators, and industry leaders."
+      ],
+      [
+        "Access to capital and opportunities",
+        "Funding sources, grants, venture capital insights, partnerships, and expansion opportunities, nationally and globally."
+      ],
+      [
+        "Inspiration and founder stories",
+        "Authentic stories of resilience, pivots, breakthroughs, and scale, so entrepreneurs stay bold, adaptive, and growth-focused."
+      ]
     ]
   },
   "letter": {
@@ -60,9 +95,30 @@
     "role": "Editorial Director – Startup Growth Magazine"
   },
   "team": [
-    { "name": "SK Uddin", "role": "Founder", "image": "/wp-content/uploads/2026/03/image-2.png" },
-    { "name": "Tehmina A Chaudhry", "role": "Editorial Director", "image": "/wp-content/uploads/2026/04/cropped-IMG-20260310-WA0028.jpg" },
-    { "name": "Hammad Siddiqui", "role": "Executive Director", "image": "/wp-content/uploads/2026/03/cropped-Hammad-headshot-1.jpg" },
-    { "name": "Raoof Uddin Shaik", "role": "Admin Manager", "image": "/wp-content/uploads/2026/04/1772909774338.jpg" }
+    {
+      "name": "SK Uddin",
+      "role": "Founder",
+      "image": "/wp-content/uploads/2026/03/image-2.png"
+    },
+    {
+      "name": "Tehmina A Chaudhry",
+      "role": "Editorial Director",
+      "image": "/wp-content/uploads/2026/04/cropped-IMG-20260310-WA0028.jpg"
+    },
+    {
+      "name": "Hammad Siddiqui",
+      "role": "Executive Director",
+      "image": "/wp-content/uploads/2026/03/cropped-Hammad-headshot-1.jpg"
+    },
+    {
+      "name": "Raoof Uddin Shaik",
+      "role": "Admin Manager",
+      "image": "/wp-content/uploads/2026/04/1772909774338.jpg"
+    },
+    {
+      "name": "Brent Edwards",
+      "role": "Senior Correspondent",
+      "image": "/wp-content/uploads/2026/12/brent-edwards-senior-correspondent.jpg"
+    }
   ]
 }

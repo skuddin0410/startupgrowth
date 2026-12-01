@@ -2,38 +2,115 @@
   "_note": "Team page and contact page details. Edit freely: add a \"photo\" (e.g. \"/images/team/sk-uddin.jpg\") to show a portrait instead of initials.",
   "leader": {
     "name": "SK Uddin",
-    "role": "Editor & Publisher",
-    "bio": "SK Uddin leads Startup Growth Magazine as Editor & Publisher, setting the editorial direction across the magazine, podcast and the CanadianSME Startup Growth Awards. His focus is practical, trustworthy coverage that helps Canadian founders make better decisions, and a platform that connects startups with the investors, programs and people who back them.",
+    "role": "Founder",
+    "bio": "SK Uddin founded Startup Growth Magazine, building on the foundation of CanadianSME Small Business Magazine. He sets the direction across the magazine, podcast and the CanadianSME Startup Growth Awards, with a focus on practical, trustworthy coverage that helps Canadian founders make better decisions and a platform that connects startups with the investors, programs and people who back them.",
     "email": "sk@canadiansme.ca",
     "phone": "+1 (437) 778-4446",
-    "photo": ""
+    "photo": "/wp-content/uploads/2026/03/image-2.png"
   },
   "members": [
-    { "name": "Maheen Bari", "role": "Client Manager", "email": "info@canadiansme.ca", "phone": "+1 416 655 0205", "photo": "" },
-    { "name": "Kripa Anand", "role": "Editorial & podcast", "email": "kripa@canadiansme.ca", "phone": "+1 647 395 7552", "photo": "" },
-    { "name": "Raoof Uddin Shaik", "role": "Advertising & partnerships", "email": "raoof@canadiansme.ca", "phone": "+1 (437) 778-4446", "photo": "" }
+    {
+      "name": "Tehmina A Chaudhry",
+      "role": "Editorial Director",
+      "photo": "/wp-content/uploads/2026/04/cropped-IMG-20260310-WA0028.jpg"
+    },
+    {
+      "name": "Hammad Siddiqui",
+      "role": "Executive Director",
+      "photo": "/wp-content/uploads/2026/03/cropped-Hammad-headshot-1.jpg"
+    },
+    {
+      "name": "Raoof Uddin Shaik",
+      "role": "Admin Manager",
+      "email": "raoof@canadiansme.ca",
+      "phone": "+1 (437) 778-4446",
+      "photo": "/wp-content/uploads/2026/04/1772909774338.jpg"
+    },
+    {
+      "name": "Brent Edwards",
+      "role": "Senior Correspondent",
+      "photo": "/wp-content/uploads/2026/12/brent-edwards-senior-correspondent.jpg"
+    }
   ],
   "contact": {
     "intro": "Advertising and partnerships, story pitches, podcast guests, or feedback on something we published. One form reaches the right person on our team.",
     "rows": [
-      { "label": "Advertising", "email": "raoof@canadiansme.ca" },
-      { "label": "Editorial & story pitches", "email": "info@startupgrowth.ca" },
-      { "label": "General enquiries", "email": "amanda@canadiansme.ca" }
+      {
+        "label": "Advertising",
+        "email": "raoof@canadiansme.ca"
+      },
+      {
+        "label": "Editorial & story pitches",
+        "email": "info@startupgrowth.ca"
+      },
+      {
+        "label": "General enquiries",
+        "email": "amanda@canadiansme.ca"
+      }
     ],
-    "phones": ["+1 437-778-4446", "+1 416-655-0205"],
-    "office": ["Cmarketing Inc.", "6345 Dixie Rd, Unit 202", "Mississauga, ON L5T 1M9", "Canada"],
+    "phones": [
+      "+1 437-778-4446",
+      "+1 416-655-0205"
+    ],
+    "office": [
+      "Cmarketing Inc.",
+      "6345 Dixie Rd, Unit 202",
+      "Mississauga, ON L5T 1M9",
+      "Canada"
+    ],
     "filloutId": "wZT9eHkwnnus",
     "filloutDomain": "forms.canadiansme.ca"
   },
   "routes": [
-    { "kicker": "Editorial", "title": "Story ideas & interviews", "text": "Pitch a founder story, suggest a startup to profile, or send feedback on an article.", "email": "info@startupgrowth.ca" },
-    { "kicker": "Partnerships", "title": "Advertising & sponsorship", "text": "Campaigns across the magazine, website, newsletter, podcast and awards.", "email": "raoof@canadiansme.ca" },
-    { "kicker": "General", "title": "Questions & support", "text": "Subscriptions, the digital edition, or anything else about Startup Growth.", "email": "amanda@canadiansme.ca" },
-    { "kicker": "Podcast", "title": "Be a guest", "text": "Founders and investors with a story worth telling: tell us about yourself.", "email": "info@startupgrowth.ca" }
+    {
+      "kicker": "Editorial",
+      "title": "Story ideas & interviews",
+      "text": "Pitch a founder story, suggest a startup to profile, or send feedback on an article.",
+      "email": "info@startupgrowth.ca"
+    },
+    {
+      "kicker": "Partnerships",
+      "title": "Advertising & sponsorship",
+      "text": "Campaigns across the magazine, website, newsletter, podcast and awards.",
+      "email": "raoof@canadiansme.ca"
+    },
+    {
+      "kicker": "General",
+      "title": "Questions & support",
+      "text": "Subscriptions, the digital edition, or anything else about Startup Growth.",
+      "email": "amanda@canadiansme.ca"
+    },
+    {
+      "kicker": "Podcast",
+      "title": "Be a guest",
+      "text": "Founders and investors with a story worth telling: tell us about yourself.",
+      "email": "info@startupgrowth.ca"
+    }
   ],
   "events": [
-    { "kicker": "Awards", "where": "Canada-wide", "name": "CanadianSME Startup Growth Awards", "text": "Celebrating the founders and startups building Canada's next great companies.", "url": "/section/awards/", "label": "See the winners" },
-    { "kicker": "Summit", "where": "Metro Toronto Convention Centre", "name": "CanadianSME Small Business Summit", "text": "A day of learning, exhibitors and national networking.", "url": "https://smesummit.ca", "label": "Visit smesummit.ca" },
-    { "kicker": "Small Business Show", "where": "Toronto", "name": "CanadianSME Small Business Show 2027", "text": "Keynotes, panels and an expo floor for Canadian entrepreneurs.", "url": "https://smbshow.ca", "label": "Visit smbshow.ca" }
+    {
+      "kicker": "Awards",
+      "where": "Canada-wide",
+      "name": "CanadianSME Startup Growth Awards",
+      "text": "Celebrating the founders and startups building Canada's next great companies.",
+      "url": "/section/awards/",
+      "label": "See the winners"
+    },
+    {
+      "kicker": "Summit",
+      "where": "Metro Toronto Convention Centre",
+      "name": "CanadianSME Small Business Summit",
+      "text": "A day of learning, exhibitors and national networking.",
+      "url": "https://smesummit.ca",
+      "label": "Visit smesummit.ca"
+    },
+    {
+      "kicker": "Small Business Show",
+      "where": "Toronto",
+      "name": "CanadianSME Small Business Show 2027",
+      "text": "Keynotes, panels and an expo floor for Canadian entrepreneurs.",
+      "url": "https://smbshow.ca",
+      "label": "Visit smbshow.ca"
+    }
   ]
 }

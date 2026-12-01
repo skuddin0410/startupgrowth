@@ -700,7 +700,7 @@ ${local.length ? `<section class="pv-block" aria-labelledby="pv-ls">${eyebrow('F
 
 /* ---------- team, contact, authors, podcast ---------- */
 const TEAM = await readJSON('content/team.json', null);
-const personAv = (x, cls = 'tm-av') => x.photo ? `<img class="${cls}" src="${esc(x.photo)}" alt="" loading="lazy">` : `<span class="${cls}" aria-hidden="true">${esc(initialsOf(x.name))}</span>`;
+const personAv = (x, cls = 'tm-av') => x.photo ? `<img class="${cls}" src="${esc(/^\/wp-content\//.test(x.photo) ? imgUrl(x.photo) : x.photo)}" alt="${esc(x.name)}" loading="lazy">` : `<span class="${cls}" aria-hidden="true">${esc(initialsOf(x.name))}</span>`;
 const tel = (n) => 'tel:' + String(n).replace(/[^\d+]/g, '');
 const authorList = Object.values(authors).sort((a, b) => b.list.length - a.list.length);
 if (TEAM) {
@@ -712,7 +712,7 @@ if (TEAM) {
 <div class="tm-tiles" aria-hidden="true"><span class="t1"><img src="/assets/logo-white.png" alt="" width="150" height="58"><b>Magazine</b></span><span class="t2"><b>Podcast</b><i>Founders, in their own words</i></span><span class="t3"><b>Awards</b><i>Startup Growth Awards</i></span></div></div></section>
 <section class="wrap tm-lead" aria-labelledby="tm-l">${personAv(L, 'tm-lead-av')}<div>${eyebrow(L.role)}<h2 id="tm-l">${esc(L.name)}</h2><p>${esc(L.bio)}</p><div class="tm-links"><a href="mailto:${esc(L.email)}">✉ ${esc(L.email)}</a><a href="${tel(L.phone)}">☏ ${esc(L.phone)}</a></div></div></section>
 <section class="band" aria-labelledby="tm-m"><div class="wrap" style="padding-top:64px;padding-bottom:64px"><div class="topic-head">${eyebrow('Meet the team')}<h2 id="tm-m">Here to help Canadian founders grow</h2></div>
-<div class="tm-grid">${T.members.map((m) => `<div class="tm-card">${personAv(m)}<strong>${esc(m.name)}</strong><span class="meta">${esc(m.role || 'Startup Growth team')}</span><a href="mailto:${esc(m.email)}">${esc(m.email)}</a><a href="${tel(m.phone)}">${esc(m.phone)}</a></div>`).join('')}</div></div></section>
+<div class="tm-grid">${T.members.map((m) => { const au = Object.values(authors).find((a) => a.name.toLowerCase() === m.name.toLowerCase()); return `<div class="tm-card">${personAv(m)}<strong>${esc(m.name)}</strong><span class="meta">${esc(m.role || 'Startup Growth team')}</span>${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ''}${m.phone ? `<a href="${tel(m.phone)}">${esc(m.phone)}</a>` : ''}${au ? `<a href="/author/${au.slug}/">${au.list.length} ${au.list.length === 1 ? 'story' : 'stories'} →</a>` : ''}</div>`; }).join('')}</div></div></section>
 <section class="wrap" style="padding-top:64px;padding-bottom:24px" aria-labelledby="tm-r"><div class="topic-head">${eyebrow('Get in touch')}<h2 id="tm-r">Reach the right team</h2><p class="meta" style="font-size:16px">Tell us what you need and we will connect you with the right person.</p></div>
 <div class="tm-routes">${T.routes.map((r) => `<div class="tm-route"><span class="kicker">${esc(r.kicker)}</span><strong>${esc(r.title)}</strong><p>${esc(r.text)}</p><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div>`).join('')}</div></section>
 ${contributors.length ? `<section class="wrap" style="padding-top:48px;padding-bottom:24px" aria-labelledby="tm-c"><div class="sec-head"><div>${eyebrow('Contributors')}<h2 id="tm-c" style="font-size:34px;margin-top:6px">Writers who cover Canada’s startups</h2></div><a class="more" href="/our-authors/">All authors →</a></div>
