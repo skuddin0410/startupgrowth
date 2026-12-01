@@ -1,0 +1,147 @@
+{
+  "siteName": "Startup Growth Magazine",
+  "tagline": "Canada's magazine for founders",
+  "siteUrl": "https://startupgrowth.ca",
+  "wordpressSource": "https://startupgrowth.ca",
+  "language": "en-CA",
+  "postsPerPage": 12,
+  "newsletter": {
+    "formAction": "",
+    "note": "Paste your Mailchimp embedded-form action URL here (Audience > Signup forms > Embedded form). Leave empty and the form shows a 'coming soon' message."
+  },
+  "social": {
+    "linkedin": "[LINKEDIN URL]",
+    "instagram": "[INSTAGRAM URL]",
+    "facebook": "[FACEBOOK URL]",
+    "x": "[X URL]"
+  },
+  "links": {
+    "latestIssue": "[DIGITAL EDITION URL]",
+    "awards": "[AWARDS SITE URL]",
+    "shareYourStory": "[SHARE YOUR STORY FORM URL]"
+  },
+  "sections": [
+    {
+      "key": "funding",
+      "label": "Funding",
+      "categories": [
+        "funding",
+        "investment",
+        "capital",
+        "finance",
+        "tax"
+      ]
+    },
+    {
+      "key": "startups",
+      "label": "Startups",
+      "categories": [
+        "canadian-startups",
+        "startup",
+        "development",
+        "marketplace",
+        "manufacturing-startups"
+      ]
+    },
+    {
+      "key": "scaleups",
+      "label": "Scaleups",
+      "categories": [
+        "scaleups",
+        "business-growth",
+        "business",
+        "small-business",
+        "sales",
+        "marketing",
+        "digital-marketing"
+      ]
+    },
+    {
+      "key": "founders",
+      "label": "Founders",
+      "categories": [
+        "founders",
+        "leadership",
+        "women-entrepreneurship",
+        "immigrant",
+        "indigenous",
+        "hiring",
+        "recruitment"
+      ]
+    },
+    {
+      "key": "interviews",
+      "label": "Interviews",
+      "categories": [
+        "email-interview"
+      ]
+    },
+    {
+      "key": "tech",
+      "label": "AI & Tech",
+      "categories": [
+        "artificial-intelligence",
+        "example-1",
+        "innovation",
+        "cybersecurity-for-small-businesses",
+        "digital-transformation"
+      ]
+    },
+    {
+      "key": "economy",
+      "label": "Economy",
+      "categories": [
+        "economy",
+        "latest-news",
+        "healthcare"
+      ]
+    },
+    {
+      "key": "awards",
+      "label": "Awards",
+      "categories": [
+        "awards-winner",
+        "startup-growth-awards-2026"
+      ]
+    },
+    {
+      "key": "podcast",
+      "label": "Podcast",
+      "categories": [
+        "podcast"
+      ]
+    }
+  ],
+  "navSections": [
+    "funding",
+    "startups",
+    "scaleups",
+    "founders",
+    "interviews",
+    "tech",
+    "awards",
+    "podcast"
+  ],
+  "homeRows": [
+    "funding",
+    "founders",
+    "tech",
+    "interviews"
+  ],
+  "skipPages": [
+    "sample-page",
+    "typography-post-elements",
+    "homepage"
+  ],
+  "includeNewArticles": true,
+  "featured": [],
+  "alert": {
+    "label": "Deadline",
+    "text": "Canada Summer Jobs 2027: employer applications close December 3, 2026 at 11:59 p.m. PT",
+    "cta": "See all founder deadlines →",
+    "href": "/tools/deadlines/",
+    "until": "2026-12-03"
+  },
+  "toolsOwner": "Checked by [EDITOR NAME] · [DATE]",
+  "extraRedirects": []
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "slug": "canada-growth-incentive-explained",
+  "title": "The $15 million question: what Canada's new Growth Incentive means for founders and early employees",
+  "excerpt": "Budget 2026 proposes a capital gains exemption on qualifying startup shares. Who qualifies, when it starts, and what to ask your accountant before your next raise.",
+  "kicker": "Budget 2026 · Explainer",
+  "keyPoints": [
+   "Up to $15M of gains exempt, per person, per business",
+   "Shares issued Nov 5, 2026 to 2036 only",
+   "CCPC with up to $100M in assets; 36-month hold",
+   "Expanded rollover from Jan 1, 2027",
+   "Proposed: not yet law"
+  ],
+  "sources": "Department of Finance Canada, Budget 2026 (November 5, 2026) · McCarthy Tétrault, Budget 2026: key tax measures for startups · MNP, 2026 federal budget highlights · Doane Grant Thornton, Canada Growth Incentive key considerations · BLG, Federal Budget 2026 · Advisor.ca · BNN Bloomberg / The Canadian Press · BetaKit",
+  "minutes": 7
+ },
+ {
+  "slug": "sred-just-doubled",
+  "title": "SR&ED just doubled. Here is how much more your startup could get back",
+  "excerpt": "The enhanced refundable credit now applies to $6 million of R&D spending a year. What changed, who gains most, and what to fix in this year's claim.",
+  "kicker": "Tax & SR&ED · Guide",
+  "keyPoints": [
+   "35% refundable on up to $6M (was $3M)",
+   "Max refund $2.1M a year",
+   "Phase-out now $15M–$75M of taxable capital",
+   "Capital spending eligible again",
+   "In force: Bill C-15, March 26, 2026"
+  ],
+  "sources": "Department of Finance Canada · KPMG TaxNewsFlash, Canada enacts 2025 budget measures (March 27, 2026) · EY Tax News (March 30, 2026) · BDO Canada, SR&ED tax credit program significantly enhanced (April 14, 2026) · Mintz, Key enhancements to Canada's SR&ED · McCarthy Tétrault, Budget 2026 key tax measures · Raymond Chabot Grant Thornton SR&ED tables",
+  "minutes": 6
+ },
+ {
+  "slug": "early-stage-money-is-drying-up",
+  "title": "Early-stage money is drying up. What founders are doing about it",
+  "excerpt": "Fewer Canadian startups raised venture capital this year, and the money is pooling in a handful of big funds. What the data says, what Ottawa is doing, and how founders are stretching their runway.",
+  "kicker": "Funding · Analysis",
+  "keyPoints": [
+   "Early-stage VC down about 40% in Q1 2026",
+   "Five funds raised 80% of 2025's money",
+   "$8B invested in 2025, down 6%",
+   "$1B fund-of-funds and $750M for early-stage gaps"
+  ],
+  "sources": "RBCx, Canada's venture capital crunch is squeezing early-stage startups (June 24, 2026) · The Logic · BDC, Canada's Venture Capital Landscape 2026 (May 2026) · CVCA, 2026 Canadian Private Capital Outlook · Startup Genome, Canada's Funding Gaps (via Research Money, February 2026) · BetaKit, Budget 2025 coverage",
+  "minutes": 6
+ }
+]

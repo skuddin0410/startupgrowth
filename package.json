@@ -1,0 +1,13 @@
+{
+  "name": "startupgrowth-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Startup Growth Magazine (startupgrowth.ca) as a static website, migrated from WordPress.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "import": "node scripts/import-wordpress.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && cd dist && python3 -m http.server 8080"
+  }
+}
