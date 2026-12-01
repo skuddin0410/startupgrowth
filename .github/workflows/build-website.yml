@@ -26,7 +26,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Copy all content and images from WordPress
         run: node scripts/import-wordpress.mjs
@@ -36,15 +36,14 @@ jobs:
 
       - name: Package developer files
         run: |
-          mkdir -p ../package
-          zip -qr ../package/startupgrowth-website.zip . -x ".git/*" "node_modules/*"
-          ls -la ../package
+          zip -qr "$RUNNER_TEMP/startupgrowth-website.zip" . -x ".git/*" "node_modules/*"
+          ls -la "$RUNNER_TEMP/startupgrowth-website.zip"
 
       - name: Upload developer files
         uses: actions/upload-artifact@v4
         with:
           name: startupgrowth-website-developer-files
-          path: ../package/startupgrowth-website.zip
+          path: ${{ runner.temp }}/startupgrowth-website.zip
           retention-days: 90
 
       - name: Save imported content to this branch
