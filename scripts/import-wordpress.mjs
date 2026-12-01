@@ -189,6 +189,36 @@ async function main() {
   const skip = new Set(config.skipPages || []);
   const pages = (await getAll('pages', embed)).map(mapPost).filter((p) => !skip.has(p.slug));
 
+  // Author names and SEO tags: read them from each published article page when the API doesn't expose them.
+  const needMeta = posts.filter((p) => !p.author || !p.seoDescription);
+  if (needMeta.length && !process.env.SKIP_PAGE_META) {
+    let done = 0, idx = 0;
+    const attr = (html, re) => { const m = html.match(re); return m ? plain(m[1]) : ''; };
+    async function metaWorker() {
+      while (idx < needMeta.length) {
+        const p = needMeta[idx++];
+        try {
+          const res = await fetch(SOURCE + p.path, { headers: { 'User-Agent': 'StartupGrowth-migration/1.0' } });
+          if (res.ok) {
+            const html = await res.text();
+            const head = html.slice(0, html.indexOf('</head>') > 0 ? html.indexOf('</head>') : 200000);
+            if (!p.seoDescription) p.seoDescription = attr(head, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) || attr(head, /<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']*)["']/i) || null;
+            if (!p.seoTitle) { const t = attr(head, /<title[^>]*>([^<]*)<\/title>/i); if (t) p.seoTitle = t; }
+            if (!p.author) {
+              const a = html.match(/<a[^>]+href=["'][^"']*\/author\/([^\/"']+)\/?["'][^>]*>([\s\S]*?)<\/a>/i);
+              const metaName = attr(head, /<meta[^>]+name=["']author["'][^>]+content=["']([^"']*)["']/i);
+              const name = metaName || (a ? plain(a[2]) : '');
+              if (name) p.author = { name, slug: a ? decodeURIComponent(a[1]) : name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), description: '' };
+            }
+          }
+        } catch {}
+        process.stdout.write(`\r  article pages read for author/SEO: ${++done} of ${needMeta.length}   `);
+      }
+    }
+    await Promise.all(Array.from({ length: 6 }, metaWorker));
+    process.stdout.write('\n');
+  }
+
   const authors = {};
   for (const p of posts) if (p.author && p.author.slug) {
     authors[p.author.slug] = authors[p.author.slug] || { ...p.author, count: 0 };
