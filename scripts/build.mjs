@@ -294,6 +294,7 @@ const REGIONS = ['West', 'Prairies', 'Central', 'Atlantic', 'North'];
 const pvSummary = (P) => (P.facts || []).slice(0, 3).map((f) => f.value).filter((v) => v && v !== 'None').join(', ');
 const pvIcon = (P, cls = 'pv-ic') => P.icon ? `<img class="${cls}" src="${esc(P.icon)}" alt="" width="44" height="44" loading="lazy">` : `<span class="${cls} pv-ic-txt" aria-hidden="true">${esc(P.code)}</span>`;
 const pvCards = () => PROVINCES.map((P) => `<a class="pv-card" href="/provinces/${P.slug}/"><span class="pv-card-top">${pvIcon(P)}<span class="pv-card-n">${esc(P.name)}</span><span class="pv-arrow" aria-hidden="true">→</span></span><span class="pv-card-x">${esc(pvSummary(P))}</span></a>`).join('');
+const STORY_BANNER = () => `<a class="side-banner" href="${esc(C.links.shareYourStory)}" target="_blank" rel="noopener"><img src="/images/banners/share-your-story.jpg" alt="Unveil your journey: share your business story with Startup Growth. Share your story now" width="336" height="280" loading="lazy"></a>`;
 /* ---------- homepage ---------- */
 const thumbImg = (p, i, size = 'thumb') => p.image && p.image[size] ? `<img src="${esc(p.image[size])}" alt="" loading="lazy" decoding="async">` : `<span class="ph ${tone(i)}">${esc(p.coverWord || labelOf(p).split(/[ &]/)[0])}</span>`;
 const eyebrow = (t, dark) => `<span class="eyebrow${dark ? ' on-dark' : ''}">${esc(t)}</span>`;
@@ -344,6 +345,7 @@ ${interviews.length ? `<section class="wrap conv" aria-labelledby="conv-h">
 <div class="conv-more"><span>More conversations with <strong>Canadian founders and business leaders</strong>.</span><a class="btn btn-ink" href="/section/interviews/">View all interviews <span aria-hidden="true">→</span></a></div>
 </div>
 <aside class="conv-side" aria-label="Founder resources">
+${STORY_BANNER()}
 <div class="side-brief"><span class="t">Get the Founder Brief</span><p>Raises, funding calls and deadlines for Canadian founders, every Tuesday.</p><a class="btn btn-red" href="/subscription/">Subscribe free</a></div>
 <div class="side-tools"><span class="lbl">Free founder tools</span>${TOOLS.map((t) => `<a href="${t.href}"><span class="tool-mark" style="width:34px;height:34px;font-size:12px">${esc(t.mark)}</span><span><strong>${esc(t.name)}</strong><small>${esc(trunc(t.desc, 52))}</small></span><span aria-hidden="true">›</span></a>`).join('')}<a class="more" href="/tools/" style="padding:12px 0 0">All tools →</a></div>
 </aside>
@@ -430,6 +432,7 @@ ${p.sources ? `<div class="small ar-sources"><strong>Sources</strong><br>${esc(p
 ${p.author ? `<div class="author-box"><span class="avatar" aria-hidden="true">${esc(initials)}</span><div style="display:flex;flex-direction:column;gap:2px"><span class="meta" style="font-size:12px;text-transform:uppercase;letter-spacing:.1em">Written by</span><span style="font-weight:700">${authorUrl ? `<a href="${authorUrl}">${esc(p.author.name)}</a>` : esc(p.author.name)}</span>${p.author.description ? `<span class="meta" style="font-size:14px">${esc(p.author.description)}</span>` : ''}</div></div>` : ''}
 </article>
 <aside class="ar-side" aria-label="More from Startup Growth">
+${STORY_BANNER()}
 <div class="side-tools"><span class="lbl">Free founder tools</span><span class="meta" style="font-size:12px;margin-top:-6px">Built for Canadian rules and rates</span>${TOOLS.map((t) => `<a href="${t.href}"><span class="tool-mark" style="width:34px;height:34px;font-size:12px">${esc(t.mark)}</span><span><strong>${esc(t.name)}</strong><small>${esc(trunc(t.desc, 48))}</small></span><span aria-hidden="true">›</span></a>`).join('')}<a class="more" href="/tools/" style="padding:12px 0 0">All tools →</a></div>
 <div class="side-brief"><span class="t">Get the Founder Brief</span><p>Practical insight for Canadian founders, every Tuesday.</p><a class="btn btn-red" href="/subscription/">Subscribe free</a></div>
 <div class="side-latest"><span class="lbl">Latest</span>${recent.filter((q) => q.id !== p.id).slice(0, 4).map((q, i) => `<a href="${q.path}"><span class="tl-thumb sm">${thumbImg(q, i)}</span><span>${esc(trunc(q.title, 80))}</span></a>`).join('')}</div>
