@@ -1,0 +1,3390 @@
+[
+  {
+    "slug": "british-columbia",
+    "kind": "Province",
+    "code": "BC",
+    "cityPhoto": "/images/provinces/british-columbia.jpg",
+    "icon": "/images/provinces/british-columbia-icon.webp",
+    "name": "British Columbia",
+    "tagline": "B.C. charges its own provincial sales tax and an employer health tax, with active pay-transparency and sick-leave rules.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "5% GST + 7% PST",
+        "note": "PST registered and filed with the province"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WorkSafeBC",
+        "note": "Registration required for most employers"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "Employer Health Tax",
+        "note": "Exempt on the first $1M of B.C. payroll"
+      },
+      {
+        "label": "Register",
+        "value": "BC Registries",
+        "note": "Name approval, incorporation and annual reports"
+      }
+    ],
+    "photoCredit": {
+      "place": "Vancouver",
+      "by": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Vancouver,_Canada.jpg"
+    },
+    "glance": {},
+    "capital": "Victoria",
+    "largestCity": "Vancouver",
+    "industries": [
+      "Technology",
+      "Film and television",
+      "Forestry",
+      "Tourism",
+      "Pacific trade"
+    ],
+    "network": {
+      "url": "https://bcchamber.org",
+      "name": "BC Chamber of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "David Eby",
+        "title": "Premier of British Columbia",
+        "url": "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/office-of-the-premier"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/cabinet/cabinet-ministers",
+    "stats": [
+      {
+        "value": "170,512",
+        "label": "Small employer businesses",
+        "note": "1–99 employees, December 2024"
+      },
+      {
+        "value": "15.8%",
+        "label": "Share of Canada’s small businesses",
+        "note": "Of 1,079,188 nationally"
+      },
+      {
+        "value": "36.3",
+        "label": "Businesses per 1,000 adults",
+        "note": "National average 32.7"
+      },
+      {
+        "value": "1,769,500",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "7,649",
+        "label": "Goods exporters",
+        "note": "Establishments, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "British Columbia: Canada’s Pacific Gateway for Growing Businesses"
+      },
+      {
+        "p": "British Columbia links Canadian businesses to Asia-Pacific markets through its ports and airports, and has one of the highest concentrations of small businesses per adult in the country. Many firms are very small — owner-operated, with fewer than five employees."
+      },
+      {
+        "p": "Entrepreneurs across the province run technology studios, construction and trades firms, tourism operators, food producers and professional services that sustain local economies."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Metro Vancouver concentrates technology, film and television, digital media, international trade and professional services. Vancouver Island and the Gulf Islands combine public-sector services, tourism and marine industries. The Okanagan has grown as a centre for wine, agriculture, tourism and tech, while the North and the Interior rely on forestry, mining, energy and transportation."
+      },
+      {
+        "p": "Indigenous-owned businesses and economic development corporations are increasingly important partners in resource projects and regional growth."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include clean technology, life sciences, export-oriented food and consumer goods, and services for an ageing population. Trade diversification toward Asia is an active provincial priority."
+      },
+      {
+        "p": "High commercial rents and housing costs affect both operating budgets and hiring. Careful pricing, productivity investments and flexible work arrangements help small firms stay competitive."
+      },
+      {
+        "h": 3,
+        "text": "Discover British Columbia’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of British Columbia’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the province’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Approve a name and register or incorporate through BC Registries. Proprietorships and partnerships register through the same online service.",
+        "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst",
+        "linkText": "Provincial Sales Tax"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and GST account, then register separately with the province to collect 7% PST if you sell taxable goods or services.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WorkSafeBC for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.worksafebc.com",
+        "linkText": "WorkSafeBC"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://smallbusinessbc.ca",
+        "linkText": "Small Business BC"
+      }
+    ],
+    "watch": [
+      "Job postings must include the expected pay or pay range under the Pay Transparency Act.",
+      "Employees are entitled to five paid sick days a year after 90 days of employment.",
+      "Some out-of-province online sellers must register to collect PST."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst",
+            "name": "Provincial Sales Tax",
+            "desc": "Register, collect and file PST"
+          },
+          {
+            "url": "https://www.bcregistry.gov.bc.ca",
+            "name": "BC Registries",
+            "desc": "Register or incorporate a business"
+          },
+          {
+            "url": "https://www.worksafebc.com",
+            "name": "WorkSafeBC",
+            "desc": "Coverage, premiums and safety"
+          },
+          {
+            "url": "https://www2.gov.bc.ca/gov/content/taxes/employer-health-tax",
+            "name": "Employer Health Tax",
+            "desc": "Rates, exemption and filing"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://smallbusinessbc.ca",
+            "name": "Small Business BC",
+            "desc": "Advisory sessions, guides and name searches"
+          },
+          {
+            "url": "https://www.innovatebc.ca",
+            "name": "Innovate BC",
+            "desc": "Programmes for tech and innovation firms"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in British Columbia",
+        "links": [
+          {
+            "url": "https://www.canada.ca/en/pacific-economic-development.html",
+            "name": "PacifiCan",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://bcchamber.org",
+            "name": "BC Chamber of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "West",
+    "seoTitle": "British Columbia: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "alberta",
+    "kind": "Province",
+    "code": "AB",
+    "cityPhoto": "/images/provinces/alberta.jpg",
+    "icon": "/images/provinces/alberta-icon.webp",
+    "name": "Alberta",
+    "tagline": "Alberta has no provincial sales tax and no provincial payroll tax, which keeps compliance simpler for small employers.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "5% GST only",
+        "note": "No provincial sales tax"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WCB-Alberta",
+        "note": "Mandatory for most industries"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "None",
+        "note": "No provincial payroll or health tax"
+      },
+      {
+        "label": "Register",
+        "value": "Registry agents",
+        "note": "Names and corporations registered through an agent"
+      }
+    ],
+    "photoCredit": {
+      "place": "Calgary",
+      "by": "AceYYC",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_Calgary_2020-4.jpg"
+    },
+    "glance": {},
+    "capital": "Edmonton",
+    "largestCity": "Calgary",
+    "industries": [
+      "Energy",
+      "Agriculture",
+      "Technology",
+      "Construction",
+      "Logistics"
+    ],
+    "network": {
+      "url": "https://www.abchamber.ca",
+      "name": "Alberta Chambers of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "Danielle Smith",
+        "title": "Premier of Alberta",
+        "url": "https://www.alberta.ca/premier"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www.alberta.ca/premier-cabinet",
+    "stats": [
+      {
+        "value": "137,182",
+        "label": "Small employer businesses",
+        "note": "1–99 employees, December 2024"
+      },
+      {
+        "value": "12.7%",
+        "label": "Share of Canada’s small businesses",
+        "note": "Of 1,079,188 nationally"
+      },
+      {
+        "value": "36.3",
+        "label": "Businesses per 1,000 adults",
+        "note": "National average 32.7"
+      },
+      {
+        "value": "1,550,800",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "6,184",
+        "label": "Goods exporters",
+        "note": "Establishments, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Alberta: An Enterprising Economy Beyond Energy"
+      },
+      {
+        "p": "Alberta is known for energy, but its small business community is broad, with one of the highest rates of businesses per adult in Canada. A low-tax environment with no provincial sales tax or payroll tax appeals to new entrepreneurs and relocating firms."
+      },
+      {
+        "p": "Owner-operated companies in construction, trades, transportation, agriculture, hospitality and professional services make up most of the province’s employers."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Calgary is home to energy head offices, finance and a fast-growing technology sector. Edmonton combines government, health care, research and petrochemical industries. Red Deer, Lethbridge, Grande Prairie and Medicine Hat serve agricultural and resource regions, and the Rockies support a large tourism economy."
+      },
+      {
+        "p": "Rural Alberta relies on agriculture, agri-food processing and oilfield services, with small businesses supplying equipment, maintenance and logistics."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include agri-tech, hydrogen and carbon-capture supply chains, artificial intelligence, logistics and film production. Interprovincial migration continues to bring new customers and workers."
+      },
+      {
+        "p": "Commodity price cycles can affect demand quickly. Diversifying customers, managing cash flow carefully and planning for capital needs help businesses weather downturns."
+      },
+      {
+        "h": 3,
+        "text": "Discover Alberta’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Alberta’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the province’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register a trade name or incorporate through an Alberta registry agent or online through the Corporate Registry.",
+        "url": "https://www.alberta.ca/incorporate-alberta-corporation",
+        "linkText": "Corporate Registry"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and register for GST once taxable sales pass $30,000. Alberta has no provincial sales tax to register for.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WCB-Alberta for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.wcb.ab.ca",
+        "linkText": "WCB-Alberta"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://businesslink.ca",
+        "linkText": "Business Link"
+      }
+    ],
+    "watch": [
+      "A tourism levy applies to short-term accommodation — register if you rent rooms or units.",
+      "Employment standards set rules on overtime averaging and youth employment.",
+      "Without PST, GST registration still applies once taxable sales pass $30,000."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://www.alberta.ca/incorporate-alberta-corporation",
+            "name": "Corporate Registry",
+            "desc": "Register a name or incorporate"
+          },
+          {
+            "url": "https://www.wcb.ab.ca",
+            "name": "WCB-Alberta",
+            "desc": "Account set-up and premiums"
+          },
+          {
+            "url": "https://www.alberta.ca/employment-standards",
+            "name": "Employment Standards",
+            "desc": "Pay, hours and leave rules"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://businesslink.ca",
+            "name": "Business Link",
+            "desc": "Free advice for Alberta small businesses"
+          },
+          {
+            "url": "https://albertainnovates.ca",
+            "name": "Alberta Innovates",
+            "desc": "Research and technology funding"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Alberta",
+        "links": [
+          {
+            "url": "https://www.canada.ca/en/prairies-economic-development.html",
+            "name": "PrairiesCan",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://www.abchamber.ca",
+            "name": "Alberta Chambers of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "Prairies",
+    "seoTitle": "Alberta: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "saskatchewan",
+    "kind": "Province",
+    "code": "SK",
+    "cityPhoto": "/images/provinces/saskatchewan.jpg",
+    "icon": "/images/provinces/saskatchewan-icon.webp",
+    "name": "Saskatchewan",
+    "tagline": "Saskatchewan charges PST on goods and many services, with no provincial payroll tax and a low small-business tax rate.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "5% GST + 6% PST",
+        "note": "PST filed with the province"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WCB Saskatchewan",
+        "note": "Mandatory for most employers"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "None",
+        "note": "No provincial payroll tax"
+      },
+      {
+        "label": "Register",
+        "value": "ISC Corporate Registry",
+        "note": "Names and incorporation"
+      }
+    ],
+    "photoCredit": {
+      "place": "Saskatoon",
+      "by": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Saskatoon,_Saskatchewan.jpg"
+    },
+    "glance": {},
+    "capital": "Regina",
+    "largestCity": "Saskatoon",
+    "industries": [
+      "Agriculture",
+      "Potash and uranium mining",
+      "Energy"
+    ],
+    "network": {
+      "url": "https://saskchamber.com",
+      "name": "Saskatchewan Chamber of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "Scott Moe",
+        "title": "Premier of Saskatchewan",
+        "url": "https://www.saskatchewan.ca/government/government-structure/cabinet/honourable-scott-moe"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www.saskatchewan.ca/government/government-structure/cabinet",
+    "stats": [
+      {
+        "value": "33,383",
+        "label": "Small employer businesses",
+        "note": "1–99 employees, December 2024"
+      },
+      {
+        "value": "3.1%",
+        "label": "Share of Canada’s small businesses",
+        "note": "Of 1,079,188 nationally"
+      },
+      {
+        "value": "35.4",
+        "label": "Businesses per 1,000 adults",
+        "note": "National average 32.7"
+      },
+      {
+        "value": "324,800",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "1,395",
+        "label": "Goods exporters",
+        "note": "Establishments, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Saskatchewan: Resource Strength and a Rising Small Business Base"
+      },
+      {
+        "p": "Saskatchewan is a world supplier of food, fertilizer and energy, and its small businesses form the backbone of communities across the Prairies. The province has one of the highest numbers of businesses per adult in Canada."
+      },
+      {
+        "p": "Agriculture equipment dealers, trades contractors, transport firms, retailers and professional services keep both cities and rural towns running."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Saskatoon is a centre for mining services, agricultural biotechnology and the University of Saskatchewan’s research community. Regina combines government, insurance, energy and manufacturing. Rural regions are anchored by grain, canola, pulses and livestock, while the north supports uranium mining and Indigenous-led enterprises."
+      },
+      {
+        "p": "Potash mines and their suppliers create opportunities for engineering, maintenance and logistics businesses."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include agri-food processing, critical minerals, precision agriculture and export services. Strong demand for skilled trades creates openings for new contracting businesses."
+      },
+      {
+        "p": "Commodity prices, weather and trade disputes can affect demand quickly. Exporters benefit from planning ahead and spreading risk across markets."
+      },
+      {
+        "h": 3,
+        "text": "Discover Saskatchewan’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Saskatchewan’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the province’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register a business name or incorporate through the ISC Corporate Registry.",
+        "url": "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax",
+        "linkText": "Saskatchewan PST"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and GST account, then register with the province to collect 6% PST.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WCB Saskatchewan for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.wcbsask.com",
+        "linkText": "WCB Saskatchewan"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://innovationsask.ca",
+        "linkText": "Innovation Saskatchewan"
+      }
+    ],
+    "watch": [
+      "PST applies to many services, including some contractor and repair work.",
+      "Export and trade support is available through STEP.",
+      "Tech firms can access Innovation Saskatchewan programmes and tax credits."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax",
+            "name": "Saskatchewan PST",
+            "desc": "Register, collect and file"
+          },
+          {
+            "url": "https://www.isc.ca/CorporateRegistry",
+            "name": "ISC Corporate Registry",
+            "desc": "Register a business"
+          },
+          {
+            "url": "https://www.wcbsask.com",
+            "name": "WCB Saskatchewan",
+            "desc": "Coverage and premiums"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://innovationsask.ca",
+            "name": "Innovation Saskatchewan",
+            "desc": "Programmes for innovative companies"
+          },
+          {
+            "url": "https://www.sasktrade.sk.ca",
+            "name": "STEP",
+            "desc": "Saskatchewan Trade and Export Partnership"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Saskatchewan",
+        "links": [
+          {
+            "url": "https://www.canada.ca/en/prairies-economic-development.html",
+            "name": "PrairiesCan",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://saskchamber.com",
+            "name": "Saskatchewan Chamber of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "Prairies",
+    "seoTitle": "Saskatchewan: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "manitoba",
+    "kind": "Province",
+    "code": "MB",
+    "cityPhoto": "/images/provinces/manitoba.jpg",
+    "icon": "/images/provinces/manitoba-icon.webp",
+    "name": "Manitoba",
+    "tagline": "Manitoba charges a retail sales tax on goods and some services, plus a health and education levy on larger payrolls.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "5% GST + 7% RST",
+        "note": "RST filed with Manitoba Finance"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WCB Manitoba",
+        "note": "Coverage and SAFE Work prevention"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "Health & Education Levy",
+        "note": "Applies above an exemption threshold"
+      },
+      {
+        "label": "Register",
+        "value": "Companies Office",
+        "note": "Names and corporations"
+      }
+    ],
+    "photoCredit": {
+      "place": "Winnipeg",
+      "by": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Winnipeg,_Manitoba.jpg"
+    },
+    "glance": {},
+    "capital": "Winnipeg",
+    "largestCity": "Winnipeg",
+    "industries": [
+      "Agri-food",
+      "Manufacturing",
+      "Transportation and logistics"
+    ],
+    "network": {
+      "url": "https://mbchamber.mb.ca",
+      "name": "Manitoba Chambers of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "Wab Kinew",
+        "title": "Premier of Manitoba",
+        "url": "https://www.gov.mb.ca/minister/premier/index.html"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www.gov.mb.ca/minister/index.html",
+    "stats": [
+      {
+        "value": "33,513",
+        "label": "Small employer businesses",
+        "note": "1–99 employees, December 2024"
+      },
+      {
+        "value": "3.1%",
+        "label": "Share of Canada’s small businesses",
+        "note": "Of 1,079,188 nationally"
+      },
+      {
+        "value": "29.2",
+        "label": "Businesses per 1,000 adults",
+        "note": "National average 32.7"
+      },
+      {
+        "value": "413,200",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "1,815",
+        "label": "Goods exporters",
+        "note": "Establishments, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Manitoba: A Central Hub for Agri-Food, Manufacturing and Logistics"
+      },
+      {
+        "p": "Manitoba sits at the centre of the continent, with rail, road and air links that make it a natural distribution hub. Its economy is among the most diversified in Canada, giving small businesses a steady base of local and regional customers."
+      },
+      {
+        "p": "Family-owned manufacturers, agri-food processors, construction firms, retailers and service businesses employ a large share of Manitobans."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Winnipeg is the province’s commercial centre, with strengths in aerospace, bus and transportation manufacturing, insurance, finance and creative industries. Brandon and western Manitoba support agriculture and food processing. Northern Manitoba relies on mining, hydroelectricity and the Port of Churchill, while Indigenous communities are central to the province’s future growth."
+      },
+      {
+        "p": "Francophone communities such as St. Boniface also support bilingual business services."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include protein processing, value-added agriculture, logistics, clean energy and services for newcomers. Lower operating costs than larger cities can help start-ups stretch their capital."
+      },
+      {
+        "p": "Small local markets mean many businesses must look beyond the province to grow. Export support and digital sales channels are important tools."
+      },
+      {
+        "h": 3,
+        "text": "Discover Manitoba’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Manitoba’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the province’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register a business name or incorporate with the Manitoba Companies Office.",
+        "url": "https://www.gov.mb.ca/finance/taxation/",
+        "linkText": "Manitoba Taxation"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and GST account, then register with Manitoba Finance to collect 7% RST.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WCB Manitoba for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.wcb.mb.ca",
+        "linkText": "WCB Manitoba"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://cfmanitoba.ca",
+        "linkText": "Community Futures Manitoba"
+      }
+    ],
+    "watch": [
+      "RST applies to some services as well as goods — check before you invoice.",
+      "Smaller payrolls are exempt from the levy; confirm the current threshold each year.",
+      "Export support is available through the World Trade Centre Winnipeg."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://www.gov.mb.ca/finance/taxation/",
+            "name": "Manitoba Taxation",
+            "desc": "RST and payroll levy"
+          },
+          {
+            "url": "https://companiesoffice.gov.mb.ca",
+            "name": "Companies Office",
+            "desc": "Register a business or corporation"
+          },
+          {
+            "url": "https://www.wcb.mb.ca",
+            "name": "WCB Manitoba",
+            "desc": "Registration and premiums"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://cfmanitoba.ca",
+            "name": "Community Futures Manitoba",
+            "desc": "Small business loans and advice outside Winnipeg"
+          },
+          {
+            "url": "https://www.wtcwinnipeg.com",
+            "name": "World Trade Centre Winnipeg",
+            "desc": "Export training and market access"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Manitoba",
+        "links": [
+          {
+            "url": "https://www.canada.ca/en/prairies-economic-development.html",
+            "name": "PrairiesCan",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://mbchamber.mb.ca",
+            "name": "Manitoba Chambers of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "Prairies",
+    "seoTitle": "Manitoba: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "ontario",
+    "kind": "Province",
+    "code": "ON",
+    "cityPhoto": "/images/provinces/ontario.jpg",
+    "icon": "/images/provinces/ontario-icon.webp",
+    "name": "Ontario",
+    "tagline": "Canada’s largest provincial economy, with a harmonized sales tax, a payroll-based health tax and strong employment-standards rules.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "13% HST",
+        "note": "5% federal + 8% provincial, filed with CRA"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WSIB",
+        "note": "Most employers register within 10 days of hiring"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "Employer Health Tax",
+        "note": "Eligible employers exempt on the first $1M of payroll"
+      },
+      {
+        "label": "Register",
+        "value": "Ontario Business Registry",
+        "note": "Names, incorporation and annual returns online"
+      }
+    ],
+    "photoCredit": {
+      "place": "Toronto",
+      "by": "Dillan Payne",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_Skyline_from_Snake_Island,_September_11_2026_(01).jpg"
+    },
+    "glance": {},
+    "capital": "Toronto",
+    "largestCity": "Toronto",
+    "industries": [
+      "Financial services",
+      "Advanced and automotive manufacturing",
+      "Technology",
+      "Agri-food"
+    ],
+    "network": {
+      "url": "https://occ.ca",
+      "name": "Ontario Chamber of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "Doug Ford",
+        "title": "Premier of Ontario",
+        "url": "https://www.ontario.ca/page/doug-ford-premier"
+      },
+      {
+        "role": "Small business",
+        "name": "Nina Tangri",
+        "title": "Associate Minister of Small Business",
+        "url": "https://www.ola.org/en/members/all/nina-tangri"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www.ontario.ca/page/meet-premiers-team",
+    "stats": [
+      {
+        "value": "410,154",
+        "label": "Small employer businesses",
+        "note": "1–99 employees, December 2024"
+      },
+      {
+        "value": "38.0%",
+        "label": "Share of Canada’s small businesses",
+        "note": "Of 1,079,188 nationally"
+      },
+      {
+        "value": "31.6",
+        "label": "Businesses per 1,000 adults",
+        "note": "National average 32.7"
+      },
+      {
+        "value": "4,973,700",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "22,828",
+        "label": "Goods exporters",
+        "note": "Establishments, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Ontario: A Diverse Economy Powered by Entrepreneurship"
+      },
+      {
+        "p": "Ontario brings together established industries, growing technology communities and small businesses serving customers locally and internationally. From Toronto’s financial and professional services sector to manufacturing centres, agricultural communities and northern resource industries, the province offers entrepreneurs a broad range of markets and opportunities."
+      },
+      {
+        "p": "Small and medium-sized businesses are an essential part of Ontario’s economy. Independent retailers, manufacturers, technology companies, construction firms, hospitality operators and professional service providers contribute to employment, strengthen local supply chains and support communities across the province."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Ontario’s business landscape varies considerably by region. Toronto and the Greater Toronto Area bring together finance, technology, media and professional services. Ottawa has strengths in technology, telecommunications and businesses serving government. Waterloo Region is known for its technology and startup community, while Hamilton and southwestern Ontario have deep roots in manufacturing, automotive production, logistics and agriculture."
+      },
+      {
+        "p": "Northern Ontario supports businesses in mining, forestry, tourism and related services. Across smaller cities and rural communities, entrepreneurs create opportunities through food production, retail, skilled trades, hospitality and locally delivered services."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Ontario’s urban centres, diverse population, postsecondary institutions and connections to Canadian and U.S. markets provide a foundation for business development. Entrepreneurs can find opportunities in digital services, advanced manufacturing, cybersecurity, clean technology, healthcare services and products that meet the needs of different communities."
+      },
+      {
+        "p": "Business growth also comes with challenges. Operating costs, access to financing, hiring and competition require careful planning. For small businesses, building strong customer relationships, improving productivity and adapting to changing market conditions are central to long-term success."
+      },
+      {
+        "h": 3,
+        "text": "Discover Ontario’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Ontario’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the province’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register your business name or incorporate through the Ontario Business Registry. Sole proprietors using a name other than their own must register it, and renew every five years.",
+        "url": "https://www.ontario.ca/page/ontario-business-registry",
+        "linkText": "Ontario Business Registry"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Register for a CRA business number and a GST/HST account — 13% HST is collected once taxable sales pass $30,000 over four quarters.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WSIB for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.wsib.ca",
+        "linkText": "WSIB"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://www.ontario.ca/page/ontario-small-business-advisory-centre-locations",
+        "linkText": "Ontario Small Business Advisory Centres"
+      }
+    ],
+    "watch": [
+      "The 2026 Ontario Budget cut the small business corporate income tax rate from 3.2% to 2.2%.",
+      "Minimum wage is indexed and changes every October 1 — update payroll before the first pay period.",
+      "Employers with 25 or more staff must include pay ranges in publicly advertised job postings from January 1, 2026.",
+      "Accessibility (AODA) compliance reports are due on a set cycle for organizations with 20+ employees."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://www.ontario.ca/page/ontario-business-registry",
+            "name": "Ontario Business Registry",
+            "desc": "Register a name, incorporate, file annual returns"
+          },
+          {
+            "url": "https://www.wsib.ca",
+            "name": "WSIB",
+            "desc": "Workplace insurance registration and premiums"
+          },
+          {
+            "url": "https://www.ontario.ca/document/employer-health-tax-eht",
+            "name": "Employer Health Tax",
+            "desc": "Rates, exemption and instalments"
+          },
+          {
+            "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0",
+            "name": "Employment Standards",
+            "desc": "Hours, overtime, vacation and termination rules"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://www.ontario.ca/page/ontario-small-business-advisory-centre-locations",
+            "name": "Ontario Small Business Advisory Centres",
+            "desc": "Free local advice and starter grants"
+          },
+          {
+            "url": "https://www.investontario.ca",
+            "name": "Invest Ontario",
+            "desc": "Support for larger expansion projects"
+          },
+          {
+            "url": "https://supportontariomade.ca",
+            "name": "Ontario Made",
+            "desc": "Promote products manufactured in Ontario"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Ontario",
+        "links": [
+          {
+            "url": "https://feddev-ontario.canada.ca/en",
+            "name": "FedDev Ontario / FedNor",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://occ.ca",
+            "name": "Ontario Chamber of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "Central",
+    "seoTitle": "Ontario: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "quebec",
+    "kind": "Province",
+    "code": "QC",
+    "cityPhoto": "/images/provinces/quebec.jpg",
+    "icon": "/images/provinces/quebec-icon.webp",
+    "name": "Quebec",
+    "tagline": "Quebec runs its own sales tax, pension plan and parental insurance, and most filings go to Revenu Québec rather than CRA.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "5% GST + 9.975% QST",
+        "note": "Both usually administered by Revenu Québec"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "CNESST",
+        "note": "Also covers labour standards and pay equity"
+      },
+      {
+        "label": "Payroll",
+        "value": "QPP, QPIP, HSF",
+        "note": "Replace CPP and part of EI; Health Services Fund contributions"
+      },
+      {
+        "label": "Register",
+        "value": "Registraire des entreprises",
+        "note": "Registration and annual updating declaration"
+      }
+    ],
+    "photoCredit": {
+      "place": "Montréal",
+      "by": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Montreal,_Quebec_skyline.jpg"
+    },
+    "glance": {},
+    "capital": "Quebec City",
+    "largestCity": "Montréal",
+    "industries": [
+      "Aerospace",
+      "AI and technology",
+      "Hydroelectricity",
+      "Forestry",
+      "Life sciences"
+    ],
+    "network": {
+      "url": "https://www.fccq.ca",
+      "name": "Fédération des chambres de commerce du Québec"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "Paul St-Pierre Plamondon",
+        "title": "Premier of Quebec",
+        "url": "https://www.quebec.ca/en/premier/about"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www.quebec.ca/en/government",
+    "stats": [
+      {
+        "value": "228,622",
+        "label": "Small employer businesses",
+        "note": "1–99 employees, December 2024"
+      },
+      {
+        "value": "21.2%",
+        "label": "Share of Canada’s small businesses",
+        "note": "Of 1,079,188 nationally"
+      },
+      {
+        "value": "31.6",
+        "label": "Businesses per 1,000 adults",
+        "note": "National average 32.7"
+      },
+      {
+        "value": "2,765,000",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "11,008",
+        "label": "Goods exporters",
+        "note": "Establishments, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Quebec: A Distinct Market with a Strong Entrepreneurial Culture"
+      },
+      {
+        "p": "Quebec combines a French-speaking consumer market, world-class research institutions and a dense network of family businesses and co-operatives. Its entrepreneurs operate within a distinct legal and tax environment, which rewards businesses that take the time to understand local rules and customers."
+      },
+      {
+        "p": "Small and medium-sized businesses employ a large share of Quebec’s private-sector workforce, from manufacturers in the regions to creative studios, food producers and service firms in Montréal and Quebec City."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Greater Montréal is a hub for aerospace, artificial intelligence, video games, life sciences and finance. Quebec City has strengths in insurance, optics, digital technology and public-sector services. The Eastern Townships, Centre-du-Québec and Chaudière-Appalaches support manufacturing and agri-food, while the Saguenay–Lac-Saint-Jean and Côte-Nord regions are anchored by aluminum, forestry and mining."
+      },
+      {
+        "p": "Low-cost hydroelectricity, a strong co-operative and credit-union tradition and regional development networks help businesses outside the major cities."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities exist in clean energy, electrification of transport, digital services, food processing and tourism. Firms that serve customers well in French gain access to a loyal market and to other francophone markets abroad."
+      },
+      {
+        "p": "Labour shortages, compliance with French-language and privacy requirements, and the extra administration of a separate provincial tax system are the main planning points for owners."
+      },
+      {
+        "h": 3,
+        "text": "Discover Quebec’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Quebec’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the province’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register with the Registraire des entreprises du Québec. Most businesses operating under a name other than the owner’s must register and file an annual updating declaration.",
+        "url": "https://www.revenuquebec.ca/en/",
+        "linkText": "Revenu Québec"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Revenu Québec administers both GST and QST for most businesses — register with Revenu Québec, which also issues your Quebec enterprise number for payroll.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with CNESST for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.cnesst.gouv.qc.ca/en",
+        "linkText": "CNESST"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://www.investquebec.com/en",
+        "linkText": "Investissement Québec"
+      }
+    ],
+    "watch": [
+      "Charter of the French Language rules apply to signage, packaging, contracts and websites.",
+      "Businesses with 25 or more employees must register with the OQLF for francization.",
+      "Law 25 privacy rules require a privacy officer and documented data practices."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://www.revenuquebec.ca/en/",
+            "name": "Revenu Québec",
+            "desc": "GST/QST, source deductions and employer contributions"
+          },
+          {
+            "url": "https://www.registreentreprises.gouv.qc.ca",
+            "name": "Registraire des entreprises",
+            "desc": "Register and update your business"
+          },
+          {
+            "url": "https://www.cnesst.gouv.qc.ca/en",
+            "name": "CNESST",
+            "desc": "Workplace health, safety and labour standards"
+          },
+          {
+            "url": "https://www.oqlf.gouv.qc.ca",
+            "name": "OQLF",
+            "desc": "French-language obligations for businesses"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://www.investquebec.com/en",
+            "name": "Investissement Québec",
+            "desc": "Financing and investment for Quebec companies"
+          },
+          {
+            "url": "https://www.quebec.ca/en/businesses-and-self-employed-workers",
+            "name": "Entreprises Québec",
+            "desc": "Government services portal for entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Quebec",
+        "links": [
+          {
+            "url": "https://dec.canada.ca/eng/index.html",
+            "name": "CED Quebec Regions",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://www.fccq.ca",
+            "name": "Fédération des chambres de commerce du Québec",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "Central",
+    "seoTitle": "Quebec: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "new-brunswick",
+    "kind": "Province",
+    "code": "NB",
+    "cityPhoto": "/images/provinces/new-brunswick.jpg",
+    "icon": "/images/provinces/new-brunswick-icon.webp",
+    "name": "New Brunswick",
+    "tagline": "Canada’s only officially bilingual province, with a 15% HST and strong ACOA and Opportunities NB support.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "15% HST",
+        "note": "Filed with CRA"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WorkSafeNB",
+        "note": "Mandatory with three or more workers"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "None",
+        "note": "No provincial payroll tax"
+      },
+      {
+        "label": "Register",
+        "value": "Service New Brunswick",
+        "note": "Corporate registry"
+      }
+    ],
+    "photoCredit": {
+      "place": "Moncton",
+      "by": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_the_Moncton,_New_Brunswick_skyline_(cropped).jpg"
+    },
+    "glance": {},
+    "capital": "Fredericton",
+    "largestCity": "Moncton",
+    "industries": [
+      "Forestry",
+      "Seafood",
+      "Energy",
+      "IT and bilingual customer services"
+    ],
+    "network": {
+      "url": "https://www.atlanticchamber.ca",
+      "name": "Atlantic Chamber of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "Susan Holt",
+        "title": "Premier of New Brunswick",
+        "url": "https://www.gnb.ca/en/org/office-of-the-premier.html"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www.gnb.ca/en/org/executive-council-office.html",
+    "stats": [
+      {
+        "value": "20,256",
+        "label": "Small employer businesses",
+        "note": "1–99 employees, December 2024"
+      },
+      {
+        "value": "1.9%",
+        "label": "Share of Canada’s small businesses",
+        "note": "Of 1,079,188 nationally"
+      },
+      {
+        "value": "29.2",
+        "label": "Businesses per 1,000 adults",
+        "note": "National average 32.7"
+      },
+      {
+        "value": "224,900",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "842",
+        "label": "Goods exporters",
+        "note": "Establishments, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "New Brunswick: A Bilingual Business Base Bridging Markets"
+      },
+      {
+        "p": "New Brunswick is Canada’s only officially bilingual province, giving its businesses an edge in serving both English- and French-speaking customers. Its location between central Canada, the Atlantic provinces and New England makes it a natural trading crossroads."
+      },
+      {
+        "p": "Small businesses in forestry, seafood, manufacturing, retail and services employ most of the private-sector workforce."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Moncton is a hub for transportation, logistics and bilingual customer service. Saint John has strengths in energy, port activity and manufacturing. Fredericton combines government, cybersecurity, education and technology. The Acadian Peninsula and northern regions rely on fisheries and forestry."
+      },
+      {
+        "p": "Proximity to Maine gives many businesses straightforward access to U.S. customers."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include cybersecurity, energy innovation, value-added wood and seafood products, and remote service delivery. Newcomers are reshaping local markets and the labour pool."
+      },
+      {
+        "p": "Smaller local markets and an older population mean growth often depends on exports and digital sales."
+      },
+      {
+        "h": 3,
+        "text": "Discover New Brunswick’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of New Brunswick’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the province’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register a business name or incorporate through Service New Brunswick’s Corporate Registry.",
+        "url": "https://www.snb.ca",
+        "linkText": "Service New Brunswick"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and HST account — 15% HST applies in New Brunswick.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WorkSafeNB for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.worksafenb.ca",
+        "linkText": "WorkSafeNB"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://onbcanada.ca",
+        "linkText": "Opportunities New Brunswick"
+      }
+    ],
+    "watch": [
+      "Serving customers in both French and English widens your market across the province.",
+      "Government contracts may require bilingual service.",
+      "Opportunities NB supports expansion and export projects."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://www.snb.ca",
+            "name": "Service New Brunswick",
+            "desc": "Corporate registry and business names"
+          },
+          {
+            "url": "https://www.worksafenb.ca",
+            "name": "WorkSafeNB",
+            "desc": "Coverage and premiums"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://onbcanada.ca",
+            "name": "Opportunities New Brunswick",
+            "desc": "Funding and expansion support"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in New Brunswick",
+        "links": [
+          {
+            "url": "https://www.canada.ca/en/atlantic-canada-opportunities.html",
+            "name": "ACOA",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://www.atlanticchamber.ca",
+            "name": "Atlantic Chamber of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "Atlantic",
+    "seoTitle": "New Brunswick: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "nova-scotia",
+    "kind": "Province",
+    "code": "NS",
+    "cityPhoto": "/images/provinces/nova-scotia.jpg",
+    "icon": "/images/provinces/nova-scotia-icon.webp",
+    "name": "Nova Scotia",
+    "tagline": "Nova Scotia uses a harmonized sales tax collected by CRA. The provincial portion was cut by one point in 2025.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "14% HST",
+        "note": "Reduced from 15% on April 1, 2025"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WCB Nova Scotia",
+        "note": "Required in most industries"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "None",
+        "note": "No provincial payroll tax"
+      },
+      {
+        "label": "Register",
+        "value": "Joint Stock Companies",
+        "note": "Registration and annual renewal"
+      }
+    ],
+    "photoCredit": {
+      "place": "Halifax",
+      "by": "Tony Webster from Minneapolis, Minnesota",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Halifax_Harbour_Sunset_Skyline,_Nova_Scotia_(24237034620).jpg"
+    },
+    "glance": {},
+    "capital": "Halifax",
+    "largestCity": "Halifax",
+    "industries": [
+      "Ocean industries and seafood",
+      "Shipbuilding",
+      "Tourism",
+      "Education"
+    ],
+    "network": {
+      "url": "https://www.halifaxchamber.com",
+      "name": "Halifax Chamber of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "Tim Houston",
+        "title": "Premier of Nova Scotia",
+        "url": "https://premier.novascotia.ca/"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://premier.novascotia.ca/",
+    "stats": [
+      {
+        "value": "24,903",
+        "label": "Small employer businesses",
+        "note": "1–99 employees, December 2024"
+      },
+      {
+        "value": "2.3%",
+        "label": "Share of Canada’s small businesses",
+        "note": "Of 1,079,188 nationally"
+      },
+      {
+        "value": "28.3",
+        "label": "Businesses per 1,000 adults",
+        "note": "National average 32.7"
+      },
+      {
+        "value": "283,500",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "1,037",
+        "label": "Goods exporters",
+        "note": "Establishments, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Nova Scotia: Ocean Industries and a Growing Entrepreneurial Scene"
+      },
+      {
+        "p": "Nova Scotia’s economy is shaped by the sea, its universities and a growing population. Halifax has become one of the faster-growing cities in Atlantic Canada, bringing new customers and talent for small businesses."
+      },
+      {
+        "p": "Fishing and seafood companies, tourism operators, retailers, trades firms and technology start-ups employ Nova Scotians in every region."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Halifax concentrates defence and shipbuilding, ocean technology, financial services, health care and higher education. The South Shore and Annapolis Valley are known for seafood, wine, agriculture and tourism. Cape Breton supports tourism, culture and energy, and the Northumberland Shore combines manufacturing and fisheries."
+      },
+      {
+        "p": "Port of Halifax connections to Europe and the U.S. East Coast support exporters."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include ocean technology, offshore wind and clean energy, seafood exports to Europe and Asia, and health and education services. Lower HST from 2025 helps consumer-facing businesses."
+      },
+      {
+        "p": "Workforce availability and housing remain challenges. Partnering with universities and settlement agencies can help small employers recruit."
+      },
+      {
+        "h": 3,
+        "text": "Discover Nova Scotia’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Nova Scotia’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the province’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register a business name or incorporate with the Registry of Joint Stock Companies, and renew every year.",
+        "url": "https://novascotia.ca/sns/rjsc/",
+        "linkText": "Registry of Joint Stock Companies"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and HST account — 14% HST applies in Nova Scotia.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WCB Nova Scotia for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.wcb.ns.ca",
+        "linkText": "WCB Nova Scotia"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://investnovascotia.ca",
+        "linkText": "Invest Nova Scotia"
+      }
+    ],
+    "watch": [
+      "Check that invoices, POS systems and price lists use the 14% HST rate.",
+      "Registrations with the Registry of Joint Stock Companies must be renewed every year.",
+      "ACOA is the main federal funding partner for Atlantic businesses."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://novascotia.ca/sns/rjsc/",
+            "name": "Registry of Joint Stock Companies",
+            "desc": "Register and renew a business"
+          },
+          {
+            "url": "https://www.wcb.ns.ca",
+            "name": "WCB Nova Scotia",
+            "desc": "Coverage and premiums"
+          },
+          {
+            "url": "https://novascotia.ca/lae/employmentrights/",
+            "name": "Labour Standards",
+            "desc": "Pay, hours and leave"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://investnovascotia.ca",
+            "name": "Invest Nova Scotia",
+            "desc": "Funding and support for growth"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Nova Scotia",
+        "links": [
+          {
+            "url": "https://www.canada.ca/en/atlantic-canada-opportunities.html",
+            "name": "ACOA",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://www.halifaxchamber.com",
+            "name": "Halifax Chamber of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "Atlantic",
+    "seoTitle": "Nova Scotia: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "prince-edward-island",
+    "kind": "Province",
+    "code": "PE",
+    "cityPhoto": "/images/provinces/prince-edward-island.jpg",
+    "icon": "/images/provinces/prince-edward-island-icon.webp",
+    "name": "Prince Edward Island",
+    "tagline": "A compact market with a 15% HST, hands-on provincial support and close ties to the Atlantic supply chain.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "15% HST",
+        "note": "Filed with CRA"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WCB PEI",
+        "note": "Mandatory for most employers"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "None",
+        "note": "No provincial payroll tax"
+      },
+      {
+        "label": "Register",
+        "value": "Corporate Registry",
+        "note": "Business names and corporations"
+      }
+    ],
+    "photoCredit": {
+      "place": "Charlottetown",
+      "by": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Charlottetown,_PEI_skyline.jpg"
+    },
+    "glance": {},
+    "capital": "Charlottetown",
+    "largestCity": "Charlottetown",
+    "industries": [
+      "Agriculture",
+      "Fisheries",
+      "Tourism",
+      "Bioscience"
+    ],
+    "network": {
+      "url": "https://www.charlottetownchamber.com",
+      "name": "Greater Charlottetown Area Chamber of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "Rob Lantz",
+        "title": "Premier of Prince Edward Island",
+        "url": "https://www.princeedwardisland.ca/en/topic/office-of-the-premier"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www.princeedwardisland.ca/en/topic/executive-council",
+    "stats": [
+      {
+        "value": "5,246",
+        "label": "Small employer businesses",
+        "note": "1–99 employees, December 2024"
+      },
+      {
+        "value": "0.5%",
+        "label": "Share of Canada’s small businesses",
+        "note": "Of 1,079,188 nationally"
+      },
+      {
+        "value": "36.2",
+        "label": "Businesses per 1,000 adults",
+        "note": "National average 32.7"
+      },
+      {
+        "value": "48,900",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "278",
+        "label": "Goods exporters",
+        "note": "Establishments, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Prince Edward Island: A Compact Market with Strong Community Ties"
+      },
+      {
+        "p": "Prince Edward Island is Canada’s smallest province, but it has one of the highest rates of businesses per adult in the country. Close-knit communities and accessible government make it easier for entrepreneurs to build networks quickly."
+      },
+      {
+        "p": "Farms, fisheries, food processors, tourism operators, retailers and service businesses form the core of the Island economy."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Charlottetown is the centre for government, health care, bioscience and professional services. Summerside has strengths in aerospace and manufacturing. Rural PEI is known for potatoes, mussels, oysters, lobster and agri-food, and tourism is important everywhere on the Island."
+      },
+      {
+        "p": "The Confederation Bridge links Island businesses to mainland markets."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include bioscience and animal health, food innovation, seasonal and culinary tourism, and services for a growing population."
+      },
+      {
+        "p": "Seasonality and a small local market mean many firms plan for a busy summer and diversify into exports or year-round services."
+      },
+      {
+        "h": 3,
+        "text": "Discover Prince Edward Island’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Prince Edward Island’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the province’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register a business name or incorporate through the PEI Corporate and Business Registry.",
+        "url": "https://www.princeedwardisland.ca/en/topic/corporations",
+        "linkText": "Corporate and Business Registry"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and HST account — 15% HST applies on PEI.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WCB PEI for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.wcb.pe.ca",
+        "linkText": "WCB PEI"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://www.innovationpei.com",
+        "linkText": "Innovation PEI"
+      }
+    ],
+    "watch": [
+      "Innovation PEI offers financing, export and productivity programmes.",
+      "Seasonal businesses should plan cash flow around tourism months.",
+      "ACOA is the main federal funding partner."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://www.princeedwardisland.ca/en/topic/corporations",
+            "name": "Corporate and Business Registry",
+            "desc": "Register a business"
+          },
+          {
+            "url": "https://www.wcb.pe.ca",
+            "name": "WCB PEI",
+            "desc": "Coverage and premiums"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://www.innovationpei.com",
+            "name": "Innovation PEI",
+            "desc": "Provincial business development"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Prince Edward Island",
+        "links": [
+          {
+            "url": "https://www.canada.ca/en/atlantic-canada-opportunities.html",
+            "name": "ACOA",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://www.charlottetownchamber.com",
+            "name": "Greater Charlottetown Area Chamber of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "Atlantic",
+    "seoTitle": "Prince Edward Island: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "newfoundland-and-labrador",
+    "kind": "Province",
+    "code": "NL",
+    "cityPhoto": "/images/provinces/newfoundland-and-labrador.jpg",
+    "icon": "/images/provinces/newfoundland-and-labrador-icon.webp",
+    "name": "Newfoundland and Labrador",
+    "tagline": "A 15% HST province with a payroll-based health and post-secondary education tax on larger employers.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "15% HST",
+        "note": "Filed with CRA"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WorkplaceNL",
+        "note": "Registration and assessments"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "Health & Post-Secondary Education Tax",
+        "note": "Applies above an exemption threshold"
+      },
+      {
+        "label": "Register",
+        "value": "Registry of Companies",
+        "note": "Incorporation and names"
+      }
+    ],
+    "photoCredit": {
+      "place": "St. John’s",
+      "by": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:St._John%27s,_Newfoundland_and_Labrador_aerial_view_of_downtown_(cropped).jpg"
+    },
+    "glance": {},
+    "capital": "St. John’s",
+    "largestCity": "St. John’s",
+    "industries": [
+      "Offshore energy",
+      "Fisheries",
+      "Ocean technology",
+      "Mining"
+    ],
+    "network": {
+      "url": "https://www.theboardoftrade.ca/",
+      "name": "The Board of Trade (St. John’s)"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "Tony Wakeham",
+        "title": "Premier of Newfoundland and Labrador",
+        "url": "https://www.gov.nl.ca/premier/"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www.gov.nl.ca/exec/cabinet/",
+    "stats": [
+      {
+        "value": "12,626",
+        "label": "Small employer businesses",
+        "note": "1–99 employees, December 2024"
+      },
+      {
+        "value": "1.2%",
+        "label": "Share of Canada’s small businesses",
+        "note": "Of 1,079,188 nationally"
+      },
+      {
+        "value": "27.9",
+        "label": "Businesses per 1,000 adults",
+        "note": "National average 32.7"
+      },
+      {
+        "value": "134,100",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "313",
+        "label": "Goods exporters",
+        "note": "Establishments, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Newfoundland and Labrador: Ocean Economy and Resource Opportunity"
+      },
+      {
+        "p": "Newfoundland and Labrador has a resource-rich economy built on the ocean, mining and energy, and a strong tradition of self-reliant entrepreneurship. Small businesses serve communities spread across a large geography."
+      },
+      {
+        "p": "Fishing enterprises, tourism operators, contractors, retailers and service firms make up most employers."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "St. John’s is the main centre for offshore energy, ocean technology, government, health care and Memorial University. Western Newfoundland supports tourism, forestry and fisheries. Labrador is home to iron ore and nickel mining and hydroelectric development, with Indigenous governments and businesses as key partners."
+      },
+      {
+        "p": "Many coastal communities depend on seasonal fishing and tourism."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include ocean technology, aquaculture, tourism, mining supply and clean energy projects. Unique culture and landscapes support a strong tourism brand."
+      },
+      {
+        "p": "Distance, transportation costs and population decline in rural areas require careful planning. Digital sales and regional partnerships help firms reach wider markets."
+      },
+      {
+        "h": 3,
+        "text": "Discover Newfoundland and Labrador’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Newfoundland and Labrador’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the province’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register a business name or incorporate with the Registry of Companies.",
+        "url": "https://www.gov.nl.ca/dgsnl/registries/companies/",
+        "linkText": "Registry of Companies"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and HST account — 15% HST applies in Newfoundland and Labrador.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WorkplaceNL for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://workplacenl.ca",
+        "linkText": "WorkplaceNL"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://www.gov.nl.ca/iet/",
+        "linkText": "Industry, Energy and Technology"
+      }
+    ],
+    "watch": [
+      "Payroll tax applies only above the exemption — confirm the threshold annually.",
+      "Ocean, energy and tech sectors have dedicated provincial programmes.",
+      "ACOA is the main federal funding partner."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://www.gov.nl.ca/dgsnl/registries/companies/",
+            "name": "Registry of Companies",
+            "desc": "Register or incorporate"
+          },
+          {
+            "url": "https://workplacenl.ca",
+            "name": "WorkplaceNL",
+            "desc": "Coverage and assessments"
+          },
+          {
+            "url": "https://www.gov.nl.ca/fin/tax-programs-incentives/business/",
+            "name": "Payroll tax",
+            "desc": "Health and Post-Secondary Education Tax"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://www.gov.nl.ca/iet/",
+            "name": "Industry, Energy and Technology",
+            "desc": "Provincial business programmes"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Newfoundland and Labrador",
+        "links": [
+          {
+            "url": "https://www.canada.ca/en/atlantic-canada-opportunities.html",
+            "name": "ACOA",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://www.theboardoftrade.ca/",
+            "name": "The Board of Trade (St. John’s)",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "Atlantic",
+    "seoTitle": "Newfoundland and Labrador: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "yukon",
+    "kind": "Province",
+    "code": "YT",
+    "cityPhoto": "/images/provinces/yukon.jpg",
+    "icon": "/images/provinces/yukon-icon.webp",
+    "name": "Yukon",
+    "tagline": "No territorial sales tax, with northern incentives that help attract and keep staff.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "5% GST only",
+        "note": "No territorial sales tax"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "YWCHSB",
+        "note": "Workers’ Safety and Compensation Board"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "None",
+        "note": "No territorial payroll tax"
+      },
+      {
+        "label": "Register",
+        "value": "Corporate Affairs",
+        "note": "Registration and annual returns"
+      }
+    ],
+    "photoCredit": {
+      "place": "Whitehorse",
+      "by": "Gareth Sloan from Montreal, Canada",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yukon_River_at_Whitehorse_-b.jpg"
+    },
+    "glance": {},
+    "capital": "Whitehorse",
+    "largestCity": "Whitehorse",
+    "industries": [
+      "Mining",
+      "Tourism",
+      "Public services"
+    ],
+    "network": {
+      "url": "https://whitehorsechamber.ca/",
+      "name": "Whitehorse Chamber of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "Currie Dixon",
+        "title": "Premier of Yukon",
+        "url": "https://yukon.ca/en/about-premier-ranj-pillai"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://yukon.ca/en/your-government",
+    "stats": [
+      {
+        "value": "2,791",
+        "label": "Small employer businesses",
+        "note": "Yukon, NWT and Nunavut combined, Dec. 2024"
+      },
+      {
+        "value": "29.1",
+        "label": "Businesses per 1,000 adults",
+        "note": "Territories combined; national 32.7"
+      },
+      {
+        "value": "13,000",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "99",
+        "label": "Goods exporters",
+        "note": "Territories combined, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Yukon: Northern Business with Room to Grow"
+      },
+      {
+        "p": "Yukon has a small but entrepreneurial economy centred on Whitehorse, where most residents live. Small businesses serve local residents, visitors and resource projects."
+      },
+      {
+        "p": "Contractors, tourism operators, retailers, restaurants and professional services make up most employers."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Whitehorse is the centre for government, retail, health care and services. Dawson City and Klondike communities draw visitors for history and the outdoors. Mining exploration and development support suppliers in transportation, camps and equipment. Yukon First Nations, many with modern treaties, are major economic partners."
+      },
+      {
+        "p": "The Alaska Highway links Yukon to British Columbia and Alaska."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include adventure and cultural tourism, mining services, construction and local food production."
+      },
+      {
+        "p": "High costs, long shipping distances and a small labour pool require careful planning. Northern incentives can help attract staff."
+      },
+      {
+        "h": 3,
+        "text": "Discover Yukon’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Yukon’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the territory’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register a business name or incorporate with Yukon Corporate Affairs, and check whether your municipality requires a business licence.",
+        "url": "https://yukon.ca/en/doing-business",
+        "linkText": "Doing business in Yukon"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and register for GST once taxable sales pass $30,000. There is no territorial sales tax.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with YWCHSB for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.wcb.yk.ca",
+        "linkText": "YWCHSB"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://yukon.ca/en/doing-business/funding-support-business",
+        "linkText": "Yukon business funding"
+      }
+    ],
+    "watch": [
+      "Staff may qualify for the northern residents deduction on their personal taxes.",
+      "Remote shipping adds cost and time — build it into pricing.",
+      "CanNor is the federal regional development agency."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://yukon.ca/en/doing-business",
+            "name": "Doing business in Yukon",
+            "desc": "Registration, licences and permits"
+          },
+          {
+            "url": "https://www.wcb.yk.ca",
+            "name": "YWCHSB",
+            "desc": "Coverage and safety"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://yukon.ca/en/doing-business/funding-support-business",
+            "name": "Yukon business funding",
+            "desc": "Territorial programmes for businesses"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Yukon",
+        "links": [
+          {
+            "url": "https://www.cannor.gc.ca/eng/1351104567432/1351104589057",
+            "name": "CanNor",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://whitehorsechamber.ca/",
+            "name": "Whitehorse Chamber of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "North",
+    "seoTitle": "Yukon: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "northwest-territories",
+    "kind": "Province",
+    "code": "NT",
+    "cityPhoto": "/images/provinces/northwest-territories.jpg",
+    "icon": "/images/provinces/northwest-territories-icon.webp",
+    "name": "Northwest Territories",
+    "tagline": "No territorial sales tax, a payroll tax deducted from employee pay and SEED funding for entrepreneurs.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "5% GST only",
+        "note": "No territorial sales tax"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WSCC",
+        "note": "Shared with Nunavut"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "Territorial payroll tax",
+        "note": "Deducted from employee pay"
+      },
+      {
+        "label": "Register",
+        "value": "Corporate Registries",
+        "note": "Department of Justice"
+      }
+    ],
+    "photoCredit": {
+      "place": "Yellowknife",
+      "by": "self-made",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Northwest_Territories_Legislative_Building.jpg"
+    },
+    "glance": {},
+    "capital": "Yellowknife",
+    "largestCity": "Yellowknife",
+    "industries": [
+      "Diamond mining",
+      "Public services",
+      "Tourism"
+    ],
+    "network": {
+      "url": "https://www.nwtchamber.com",
+      "name": "NWT Chamber of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "R.J. Simpson",
+        "title": "Premier of Northwest Territories",
+        "url": "https://www.gov.nt.ca/en/premier"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www.gov.nt.ca/en/cabinet",
+    "stats": [
+      {
+        "value": "2,791",
+        "label": "Small employer businesses",
+        "note": "Yukon, NWT and Nunavut combined, Dec. 2024"
+      },
+      {
+        "value": "29.1",
+        "label": "Businesses per 1,000 adults",
+        "note": "Territories combined; national 32.7"
+      },
+      {
+        "value": "14,900",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "99",
+        "label": "Goods exporters",
+        "note": "Territories combined, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Northwest Territories: Resource Economy, Northern Entrepreneurs"
+      },
+      {
+        "p": "The Northwest Territories economy is driven by diamond mining, government services and a growing tourism sector. Small businesses supply goods and services to communities, mines and visitors."
+      },
+      {
+        "p": "Indigenous development corporations and local entrepreneurs play a central role in the territory’s business community."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Yellowknife is the hub for government, mining services, aviation and retail. Communities in the Beaufort Delta, Sahtu and South Slave regions rely on transportation, energy and public services. Northern lights viewing has made aurora tourism a significant draw."
+      },
+      {
+        "p": "Seasonal winter roads link many communities and mine sites."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include aurora and cultural tourism, mine remediation and services, construction and renewable energy."
+      },
+      {
+        "p": "High costs, remote logistics and workforce shortages are the main challenges. Territorial SEED funding and federal northern programmes can help."
+      },
+      {
+        "h": 3,
+        "text": "Discover Northwest Territories’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Northwest Territories’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the territory’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register a business name or incorporate with NWT Corporate Registries.",
+        "url": "https://www.justice.gov.nt.ca/en/corporate-registries/",
+        "linkText": "Corporate Registries"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and GST account. Set up payroll to withhold the territorial payroll tax if you hire.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WSCC for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.wscc.nt.ca",
+        "linkText": "WSCC"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://www.iti.gov.nt.ca/en/services/seed-support-entrepreneurs-and-economic-development",
+        "linkText": "SEED programme"
+      }
+    ],
+    "watch": [
+      "Employers must withhold and remit the territorial payroll tax.",
+      "SEED funding supports start-ups and expansion.",
+      "Staff may qualify for the northern residents deduction."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://www.justice.gov.nt.ca/en/corporate-registries/",
+            "name": "Corporate Registries",
+            "desc": "Register a business"
+          },
+          {
+            "url": "https://www.wscc.nt.ca",
+            "name": "WSCC",
+            "desc": "Coverage and safety"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://www.iti.gov.nt.ca/en/services/seed-support-entrepreneurs-and-economic-development",
+            "name": "SEED programme",
+            "desc": "Support for Entrepreneurs and Economic Development"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Northwest Territories",
+        "links": [
+          {
+            "url": "https://www.cannor.gc.ca/eng/1351104567432/1351104589057",
+            "name": "CanNor",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://www.nwtchamber.com",
+            "name": "NWT Chamber of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "North",
+    "seoTitle": "Northwest Territories: Small Business Guide, Grants and Regulations"
+  },
+  {
+    "slug": "nunavut",
+    "kind": "Province",
+    "code": "NU",
+    "cityPhoto": "/images/provinces/nunavut.jpg",
+    "icon": "/images/provinces/nunavut-icon.webp",
+    "name": "Nunavut",
+    "tagline": "No territorial sales tax, a payroll tax on employee pay and dedicated Nunavut business financing.",
+    "facts": [
+      {
+        "label": "Sales tax",
+        "value": "5% GST only",
+        "note": "No territorial sales tax"
+      },
+      {
+        "label": "Workers’ comp",
+        "value": "WSCC",
+        "note": "Shared with NWT"
+      },
+      {
+        "label": "Payroll tax",
+        "value": "Territorial payroll tax",
+        "note": "Deducted from employee pay"
+      },
+      {
+        "label": "Register",
+        "value": "Legal Registries",
+        "note": "Business names and corporations"
+      }
+    ],
+    "photoCredit": {
+      "place": "Iqaluit",
+      "by": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Iqaluit,_Nunavut.jpg"
+    },
+    "glance": {},
+    "capital": "Iqaluit",
+    "largestCity": "Iqaluit",
+    "industries": [
+      "Mining",
+      "Fisheries",
+      "Public services",
+      "Inuit arts"
+    ],
+    "network": {
+      "url": "https://www.baffinchamber.ca",
+      "name": "Baffin Regional Chamber of Commerce"
+    },
+    "people": [
+      {
+        "role": "Premier",
+        "name": "John Main",
+        "title": "Premier of Nunavut",
+        "url": "https://www.gov.nu.ca"
+      },
+      {
+        "role": "Federal",
+        "name": "Rechie Valdez",
+        "title": "Secretary of State (Small Business and Tourism)",
+        "url": "https://www.canada.ca/en/government/ministers/rechie-valdez.html"
+      }
+    ],
+    "cabinetUrl": "https://www.gov.nu.ca",
+    "stats": [
+      {
+        "value": "2,791",
+        "label": "Small employer businesses",
+        "note": "Yukon, NWT and Nunavut combined, Dec. 2024"
+      },
+      {
+        "value": "29.1",
+        "label": "Businesses per 1,000 adults",
+        "note": "Territories combined; national 32.7"
+      },
+      {
+        "value": "12,400",
+        "label": "Private-sector jobs",
+        "note": "2024"
+      },
+      {
+        "value": "99",
+        "label": "Goods exporters",
+        "note": "Territories combined, 2024"
+      }
+    ],
+    "statsSource": {
+      "text": "Innovation, Science and Economic Development Canada, Key Small Business Statistics 2025 (Statistics Canada Business Register)",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"
+    },
+    "about": [
+      {
+        "h": 2,
+        "text": "Nunavut: Inuit-Led Growth Across the Arctic"
+      },
+      {
+        "p": "Nunavut is Canada’s largest and youngest territory, with a population that is mostly Inuit. Small businesses supply goods and services across 25 fly-in communities."
+      },
+      {
+        "p": "Inuit-owned firms, contractors, retailers, outfitters and artists form the heart of the territory’s private sector."
+      },
+      {
+        "h": 3,
+        "text": "Industries and Regional Strengths"
+      },
+      {
+        "p": "Iqaluit is the centre for government, construction, aviation and retail. Gold and iron ore mines in the Kivalliq and Qikiqtaaluk regions create demand for suppliers. Fisheries for turbot and shrimp operate offshore, and Inuit art and crafts reach markets worldwide."
+      },
+      {
+        "p": "Sealift season each summer shapes inventory and construction schedules."
+      },
+      {
+        "h": 3,
+        "text": "Opportunities for Small Businesses"
+      },
+      {
+        "p": "Opportunities include construction, mining services, tourism, fisheries and arts. Procurement policies support Inuit-owned and Nunavut-based firms."
+      },
+      {
+        "p": "High costs, limited infrastructure and small markets require long planning horizons and strong community partnerships."
+      },
+      {
+        "h": 3,
+        "text": "Discover Nunavut’s Business Community"
+      },
+      {
+        "p": "Startup Growth shares the stories, insights and experiences of Nunavut’s entrepreneurs and business leaders. Explore small business news, founder interviews, practical resources and industry perspectives that connect and inform the territory’s business community."
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Choose your business structure",
+        "text": "Decide between a sole proprietorship, partnership or corporation. Incorporating — provincially or federally through Corporations Canada — limits personal liability and can lower tax on retained profits, but adds filing work.",
+        "url": "https://ised-isde.canada.ca/site/corporations-canada/en",
+        "linkText": "Corporations Canada"
+      },
+      {
+        "n": 2,
+        "title": "Register your business",
+        "text": "Register a business name or incorporate with Nunavut Legal Registries.",
+        "url": "https://nunavutlegalregistries.ca",
+        "linkText": "Nunavut Legal Registries"
+      },
+      {
+        "n": 3,
+        "title": "Set up your tax accounts",
+        "text": "Get a CRA business number and GST account. Set up payroll to withhold the territorial payroll tax if you hire.",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business/register.html",
+        "linkText": "Register for a business number"
+      },
+      {
+        "n": 4,
+        "title": "Get licences and permits",
+        "text": "Use BizPaL to see the federal, provincial and municipal permits your type of business needs, then confirm zoning and any local business licence with your city or town.",
+        "url": "https://bizpal-perle.ca",
+        "linkText": "BizPaL permit finder"
+      },
+      {
+        "n": 5,
+        "title": "Prepare to hire",
+        "text": "Open a CRA payroll account, register with WSCC for workplace insurance, and review the province’s employment standards for pay, hours and leave.",
+        "url": "https://www.wscc.nu.ca",
+        "linkText": "WSCC"
+      },
+      {
+        "n": 6,
+        "title": "Find advice and funding",
+        "text": "Talk to a local small business centre, check the funding finder for programmes that fit, and build a relationship with a bank or credit union early.",
+        "url": "https://nbcc.nu.ca",
+        "linkText": "Nunavut Business Credit Corporation"
+      }
+    ],
+    "watch": [
+      "Government procurement favours Inuit-owned and Nunavut-based firms under NNI policy.",
+      "Sealift schedules drive inventory timing — plan orders early.",
+      "Staff may qualify for the northern residents deduction."
+    ],
+    "groups": [
+      {
+        "title": "Register and stay compliant",
+        "links": [
+          {
+            "url": "https://nunavutlegalregistries.ca",
+            "name": "Nunavut Legal Registries",
+            "desc": "Register a business"
+          },
+          {
+            "url": "https://www.wscc.nu.ca",
+            "name": "WSCC",
+            "desc": "Coverage and safety"
+          }
+        ]
+      },
+      {
+        "title": "Provincial funding and support",
+        "links": [
+          {
+            "url": "https://nbcc.nu.ca",
+            "name": "Nunavut Business Credit Corporation",
+            "desc": "Loans for Nunavut businesses"
+          },
+          {
+            "url": "https://www.gov.nu.ca/en/business-and-entrepreneurship/nunavut-development-corporation",
+            "name": "Nunavut Development Corporation",
+            "desc": "Investment in local enterprises"
+          }
+        ]
+      },
+      {
+        "title": "Federal support in Nunavut",
+        "links": [
+          {
+            "url": "https://www.cannor.gc.ca/eng/1351104567432/1351104589057",
+            "name": "CanNor",
+            "desc": "Your federal regional development agency"
+          },
+          {
+            "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account.html",
+            "name": "CRA My Business Account",
+            "desc": "GST/HST, payroll and corporate tax online"
+          },
+          {
+            "url": "https://www.bdc.ca/en",
+            "name": "BDC",
+            "desc": "Loans and advisory for Canadian entrepreneurs"
+          }
+        ]
+      },
+      {
+        "title": "Business networks and data",
+        "links": [
+          {
+            "url": "https://www.baffinchamber.ca",
+            "name": "Baffin Regional Chamber of Commerce",
+            "desc": "Advocacy, events and member benefits"
+          },
+          {
+            "url": "https://www.cfib-fcei.ca/en",
+            "name": "CFIB",
+            "desc": "Canadian Federation of Independent Business — research and advisers"
+          },
+          {
+            "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025",
+            "name": "Key Small Business Statistics",
+            "desc": "ISED’s official SME data, source for the figures above"
+          }
+        ]
+      }
+    ],
+    "reviewed": "Reviewed October 2026. Rates, thresholds and programmes change — confirm with the official source before you file or apply. Startup Growth is not affiliated with these agencies.",
+    "region": "North",
+    "seoTitle": "Nunavut: Small Business Guide, Grants and Regulations"
+  }
+]
