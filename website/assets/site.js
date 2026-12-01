@@ -108,3 +108,18 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
   start();
 })();
+
+(function () {
+  document.querySelectorAll('.ticker').forEach(function (t) {
+    var tr = t.querySelector('.ticker-track');
+    t.querySelectorAll('.tk-btn').forEach(function (b) {
+      b.addEventListener('click', function () { tr.scrollBy({ left: +b.dataset.dir * tr.clientWidth * 0.8, behavior: 'smooth' }); });
+    });
+  });
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var u = b.dataset.url;
+      try { navigator.clipboard.writeText(u).then(function () { b.classList.add('ok'); b.setAttribute('aria-label', 'Link copied'); setTimeout(function () { b.classList.remove('ok'); b.setAttribute('aria-label', 'Copy link'); }, 2000); }); } catch (e) { window.prompt('Copy this link', u); }
+    });
+  });
+})();
