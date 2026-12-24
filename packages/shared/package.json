@@ -1,0 +1,10 @@
+{
+  "name": "@startupgrowth/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Code shared by the CMS and the website: URL shapes, data contracts, cache tags, Lexical-to-HTML renderer",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "devDependencies": { "typescript": "5.7.3" }
+}

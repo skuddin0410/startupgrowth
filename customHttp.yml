@@ -1,0 +1,29 @@
+# AWS Amplify Hosting: response headers it adds itself (Amplify serves the website's /public files and
+# ignores the Cache-Control set in apps/web/next.config.ts for them, sending "max-age=5").
+# Monorepo format: one entry per app root. Only cache lifetimes for static files are set here; page,
+# API and security headers still come from next.config.ts.
+applications:
+  - appRoot: apps/web
+    customHeaders:
+      # Pictures and backgrounds in apps/web/public/assets: 30 days in the browser. To replace one at once,
+      # give the new file a new name.
+      - pattern: '/assets/**/*'
+        headers:
+          - key: 'Cache-Control'
+            value: 'public, max-age=2592000, stale-while-revalidate=86400'
+      # Self-hosted fonts never change under the same name. Fonts are fetched with CORS, so '*' lets the
+      # CMS draft preview (a sandboxed page on another address) use them too.
+      - pattern: '/fonts/**/*'
+        headers:
+          - key: 'Cache-Control'
+            value: 'public, max-age=31536000, immutable'
+          - key: 'Access-Control-Allow-Origin'
+            value: '*'
+  # The CMS (Amplify needs an entry for every app in this repository, or the CMS deploy fails).
+  # Next.js's own build files: unchanged by name forever, so cache them for a year (Next already asks for this).
+  - appRoot: apps/cms
+    customHeaders:
+      - pattern: '/_next/static/**/*'
+        headers:
+          - key: 'Cache-Control'
+            value: 'public, max-age=31536000, immutable'
