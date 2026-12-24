@@ -26,8 +26,10 @@ The contact form is the team's Fillout form; the newsletter form saves to the CM
 
 ## Go live
 
-1. **Supabase**: create the project (ca-central-1), a public bucket `media` (50 MB per file) and an S3 access key.
-   Add the repository secrets `DATABASE_URL` (session pooler string ending in `?sslmode=no-verify`), `SUPABASE_URL`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, then run Actions › *Load content*. It creates the tables and loads everything; running it again only adds what is missing.
+1. **Supabase**: done on 24 Dec 2026. Project *Startup Growth*, ref `enwjqnqhyelhasttrfgt`, ca-central-1. Tables, all content and all 383 pictures are loaded.
+   Still needed from the dashboard: Connect › Session pooler string (with the database password, ending in `?sslmode=no-verify`) → `DATABASE_URL`, and Storage › S3 Connection › new access key → `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`.
+   `SUPABASE_URL=https://enwjqnqhyelhasttrfgt.supabase.co`, `S3_ENDPOINT=https://enwjqnqhyelhasttrfgt.storage.supabase.co/storage/v1/s3`.
+   The *Load content* workflow (Actions) is only for filling a new, empty project.
 2. **AWS Amplify**: two apps from this repo, monorepo roots `apps/cms` and `apps/web` (`amplify.yml`).
    - CMS: `DATABASE_URL`, `PAYLOAD_SECRET` (random, 32+), `NEXT_PUBLIC_SERVER_URL` (CMS address), `NEXT_PUBLIC_SITE_URL=https://startupgrowth.ca`, `WEBSITE_URL` and `CORS_ORIGINS` (website address), `SUPABASE_URL`, `S3_BUCKET=media`, `S3_ENDPOINT`, `S3_REGION=ca-central-1`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `FORMS_SECRET` (random, 32+). Optional: `SMTP_USER`, `SMTP_PASS`, `MAILCHIMP_API_KEY`, `MAILCHIMP_AUDIENCE_ID`, `CRON_SECRET`, `ANTHROPIC_API_KEY`.
    - Website: `CMS_URL`, `SITE_URL` (website address), `FORMS_SECRET` (same as the CMS), `SUPABASE_URL`, `SITE_NOINDEX=true` until go-live. Optional: `GA_ID`, `META_PIXEL_ID`, `GOOGLE_SITE_VERIFICATION`.
