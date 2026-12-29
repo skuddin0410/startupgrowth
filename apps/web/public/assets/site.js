@@ -12,6 +12,41 @@
     });
   }
 
+  // Menu panels: click or keyboard everywhere, hover with a mouse. Escape or a click elsewhere closes them.
+  var items = [].slice.call(document.querySelectorAll('.mn-item'));
+  var wide = window.matchMedia('(min-width:861px)');
+  var mouse = window.matchMedia('(hover:hover) and (pointer:fine)');
+  var show = function (item, open) {
+    item.classList.toggle('open', open);
+    item.querySelector('button').setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  var only = function (item) { items.forEach(function (x) { show(x, x === item); }); };
+  items.forEach(function (item) {
+    var b = item.querySelector('button'), timer = null, hovered = 0;
+    b.addEventListener('click', function () {
+      // The hover that came just before this click has already opened the panel: keep it open.
+      if (item.classList.contains('open') && Date.now() - hovered > 400) show(item, false); else only(item);
+    });
+    item.addEventListener('mouseenter', function () {
+      if (!wide.matches || !mouse.matches) return;
+      clearTimeout(timer);
+      if (!item.classList.contains('open')) { hovered = Date.now(); only(item); }
+    });
+    item.addEventListener('mouseleave', function () {
+      if (wide.matches && mouse.matches) timer = setTimeout(function () { show(item, false); }, 180);
+    });
+    item.addEventListener('focusout', function (e) {
+      if (wide.matches && e.relatedTarget && !item.contains(e.relatedTarget)) show(item, false);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    items.forEach(function (x) { if (x.classList.contains('open')) { show(x, false); x.querySelector('button').focus(); } });
+  });
+  document.addEventListener('click', function (e) {
+    if (wide.matches && !e.target.closest('.mn-item')) only(null);
+  });
+
   // Newsletter forms: sent to the CMS (Inbox and Subscribers).
   document.querySelectorAll('form.nl-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {

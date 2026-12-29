@@ -1026,6 +1026,7 @@ img{max-width:100%;height:auto}
 .hm-who dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark)}
 .hm-who dd{margin:4px 0 0;display:flex;flex-direction:column;font-size:17px}
 .hm-who dd span{font-size:14px;color:var(--on-dark)}
+.btn[hidden]{display:none}
 .hm-player{width:100%}
 .hm-player iframe{width:100%;height:200px;border:0;border-radius:8px;background:#fff;display:block}
 .hm-pod-all{font-weight:700;font-size:15px;color:#fff}
@@ -1072,3 +1073,63 @@ img{max-width:100%;height:auto}
   .hm-partners{padding-top:36px;padding-bottom:36px}
   .pt{padding:18px;flex-basis:100%}
 }
+
+/* Homepage banner with a photo: dark behind the text, clear on the right */
+.hs-photo{background:#17030B}
+.hs-photo .hs-bg{opacity:1;object-position:78% 50%}
+.hs-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(23,3,11,.94) 0%,rgba(23,3,11,.86) 34%,rgba(23,3,11,.4) 58%,rgba(23,3,11,.08) 100%)}
+.hs-photo .hs-inner{padding-top:56px;padding-bottom:56px}
+.hs-photo .hs-cover{justify-self:end}
+.hs-photo .hs-text,.hs-photo .hs-eyebrow{color:#F0E9EB}
+.hs-photo .hs-eyebrow span{color:#B79AA3}
+.hs-photo .hs-accent{color:#FF5A62}
+@media (max-width:860px){
+  .hs-photo .hs-bg{object-position:66% 50%}
+  .hs-photo .hs-inner{padding-top:36px;padding-bottom:40px}
+  .hs-photo .hs-cover{justify-self:center}
+  .hs-shade{background:linear-gradient(180deg,rgba(23,3,11,.92) 0%,rgba(23,3,11,.86) 52%,rgba(23,3,11,.45) 74%,rgba(23,3,11,.35) 100%)}
+}
+
+/* ---------- main menu with panels (like canadiansme.ca) ---------- */
+.mainnav{position:relative;z-index:40}
+.mainnav .wrap{gap:0 6px}
+.mainnav .mn-top{display:inline-flex;align-items:center;gap:8px;padding:16px 14px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);background:none;border:0;cursor:pointer}
+.mainnav .wrap>.mn-top:first-child{margin-left:-14px}
+.mainnav .mn-top:hover,.mn-item.open>.mn-top{color:var(--red-text)}
+.mainnav .mn-top.on{color:var(--red-text);box-shadow:inset 0 -3px 0 var(--red)}
+.mn-caret{transition:transform .2s}
+.mn-item.open .mn-caret{transform:rotate(180deg)}
+.mn-panel{display:none}
+.mn-item.open>.mn-panel{display:block}
+.mn-h{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.mainnav .mn-col a{display:block;padding:9px 12px;margin:0 -12px;border-radius:6px}
+.mainnav .mn-col a:hover,.mainnav .mn-col a[aria-current]{background:var(--paper);color:var(--red-text)}
+.mn-col strong{display:block;font-size:16px;font-weight:700}
+.mn-col small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:1px}
+.mainnav .mn-card{display:flex;border-radius:10px;padding:18px;overflow:hidden}
+.mn-card strong{font-family:var(--head);font-size:18px;line-height:1.2}
+.mn-card small{font-size:14px;font-weight:400;line-height:1.45}
+.mainnav .mn-issue{gap:16px;align-items:center;background:var(--paper);color:var(--ink)}
+.mn-issue img{width:92px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px;flex:none}
+.mn-issue span{display:flex;flex-direction:column;gap:4px}
+.mainnav .mn-tool{flex-direction:column;gap:8px;background:var(--ink);color:#fff}
+.mainnav .mn-tool:hover{color:#fff}
+.mn-tool small{color:var(--on-dark)}
+.mn-tool span{margin-top:auto;font-size:14px;font-weight:700}
+@media (min-width:861px){
+  .mn-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 24px 40px -16px rgba(17,17,20,.28)}
+  .mn-in{max-width:var(--wrap);margin:0 auto;padding:28px 32px 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 48px;align-items:stretch}
+}
+@media (max-width:860px){
+  .mainnav .wrap{padding-top:4px;gap:0}
+  .mainnav .mn-top,.mainnav .wrap>.mn-top:first-child{display:flex;width:100%;justify-content:space-between;margin:0;padding:15px 2px;font-size:17px;text-align:left;border-bottom:1px solid var(--line)}
+  .mainnav .mn-top.on{box-shadow:none}
+  .mn-caret{width:14px;height:9px}
+  .mn-in{display:flex;flex-direction:column;gap:16px;padding:14px 2px 20px;border-bottom:1px solid var(--line)}
+  .mainnav .mn-col a{margin:0;padding:10px 12px;border-bottom:0}
+  .mn-h{margin:0 12px 2px}
+  .mn-col small{display:none}
+  .mainnav .mn-card{border-bottom:0}
+  .mn-issue img{width:60px}
+}
+@media (prefers-reduced-motion:reduce){.mn-caret{transition:none}}
