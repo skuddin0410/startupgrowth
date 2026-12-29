@@ -3,7 +3,8 @@ import type { ChromeData, Episode, HomeData, ProvinceCard, Slide } from '@startu
 import { esc, ext, fmtDate, href, pic, special, trunc } from '@/lib/html'
 import { cover, eyebrow, kickerOf, newsletter, partners, thumb, toolCards } from './parts'
 
-const SKYLINE = '<svg class="hs-sky" aria-hidden="true" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 220V170h40v-30h30v40h25v-60h35v60h20v-90h40v90h18v-40h30v40h22V95h12l6-50 6 50h12v125h20v-70h45v70h25v-110h30v110h20v-55h40v55h30V60h8V20h6l3-20 3 20h6v40h8v160h25v-80h35v80h20v-120h40v120h30v-65h28v65h22v-95h36v95h24v-45h30v45h28V80h44v140h20v-60h30v60h26v-100h34v100h24v-50h40v50h30v-85h30v85h28v-40h36v40h30v-120h40v120h24v-60h40v60H1440V220z" fill="currentColor"/></svg>';
+/** Behind the banner when the slide has no background picture of its own in the CMS. */
+const HERO_PHOTO = '<img class="hs-bg" src="/assets/hero-team.webp" alt="" width="1920" height="590" fetchpriority="high">'
 const COVER_PLACEHOLDER = `<div class="hs-cover-ph" role="img" aria-label="Cover coming soon"><img src="/assets/logo-white.png" alt="" width="150" height="58"><span class="hs-ph-issue">Startup Growth Magazine</span><span class="hs-ph-mid">Cover<br>coming soon</span><span class="hs-ph-foot">Canada's magazine for founders</span></div>`
 
 /** The headline with its accent words in colour. */
@@ -22,9 +23,9 @@ function banner(s: Slide | null, c: ChromeData) {
     const to = special(l.href, c)
     return `<a class="${cls}" href="${href(to)}"${ext(to)}>${label(esc(l.label))}</a>`
   }
-  return `<section class="hs" aria-label="Latest issue"><div class="hs-track"><div class="hs-slide hs-${esc(s.theme)} is-active">
-${s.background ? pic(s.background, '', 'class="hs-bg" fetchpriority="high"') : ''}
-<div class="hs-glow" aria-hidden="true"></div><img class="hs-mark" src="/assets/emblem.png" alt="" aria-hidden="true">${SKYLINE}
+  return `<section class="hs" aria-label="Latest issue"><div class="hs-track"><div class="hs-slide hs-${esc(s.theme)} hs-photo is-active">
+${s.background ? pic(s.background, '', 'class="hs-bg" fetchpriority="high"') : HERO_PHOTO}
+<div class="hs-shade" aria-hidden="true"></div>
 <div class="wrap hs-inner">
 <div class="hs-copy">
 <p class="hs-eyebrow">${s.eyebrow.map(esc).join('<span aria-hidden="true">|</span>')}</p>

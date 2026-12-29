@@ -25,5 +25,5 @@ export default async function Page(props: Props) {
   const t = await find(props)
   if (!t) notFound()
   const d = await getTools()
-  return <Shell html={data(d) + t.render(d)} active="/tools/" scripts={['/assets/tools.js']} jsonld={[breadcrumb(['Founder tools', '/tools/'], [t.title, t.path])]} />
+  return <Shell html={data(d) + t.render(d)} active="/tools/" scripts={[`/assets/tools.js?v=${process.env.ASSET_VERSION}`]} jsonld={[breadcrumb(['Founder tools', '/tools/'], [t.title, t.path])]} />
 }
