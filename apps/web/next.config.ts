@@ -1,10 +1,17 @@
 import type { NextConfig } from 'next'
+import { createHash } from 'crypto'
+import { readFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const dev = process.env.NODE_ENV === 'development'
 const local = (process.env.CMS_URL || '').startsWith('http://localhost')
+
+/** Browsers keep /assets/ for 30 days. This changes whenever a script changes, so visitors get the new one at once. */
+const scripts = createHash('sha256')
+for (const f of ['site.js', 'tools.js']) scripts.update(readFileSync(path.join(dirname, 'public/assets', f)))
+const ASSET_VERSION = scripts.digest('hex').slice(0, 10)
 
 const csp = [
   "default-src 'self'",
@@ -36,6 +43,7 @@ const securityHeaders = [
 const PAGE_CACHE = 'public, max-age=0, s-maxage=30, stale-while-revalidate=30, stale-if-error=86400'
 
 const nextConfig: NextConfig = {
+  env: { ASSET_VERSION },
   poweredByHeader: false,
   reactStrictMode: true,
   // WordPress addresses end with a slash (/my-article/); keep exactly the same ones.
