@@ -1072,3 +1072,19 @@ img{max-width:100%;height:auto}
   .hm-partners{padding-top:36px;padding-bottom:36px}
   .pt{padding:18px;flex-basis:100%}
 }
+
+/* Homepage banner with a photo: dark behind the text, clear on the right */
+.hs-photo{background:#17030B}
+.hs-photo .hs-bg{opacity:1;object-position:78% 50%}
+.hs-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(23,3,11,.94) 0%,rgba(23,3,11,.86) 34%,rgba(23,3,11,.4) 58%,rgba(23,3,11,.08) 100%)}
+.hs-photo .hs-inner{padding-top:56px;padding-bottom:56px}
+.hs-photo .hs-cover{justify-self:end}
+.hs-photo .hs-text,.hs-photo .hs-eyebrow{color:#F0E9EB}
+.hs-photo .hs-eyebrow span{color:#B79AA3}
+.hs-photo .hs-accent{color:#FF5A62}
+@media (max-width:860px){
+  .hs-photo .hs-bg{object-position:66% 50%}
+  .hs-photo .hs-inner{padding-top:36px;padding-bottom:40px}
+  .hs-photo .hs-cover{justify-self:center}
+  .hs-shade{background:linear-gradient(180deg,rgba(23,3,11,.92) 0%,rgba(23,3,11,.86) 52%,rgba(23,3,11,.45) 74%,rgba(23,3,11,.35) 100%)}
+}
