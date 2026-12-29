@@ -129,6 +129,11 @@
 })();
 
 (function () {
+  // Contact form (CanadianSME Forms) tells us its height; never make it smaller than the form itself (site.css).
+  window.addEventListener('message', function (e) {
+    var f = document.querySelector('.ct-frame'), h = e.data && e.data.csmeFormHeight;
+    if (f && e.source === f.contentWindow && e.origin === new URL(f.src).origin && typeof h === 'number') f.style.height = Math.min(h + 4, 4000) + 'px';
+  });
   document.querySelectorAll('[data-player]').forEach(function (b) {
     b.addEventListener('click', function () {
       var box = b.closest('section').querySelector('.hm-player');

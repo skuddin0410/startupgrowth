@@ -107,7 +107,7 @@ export function contact(d: ContactData, c: ChromeData) {
 <div><dt>Phone</dt><dd>${d.phones.map((n) => `<a href="${tel(n)}">${esc(n)}</a>`).join('<br>')}</dd></div>
 <div><dt>Office</dt><dd>${d.office.map(esc).join('<br>')}</dd></div></dl>
 <div class="ct-more"><a href="/our-team/">Meet the team →</a><a href="${href(c.shareStoryUrl)}">Share your story →</a></div></div>
-${d.filloutId ? `<div class="ct-form" aria-label="Contact form"><span class="lbl">Send us a message</span><div data-fillout-id="${esc(d.filloutId)}" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize data-fillout-domain="${esc(d.filloutDomain)}" style="width:100%;min-height:560px"></div>
+${d.filloutId ? `<div class="ct-form" aria-label="Contact form"><span class="lbl">Send us a message</span><iframe class="ct-frame" src="https://${esc(d.filloutDomain || 'forms.canadiansme.ca')}/t/${esc(d.filloutId)}?embed=1" title="Contact form"></iframe>
 <noscript><p>Our form needs JavaScript. Email <a href="mailto:${esc(mail)}">${esc(mail)}</a> instead.</p></noscript></div>` : ''}</div>`
 }
 
