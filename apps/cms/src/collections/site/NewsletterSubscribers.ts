@@ -57,7 +57,7 @@ export const NewsletterSubscribers: CollectionConfig = {
         { name: 'at', type: 'date', admin: { readOnly: true } },
       ],
     },
-    { name: 'mailchimp', type: 'text', admin: { position: 'sidebar', readOnly: true, description: 'Last Mailchimp sync result.' } },
+    { name: 'mailchimp', label: 'Mailing list', type: 'text', admin: { position: 'sidebar', readOnly: true, description: 'What MailerLite answered. MailerLite is the list that is emailed.' } },
   ],
   timestamps: true,
 }

@@ -5,8 +5,8 @@
  *  - body ≤ 10 KB JSON, validated per form (./validate.ts), honeypot `company_website` must be empty
  *  - at most 5 submissions per visitor IP per minute (counted in the database, so it works across
  *    serverless instances); the IP is stored only as a salted hash
- *  - stored in `submissions` (admin/editor-only); newsletter-type forms with consent are synced to
- *    Mailchimp as "pending" (double opt-in). A Mailchimp failure never loses the submission.
+ *  - stored in `submissions` (admin/editor-only); newsletter sign-ups go to the
+ *    MailerLite group "Startup Growth" (./mailerlite.ts, double opt-in). A failure there never loses the submission.
  *  - contact messages are emailed to the team (./notify.ts, FORMS_NOTIFY_CONTACT_TO); the result is
  *    recorded on the submission. An email failure never loses the submission either.
  */
@@ -17,6 +17,7 @@ import { FORM_TYPES, type FormType } from '@startupgrowth/shared'
 import { clientIp } from '../collections/AuditLogs'
 import { upsertSubscriber } from '../newsletter/subscribers'
 import { mailchimpUpsert } from './mailchimp'
+import { mailerliteSubscribe } from './mailerlite'
 import { notifyFormEntry, notifyRecipients } from './notify'
 import { validate } from './validate'
 
@@ -120,11 +121,16 @@ export const formsEndpoint: Endpoint = {
         .catch(() => undefined)
     }
 
+    let confirm = false
     if (v.subscribe && v.consentGiven && v.email) {
       const split = (v.name || '').trim().split(/\s+/)
       const first = typeof v.data.first === 'string' && v.data.first ? v.data.first : split[0] || ''
       const last = typeof v.data.last === 'string' && v.data.last ? v.data.last : typeof v.data.first === 'string' && v.data.first ? '' : split.slice(1).join(' ')
-      const status = await mailchimpUpsert(v.email, first, last, v.tags)
+      const list = await mailerliteSubscribe({ email: v.email, first, last })
+      confirm = list.accepted
+      if (!list.accepted) payload.logger.warn(list.status)
+      // Mailchimp only runs when its keys are set.
+      const status = process.env.MAILCHIMP_API_KEY ? `${list.status}; Mailchimp: ${await mailchimpUpsert(v.email, first, last, v.tags)}` : list.status
       await payload
         .update({ collection: 'submissions', id: doc.id, data: { mailchimp: status } as any, overrideAccess: true, context: { disableRevalidate: true } })
         .catch(() => undefined)
@@ -135,13 +141,13 @@ export const formsEndpoint: Endpoint = {
           first: first || '',
           last: last || '',
           stage: typeof v.data.stage === 'string' ? v.data.stage : undefined,
-          source: `${type} form${typeof v.data.source === 'string' && v.data.source ? ` · ${v.data.source}` : ''}`.slice(0, 300),
+          source: `${type} form${typeof v.data.source === 'string' && v.data.source ? ` · ${v.data.source}` : ''} · Funding Alerts: ${v.data.fundingAlerts ? 'yes' : 'no'}`.slice(0, 300),
           consentText: v.consentText,
           mailchimp: status,
         }).catch((e) => payload.logger.warn(`Newsletter subscriber not saved: ${(e as Error)?.message || e}`))
       }
     }
 
-    return reply({ ok: true })
+    return reply({ ok: true, confirm })
   },
 }

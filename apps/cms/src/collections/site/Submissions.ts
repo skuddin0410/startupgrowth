@@ -43,7 +43,7 @@ export const Submissions: CollectionConfig = {
     { name: 'source', type: 'text', access: { update: () => false }, admin: { description: 'Page the form was sent from.' } },
     { name: 'ipHash', type: 'text', index: true, access: { update: () => false }, admin: { readOnly: true } },
     { name: 'userAgent', type: 'text', access: { update: () => false }, admin: { readOnly: true } },
-    { name: 'mailchimp', type: 'text', access: { update: () => false }, admin: { readOnly: true, description: 'Result of the Mailchimp sync.' } },
+    { name: 'mailchimp', label: 'Mailing list', type: 'text', access: { update: () => false }, admin: { readOnly: true, description: 'What MailerLite answered.' } },
     {
       name: 'notified',
       type: 'text',
