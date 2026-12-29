@@ -332,6 +332,15 @@ export const Posts: CollectionConfig = {
               admin: { initCollapsed: true },
               fields: [
                 { name: 'kicker', type: 'text', label: 'Label above the headline', admin: { description: 'Optional, e.g. "Budget 2026 · Explainer". Empty: the section name.' } },
+                {
+                  type: 'collapsible',
+                  label: 'Podcast episode',
+                  admin: { initCollapsed: true, description: 'Shown with the latest episode on the homepage. Empty: taken from the excerpt ("hosted by …", "Joining us is …").' },
+                  fields: [
+                    { type: 'row', fields: [{ name: 'guestName', type: 'text', label: 'Guest' }, { name: 'guestRole', type: 'text', label: 'Guest’s role and company' }] },
+                    { name: 'hostName', type: 'text', label: 'Host' },
+                  ],
+                },
                 { name: 'sources', type: 'textarea', label: 'Sources', admin: { description: 'Optional. Shown under the article.' } },
                 {
                   name: 'sourceUrl',

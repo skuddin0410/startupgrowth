@@ -182,3 +182,10 @@ export const seoFor = (opts: { title: string; description?: string; path: string
   noIndex: Boolean(opts.meta?.noIndex),
   image: opts.image || '',
 })
+
+/** "…hosted by Kripa Anand. … Joining us is Myra Khanna, CEO at Sama. …" → host, guest and role. */
+export function episodePeople(excerpt: string): { host: string; guest: string; role: string } {
+  const host = excerpt.match(/hosted by ([^.,;]{3,60})[.,;]/i)?.[1] || ''
+  const m = excerpt.match(/joining us (?:today )?is ([^,.;]{3,60}),\s*([^.;]{2,120}?)(?:,? (?:sharing|to share|who|and creator)\b|[.;])/i)
+  return { host: host.trim(), guest: (m?.[1] || '').trim(), role: (m?.[2] || '').trim().replace(/,$/, '') }
+}

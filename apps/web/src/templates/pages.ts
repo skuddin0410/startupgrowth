@@ -1,7 +1,7 @@
-import type { AboutData, AuthorsData, ChromeData, ContactData, ListData, PageData, Person, PodcastData, TeamData } from '@startupgrowth/shared'
+import type { AboutData, AuthorsData, ChromeData, ContactData, ListData, PageData, PatronData, Person, PodcastData, TeamData, TopicsData } from '@startupgrowth/shared'
 
-import { count, esc, fmtDate, href, initials, pic, tel, trunc } from '@/lib/html'
-import { crumbBar, eyebrow, ICON_SEARCH, lcard, newsletter, pageHead, pager, rowItem, thumb } from './parts'
+import { count, esc, ext, fmtDate, href, initials, pic, tel, trunc } from '@/lib/html'
+import { crumbBar, eyebrow, ICON_SEARCH, lcard, newsletter, pageHead, pager, partners, rowItem, thumb } from './parts'
 
 const avatar = (x: Person, cls = 'tm-av') => (x.photo ? `<img class="${cls}" src="${esc(x.photo.src)}" alt="${esc(x.name)}" loading="lazy">` : `<span class="${cls}" aria-hidden="true">${esc(initials(x.name))}</span>`)
 
@@ -64,7 +64,7 @@ export const about = (a: AboutData, c: ChromeData) => `
 <section class="band-ink" aria-labelledby="ab-offer-h"><div class="wrap ab-sec">
 <div><span class="kicker" style="color:var(--red-on-dark)">For founders</span><h2 id="ab-offer-h" style="font-size:36px;margin-top:6px">${esc(a.offer.heading)}</h2></div>
 <div class="ab-offer">${a.offer.items.map(({ title: t, text: d }, i) => `<div class="ab-offer-item"><span class="ab-num" aria-hidden="true">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}
-<a class="ab-offer-item ab-offer-cta" href="/tools/"><h3>Founder tools</h3><p>Funding Finder, deadlines, SR&amp;ED and runway calculators, free for every founder.</p><span class="more" style="color:#fff">Open the tools →</span></a></div>
+<a class="ab-offer-item ab-offer-cta" href="/tools/"><h3>Founder tools</h3><p>Federal Funding Finder, deadlines, SR&amp;ED and runway calculators, free for every founder.</p><span class="more" style="color:#fff">Open the tools →</span></a></div>
 </div></section>
 
 <section class="wrap ab-letter" aria-labelledby="ab-letter-h">
@@ -79,6 +79,7 @@ ${a.letter.paragraphs.map((t, i) => `<p${i === 0 ? ' class="ab-dear"' : ''}>${es
 <div class="ab-team">${a.team.map((m) => `<div class="ab-member"><div class="ab-photo">${m.photo ? `<img src="${esc(m.photo.src)}" alt="${esc(m.name)}" loading="lazy">` : `<span class="avatar">${esc(initials(m.name))}</span>`}</div><h3>${esc(m.name)}</h3><span>${esc(m.role)}</span></div>`).join('')}</div>
 </div></section>
 
+${partners(c)}
 ${newsletter(c)}
 <section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Building something in Canada? Tell us.</h2><p>Founders pitch their story, raise or milestone to our editors. We read every one.</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ink" href="${href(c.shareStoryUrl)}">Share your story</a><a class="btn btn-line" href="/contact-us/">Contact us</a></div></div></section>`
 
@@ -119,17 +120,35 @@ export function ourAuthors(d: AuthorsData) {
 <section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Have expertise founders need?</h2><p>We publish practical, first-hand writing on funding, growth, hiring and building in Canada.</p></div><a class="btn btn-ink" href="mailto:info@startupgrowth.ca?subject=Writing%20for%20Startup%20Growth">Pitch an article</a></div></section>`
 }
 
-export function podcast(d: PodcastData) {
+export function podcast(d: PodcastData, c: ChromeData) {
   const [f, ...more] = d.episodes
   const vids = d.videos
   const yt = d.youtube
   return `<section class="pd-hero"><div class="wrap pd-hero-in"><div class="pd-hero-txt"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Podcast</span></nav>${eyebrow('Startup Growth Podcast', true)}<h1>${esc(d.headline)}</h1><p>${esc(d.intro)}</p>
-<div class="pd-btns">${f ? `<a class="btn btn-red" href="${href(f.path)}">▶ Latest episode</a>` : ''}${yt ? `<a class="btn pv-ghost" href="${href(yt)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}<a class="btn pv-ghost" href="mailto:info@startupgrowth.ca?subject=Podcast%20guest">Be a guest</a></div>
+<div class="pd-btns">${f ? `<a class="btn btn-red" href="${href(f.path)}">▶ Latest episode</a>` : ''}${yt ? `<a class="btn pv-ghost" href="${href(yt)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}<a class="btn pv-ghost" href="${href(c.guestUrl)}"${ext(c.guestUrl)}>Be a guest</a></div>
 <ul class="pd-facts"><li><strong>${d.episodes.length}</strong><span>episodes</span></li><li><strong>${vids.length}</strong><span>video interviews</span></li><li><strong>Free</strong><span>to watch and read</span></li></ul></div>
 ${d.img ? `<div class="pd-art">${pic(d.img, undefined, '')}</div>` : ''}</div></section>
 ${f ? `<section class="wrap pd-feat" aria-labelledby="pd-f"><a class="pd-feat-img" href="${href(f.path)}" tabindex="-1" aria-hidden="true">${thumb(f, 0, 'large')}<span class="pd-play" aria-hidden="true">▶</span></a><div>${eyebrow('Latest episode')}<h2 id="pd-f"><a href="${href(f.path)}">${esc(f.title)}</a></h2>${f.excerpt ? `<p>${esc(trunc(f.excerpt, 260))}</p>` : ''}<span class="meta">${f.author ? 'Hosted by ' + esc(f.author.name) + ' · ' : ''}${fmtDate(f.iso)}</span><a class="btn btn-ink" href="${href(f.path)}" style="align-self:flex-start">Listen and read →</a></div></section>` : ''}
 ${more.length ? `<section class="band"><div class="wrap" style="padding-top:56px;padding-bottom:56px"><div class="topic-head">${eyebrow('Podcast series')}<h2>More episodes</h2></div><div class="lst-grid lst-grid-4">${more.map(lcard).join('')}</div></div></section>` : ''}
 ${vids.length ? `<section class="wrap" style="padding-top:56px;padding-bottom:56px" aria-labelledby="pd-v"><div class="sec-head"><div>${eyebrow('Video series')}<h2 id="pd-v" style="font-size:34px;margin-top:6px">Watch the interviews</h2></div>${yt ? `<a class="more" href="${href(yt)}" target="_blank" rel="noopener">YouTube channel ↗</a>` : ''}</div>
 <div class="pd-vids">${vids.map((v) => `<button type="button" class="pd-vid" data-yt="${esc(v.id)}" aria-label="${esc(v.title ? `Play video: ${v.title}` : 'Play video')}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="pd-play" aria-hidden="true">▶</span></button>`).join('')}</div></section>` : ''}
-<section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Building something worth talking about?</h2><p>We’re always looking for Canadian founders and investors with a story to tell.</p></div><a class="btn btn-ink" href="mailto:info@startupgrowth.ca?subject=Podcast%20guest">Pitch yourself as a guest</a></div></section>`
+<section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Building something worth talking about?</h2><p>We’re always looking for Canadian founders and investors with a story to tell.</p></div><a class="btn btn-ink" href="${href(c.guestUrl)}"${ext(c.guestUrl)}>Pitch yourself as a guest</a></div></section>`
+}
+
+/** Every topic on one page; the homepage links here. */
+export const topics = (d: TopicsData) => `${crumbBar(['Topics'])}
+<section class="wrap explore" style="padding-top:40px"><div class="topic-head">${eyebrow('Browse')}<h1 style="font-size:clamp(32px,4.4vw,48px)">${esc(d.title)}</h1><p class="meta" style="font-size:16px;max-width:620px">${esc(d.intro)}</p></div>
+<div class="ex-grid">${d.items.map((x, i) => `<a class="ex-card" href="/section/${esc(x.key)}/"><span class="ex-img">${x.latest ? thumb(x.latest, i) : ''}<span class="ex-arrow" aria-hidden="true">↗</span></span><span class="ex-count">${count(x.count, 'story', 'stories')}</span><span class="ex-name">${esc(x.label)}</span><span class="ex-desc">${esc(x.intro)}</span></a>`).join('')}</div></section>`
+
+export function patron(d: PatronData, c: ChromeData) {
+  const k = d.contact
+  const mail = `mailto:${k.email || c.email}?subject=Startup%20Growth%20Patrons`
+  const kit = d.mediaKitUrl ? `<a class="btn ab-btn-ghost" href="${href(d.mediaKitUrl)}"${ext(d.mediaKitUrl)}>Download the media kit</a>` : ''
+  return `<section class="ab-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Become a Patron</span></nav>
+<span class="kicker" style="color:var(--red-on-dark)">Startup Growth Patrons</span><h1>${esc(d.headline)}</h1><p class="ab-intro">${esc(d.intro)}</p>
+<div class="ab-ctas"><a class="btn btn-red" href="${href(mail)}">Become a Patron</a>${kit}</div></div></section>
+${d.stats.length ? `<section class="wrap hm-sec" aria-labelledby="pa-n"><h2 id="pa-n">Our audience</h2><div class="pa-stats">${d.stats.map((x) => `<div class="stat"><strong>${esc(x.value)}</strong><span>${esc(x.label)}</span></div>`).join('')}</div></section>` : ''}
+<section class="wrap hm-sec" aria-labelledby="pa-p"><h2 id="pa-p">${esc(d.programTitle)}</h2><div class="pa-text">${d.program.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
+${d.benefits.length ? `<ul class="hm-chan">${d.benefits.map((x) => `<li><strong>${esc(x.title)}</strong><span>${esc(x.text)}</span></li>`).join('')}</ul>` : ''}</section>
+<section class="cta-strip"><div class="wrap"><div style="flex:1 1 520px"><h2>Talk to us</h2><p>${k.name ? `<strong>${esc(k.name)}</strong>${k.role ? `, ${esc(k.role)}` : ''}<br>` : ''}<a href="${href(mail)}">${esc(k.email || c.email)}</a>${k.phone ? ` · <a href="${tel(k.phone)}">${esc(k.phone)}</a>` : ''}</p></div><a class="btn btn-ink" href="${href(mail)}">Become a Patron</a></div></section>`
 }

@@ -110,3 +110,32 @@ export const FounderTools = siteGlobal(
   },
   ['/tools/'],
 )
+
+export const PatronPage = siteGlobal(
+  {
+    slug: 'patron-page',
+    label: 'Become a Patron page',
+    admin: { group: GROUP.pages, description: 'startupgrowth.ca/become-a-patron/' },
+    fields: [
+      text('headline', 'Title', 'Become a Startup Growth Patron'),
+      area('intro', 'Text', 'Startup Growth Patrons help Canadian founders get seen. In return, we put your organization in front of the people building the country’s next companies.'),
+      {
+        name: 'stats',
+        type: 'array',
+        label: 'Audience numbers',
+        maxRows: 6,
+        admin: { description: 'Only confirmed numbers. Empty: the block is hidden.' },
+        fields: [{ type: 'row', fields: [{ name: 'value', type: 'text', required: true, label: 'Number' }, { name: 'label', type: 'text', required: true, label: 'What it counts' }] }],
+      },
+      text('programTitle', 'Program: title', 'The Startup Growth Patrons program'),
+      area('programText', 'Program: text', undefined, 'A blank line starts a new paragraph.'),
+      titleText('benefits', 'Where patrons are seen'),
+      urlField('mediaKitUrl', 'Link to the final media kit (PDF). Empty: the button is hidden.'),
+      text('contactName', 'Contact: name'),
+      text('contactRole', 'Contact: role'),
+      emailField('contactEmail', 'Contact: email'),
+      text('contactPhone', 'Contact: phone'),
+    ],
+  },
+  ['/become-a-patron/'],
+)

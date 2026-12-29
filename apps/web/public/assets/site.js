@@ -94,6 +94,16 @@
 })();
 
 (function () {
+  document.querySelectorAll('[data-player]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var box = b.closest('section').querySelector('.hm-player');
+      if (!box || box.firstChild) return;
+      var f = document.createElement('iframe');
+      f.src = b.dataset.player; f.title = b.dataset.title || 'Podcast player';
+      f.allow = 'autoplay; encrypted-media; fullscreen';
+      box.hidden = false; box.appendChild(f); b.hidden = true; f.focus();
+    });
+  });
   document.querySelectorAll('.pd-vid').forEach(function (b) {
     b.addEventListener('click', function () {
       var f = document.createElement('iframe');

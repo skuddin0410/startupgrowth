@@ -41,7 +41,7 @@ export function pager(base: string, page: number, total: number, query = '') {
 
 /* ---------- founder tools ---------- */
 export const TOOLS: Tool[] = [
-  { href: '/tools/funding-finder/', mark: '$', name: 'Funding Finder', desc: 'Federal grants, loans, tax credits and wage subsidies, filtered by what you need.' },
+  { href: '/tools/funding-finder/', mark: '$', name: 'Federal Funding Finder', desc: 'Federal grants, loans, tax credits and wage subsidies, filtered by what you need.' },
   { href: '/tools/deadlines/', mark: '31', name: 'Founder Deadlines', desc: 'Tax filings, SR&ED, payroll and funding-call dates in one calendar.' },
   { href: '/tools/calculators/', mark: '%', name: 'SR&ED & runway calculators', desc: 'Estimate your refundable credit and how many months of cash you have left.' },
   { href: '/tools/checkers/', mark: '✓', name: 'Checkers', desc: 'Do I need to charge GST/HST? Could my shares qualify for the Growth Incentive?' }
@@ -66,10 +66,17 @@ export function newsletter(c: ChromeData, light = false) {
 <label for="${id}">Work email</label>
 <div class="nl-row"><input id="${id}" type="email" name="email" required placeholder="you@company.ca" autocomplete="email"><button type="submit" class="btn btn-red" style="height:52px">Subscribe</button></div>
 <div class="nl-hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
-<label class="nl-check"><input type="checkbox" name="fundingAlerts" value="yes" checked>Also send me Funding Alerts</label>
+<label class="nl-check"><input type="checkbox" name="fundingAlerts" value="yes">Also send me Funding Alerts</label>
 <span class="nl-note">${esc(n.note)} By subscribing you agree to receive The Founder Brief and related emails from Cmarketing Inc., Mississauga, Ontario.</span><span class="nl-msg" role="status"></span>
 </form></div></section>`
 }
+
+/* ---------- partners ---------- */
+/** Partner logos side by side. Without a logo the name is shown. */
+export const partners = (c: ChromeData) =>
+  c.partners.items.length
+    ? `<section class="wrap hm-sec hm-partners" aria-labelledby="pt-h"><h2 id="pt-h">${esc(c.partners.title)}</h2><div class="pt-row">${c.partners.items.map((x) => `<a class="pt" href="${href(x.url)}"${ext(x.url)}>${x.logo ? `<img src="${esc(x.logo.src)}" alt="${esc(x.name)}" loading="lazy">` : `<strong>${esc(x.name)}</strong>`}${x.note ? `<span>${esc(x.note)}</span>` : ''}</a>`).join('')}</div></section>`
+    : ''
 
 /* ---------- header and footer ---------- */
 const LOGO = (w: number, h: number, style = '') => `<img src="/assets/logo-white.png" alt="Startup Growth" width="${w}" height="${h}"${style}>`
@@ -100,7 +107,8 @@ export function footer(c: ChromeData) {
 <div style="display:flex;flex-direction:column;gap:12px">${LOGO(110, 42, ' style="display:block"')}<span style="font-size:14px;line-height:1.55">${esc(c.footerText)}</span></div>
 ${c.footer.map((col, i) => `<nav aria-label="${esc(col.title)}"><span class="h">${esc(col.title)}</span>${col.links.map((l) => `<a href="${href(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`).join('')}${i === c.footer.length - 1 ? social : ''}</nav>`).join('\n')}
 </div>
-<div class="foot-legal"><span>© ${new Date().getFullYear()} ${esc(c.siteName)} · ${esc(c.legal)}</span><div><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></div></div>
+${c.partners.items.length ? `<div class="foot-partners"><span class="h">${esc(c.partners.title)}</span>${c.partners.items.map((x) => `<a href="${href(x.url)}"${ext(x.url)}>${x.logoDark ? `<img src="${esc(x.logoDark.src)}" alt="${esc(x.name)}" loading="lazy">` : `<strong>${esc(x.name)}</strong>`}${x.note ? `<small>${esc(x.note)}</small>` : ''}</a>`).join('')}</div>` : ''}
+<div class="foot-legal"><span>© ${new Date().getFullYear()} ${esc(c.siteName)} · ${esc(c.legal)}</span><div>${c.legalLinks.map((l) => `<a href="${href(l.href)}">${esc(l.label)}</a>`).join('')}<a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></div></div>
 </div>`
 }
 export const ctaStrip = (title: string, text: string, buttons: string) =>

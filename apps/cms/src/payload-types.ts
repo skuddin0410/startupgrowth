@@ -122,6 +122,7 @@ export interface Config {
     'team-page': TeamPage;
     'contact-page': ContactPage;
     'podcast-page': PodcastPage;
+    'patron-page': PatronPage;
     'founder-tools': FounderTool;
     'site-settings': SiteSetting;
   };
@@ -132,6 +133,7 @@ export interface Config {
     'team-page': TeamPageSelect<false> | TeamPageSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
     'podcast-page': PodcastPageSelect<false> | PodcastPageSelect<true>;
+    'patron-page': PatronPageSelect<false> | PatronPageSelect<true>;
     'founder-tools': FounderToolsSelect<false> | FounderToolsSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
@@ -222,6 +224,9 @@ export interface Post {
    * Optional, e.g. "Budget 2026 · Explainer". Empty: the section name.
    */
   kicker?: string | null;
+  guestName?: string | null;
+  guestRole?: string | null;
+  hostName?: string | null;
   /**
    * Optional. Shown under the article.
    */
@@ -1203,6 +1208,9 @@ export interface PostsSelect<T extends boolean = true> {
   useLegacyHtml?: T;
   legacyHtml?: T;
   kicker?: T;
+  guestName?: T;
+  guestRole?: T;
+  hostName?: T;
   sources?: T;
   sourceUrl?: T;
   relatedPosts?: T;
@@ -1836,9 +1844,6 @@ export interface Homepage {
   featured?: (number | Post)[] | null;
   interviewsSection?: (number | null) | Section;
   interviewsTitle?: string | null;
-  /**
-   * Each shows its newest 5 articles.
-   */
   topics?: (number | Section)[] | null;
   toolsTitle?: string | null;
   toolsText?: string | null;
@@ -1864,9 +1869,15 @@ export interface Homepage {
   provincesTitle?: string | null;
   provincesHighlight?: string | null;
   provincesText?: string | null;
-  /**
-   * {articles} becomes the current number of articles.
-   */
+  visibleTitle?: string | null;
+  visibleText?: string | null;
+  visibleItems?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   promos?:
     | {
         title: string;
@@ -2109,6 +2120,49 @@ export interface PodcastPage {
   createdAt?: string | null;
 }
 /**
+ * startupgrowth.ca/become-a-patron/
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "patron-page".
+ */
+export interface PatronPage {
+  id: number;
+  headline?: string | null;
+  intro?: string | null;
+  /**
+   * Only confirmed numbers. Empty: the block is hidden.
+   */
+  stats?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  programTitle?: string | null;
+  /**
+   * A blank line starts a new paragraph.
+   */
+  programText?: string | null;
+  benefits?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Link to the final media kit (PDF). Empty: the button is hidden.
+   */
+  mediaKitUrl?: string | null;
+  contactName?: string | null;
+  contactRole?: string | null;
+  contactEmail?: string | null;
+  contactPhone?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Numbers used by the calculators and checkers. Re-check each month and after every federal or provincial budget.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2207,9 +2261,33 @@ export interface SiteSetting {
    */
   shareStoryUrl?: string | null;
   /**
+   * The "Be a guest" button of the podcast: a form or mailto: link.
+   */
+  guestUrl?: string | null;
+  /**
    * 336 × 280, beside articles and on the homepage.
    */
   storyBanner?: (number | null) | Media;
+  partnersTitle?: string | null;
+  partners?:
+    | {
+        name: string;
+        note?: string | null;
+        /**
+         * Website of the partner.
+         */
+        url: string;
+        /**
+         * For a white background. Empty: the name is shown.
+         */
+        logo?: (number | null) | Media;
+        /**
+         * White or light version. Empty: the name is shown in the footer.
+         */
+        logoDark?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2271,6 +2349,15 @@ export interface HomepageSelect<T extends boolean = true> {
   provincesTitle?: T;
   provincesHighlight?: T;
   provincesText?: T;
+  visibleTitle?: T;
+  visibleText?: T;
+  visibleItems?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
   promos?:
     | T
     | {
@@ -2472,6 +2559,38 @@ export interface PodcastPageSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "patron-page_select".
+ */
+export interface PatronPageSelect<T extends boolean = true> {
+  headline?: T;
+  intro?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  programTitle?: T;
+  programText?: T;
+  benefits?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  mediaKitUrl?: T;
+  contactName?: T;
+  contactRole?: T;
+  contactEmail?: T;
+  contactPhone?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "founder-tools_select".
  */
 export interface FounderToolsSelect<T extends boolean = true> {
@@ -2545,7 +2664,19 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   newsletterNote?: T;
   issueUrl?: T;
   shareStoryUrl?: T;
+  guestUrl?: T;
   storyBanner?: T;
+  partnersTitle?: T;
+  partners?:
+    | T
+    | {
+        name?: T;
+        note?: T;
+        url?: T;
+        logo?: T;
+        logoDark?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -55,7 +55,28 @@ export const SiteSettings = siteGlobal({
           fields: [
             urlField('issueUrl', 'Leave empty to always use the newest Startup Growth issue on read.canadiansme.ca. To pin one, paste its read.canadiansme.ca link.'),
             urlField('shareStoryUrl', 'The "Share your story" form.'),
+            urlField('guestUrl', 'The "Be a guest" button of the podcast: a form or mailto: link.'),
             image('storyBanner', '"Share your story" banner', '336 × 280, beside articles and on the homepage.'),
+          ],
+        },
+        {
+          label: 'Partners',
+          description: 'Shown on the homepage, the About page and in the footer.',
+          fields: [
+            text('partnersTitle', 'Title', 'In partnership with'),
+            {
+              name: 'partners',
+              type: 'array',
+              maxRows: 6,
+              admin: { components: { RowLabel: '/components/RowLabelName#RowLabelName' } },
+              fields: [
+                { name: 'name', type: 'text', required: true },
+                text('note', 'Line under the name'),
+                urlField('url', 'Website of the partner.', true),
+                image('logo', 'Logo', 'For a white background. Empty: the name is shown.'),
+                image('logoDark', 'Logo for the dark footer (optional)', 'White or light version. Empty: the name is shown in the footer.'),
+              ],
+            },
           ],
         },
       ],

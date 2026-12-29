@@ -15,6 +15,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getPayload, type Payload } from 'payload'
 
+import { FEATURED, GUEST_URL, PARTNERS, PATRON_PROGRAM, PRIVACY_INTRO, privacyDraft, VISIBLE } from '../data/feedbackContent'
 import config from '../payload.config'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -225,8 +226,8 @@ await page(
   'published',
   'Subscribe free to The Founder Brief: Canadian startup news, funding calls and deadlines in your inbox every Tuesday, plus the Startup Growth digital magazine.',
 )
-// Empty drafts: the owner adds the approved text, publishes, then adds them to the footer under Menus.
-await page('privacy', 'Privacy policy', '', '', 'draft')
+// Empty drafts: the owner adds the approved text, publishes; the footer then links them by itself.
+if (!(await find('pages', { slug: { equals: 'privacy' } }))) await create('pages', { title: 'Privacy policy', slug: 'privacy', generateSlug: false, intro: PRIVACY_INTRO, content: privacyDraft, _status: 'draft' })
 await page('terms', 'Terms of use', '', '', 'draft')
 
 // ---------- province guides ----------
@@ -317,17 +318,19 @@ await seedGlobal('founder-tools', (d) => !d.gstRates?.length, async () => ({
   ].map(([name, text, url]) => ({ name, text, url })),
 }))
 await seedGlobal('navigation', (d) => !d.items?.length, async () => ({
-  items: links([['Funding', '/section/funding/'], ['Startups', '/section/startups/'], ['Scaleups', '/section/scaleups/'], ['Founders', '/section/founders/'], ['Interviews', '/section/interviews/'], ['AI & Tech', '/section/tech/'], ['Awards', '/section/awards/'], ['Podcast', '/section/podcast/'], ['Provinces', '/provinces/'], ['Founder tools', '/tools/']]),
+  items: links([['Funding', '/section/funding/'], ['Startups', '/section/startups/'], ['Scaleups', '/section/scaleups/'], ['Founders', '/section/founders/'], ['Interviews', '/section/interviews/'], ['AI & Tech', '/section/tech/'], ['Awards', '/section/awards/'], ['Podcast', '/podcast/'], ['Provinces', '/provinces/'], ['Founder tools', '/tools/']]),
   footer: [
     { title: 'Read', links: links([['Funding', '/section/funding/'], ['Startups', '/section/startups/'], ['Scaleups', '/section/scaleups/'], ['Founders', '/section/founders/'], ['Interviews', '/section/interviews/'], ['AI & Tech', '/section/tech/'], ['All stories', '/latest/']]) },
-    { title: 'Founder tools', links: links([['Funding Finder', '/tools/funding-finder/'], ['Founder Deadlines', '/tools/deadlines/'], ['SR&ED and runway calculators', '/tools/calculators/'], ['GST/HST and growth-incentive checkers', '/tools/checkers/'], ['Province guides', '/provinces/']]) },
-    { title: 'Magazine', links: links([['About us', '/about-us/'], ['Our authors', '/our-authors/'], ['Podcast', '/podcast/'], ['Our team', '/our-team/'], ['Editorial calendar', '/editorial-calender/'], ['Contact', '/contact-us/']]) },
+    { title: 'Founder tools', links: links([['Federal Funding Finder', '/tools/funding-finder/'], ['Founder Deadlines', '/tools/deadlines/'], ['SR&ED and runway calculators', '/tools/calculators/'], ['GST/HST and growth-incentive checkers', '/tools/checkers/'], ['Province guides', '/provinces/']]) },
+    { title: 'Magazine', links: links([['About us', '/about-us/'], ['Our authors', '/our-authors/'], ['Podcast', '/podcast/'], ['Our team', '/our-team/'], ['Editorial calendar', '/editorial-calendar/'], ['Become a Patron', '/become-a-patron/'], ['Contact', '/contact-us/']]) },
   ],
 }))
 await seedGlobal('site-settings', (d) => !d.shareStoryUrl, async () => ({
   email: 'info@startupgrowth.ca',
   social: { youtube: 'https://www.youtube.com/c/CanadianSMESmallBusinessMagazine' },
   alertHref: '/tools/deadlines/',
+  guestUrl: GUEST_URL,
+  partners: PARTNERS,
   shareStoryUrl: 'https://forms.canadiansme.ca/startup-share-your-story',
   storyBanner: await media('/images/banners/share-your-story.jpg', 'Unveil your journey: share your business story with Startup Growth. Share your story now'),
 }))
@@ -339,6 +342,8 @@ await seedGlobal('homepage', (d) => !d.slides?.length, async () => ({
   slides: await Promise.all(
     slider.slides.map(async (s: any, i: number) => ({ title: s.headline, accent: s.accent, eyebrow: words(s.eyebrow), text: s.text, primary: btn(s.primary), secondary: btn(s.secondary), useLatestCover: i === 0, cover: s.cover ? await media(s.cover, s.coverAlt) : null, theme: s.theme })),
   ),
+  featured: (await Promise.all(FEATURED.map((slug) => find('posts', { slug: { equals: slug } })))).filter(Boolean).map((d) => d.id),
+  visibleItems: titled(VISIBLE),
   interviewsSection: sections.get('interviews'),
   topics: sec('funding', 'tech', 'founders'),
   explore: sec('funding', 'startups', 'scaleups', 'founders', 'interviews', 'tech', 'awards', 'podcast'),
@@ -396,6 +401,8 @@ await seedGlobal('podcast-page', (d) => !d.category, async () => ({
   category: cats.get('podcast'),
   videos: ['Aymh1PXrI6M', 'SlmfJs_celc', 'xlx4Ojm3u7w'].map((youtubeId) => ({ youtubeId })),
 }))
+
+await seedGlobal('patron-page', (d) => !d.programText, async () => ({ programText: PATRON_PROGRAM, benefits: titled(VISIBLE), contactEmail: 'info@startupgrowth.ca' }))
 
 const total = async (c: any) => (await payload.count({ collection: c, overrideAccess: true })).totalDocs
 console.log(`done: ${await total('posts')} articles, ${await total('media')} pictures, ${await total('pages')} pages, ${await total('provinces')} province guides`)
