@@ -1,5 +1,6 @@
 import type { Card, ChromeData, Tool } from '@startupgrowth/shared'
 
+import { MENU, type MenuItem } from '@/lib/menu'
 import { count, dateRead, esc, ext, fmtDate, fmtShort, href, pic, trunc } from '@/lib/html'
 
 export const ICON_SEARCH = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
@@ -80,13 +81,24 @@ export const partners = (c: ChromeData) =>
 
 /* ---------- header and footer ---------- */
 const LOGO = (w: number, h: number, style = '') => `<img src="/assets/logo-white.png" alt="Startup Growth" width="${w}" height="${h}"${style}>`
+const CARET = '<svg class="mn-caret" aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>'
+function menuCard(kind: MenuItem['card'], c: ChromeData) {
+  if (kind === 'issue' && c.issue.url)
+    return `<a class="mn-card mn-issue" href="${href(c.issue.url)}"${ext(c.issue.url)}>${c.issue.cover ? `<img src="${esc(c.issue.cover)}" alt="" loading="lazy">` : ''}<span><strong>Read the latest issue</strong>${c.issue.month ? `<small>${esc(c.issue.month)}</small>` : ''}</span></a>`
+  if (kind === 'tool') return `<a class="mn-card mn-tool" href="/tools/funding-finder/"><strong>Federal Funding Finder</strong><small>Grants, loans and tax credits, filtered by what you need.</small><span>Find funding →</span></a>`
+  return ''
+}
+/** The main menu. A panel opens on click (and on hover with a mouse); on phones it unfolds in place. */
+function mainMenu(c: ChromeData, active: string) {
+  return MENU.map((m, i) => {
+    if (m.href) return `<a class="mn-top${m.href === active ? ' on' : ''}" href="${href(m.href)}"${m.href === active ? ' aria-current="page"' : ''}>${esc(m.label)}</a>`
+    const cols = m.columns || []
+    const here = active !== '' && cols.some((k) => k.links.some((l) => l.href === active))
+    return `<div class="mn-item"><button type="button" class="mn-top${here ? ' on' : ''}" aria-expanded="false" aria-controls="mn-${i}">${esc(m.label)}${CARET}</button>
+<div class="mn-panel" id="mn-${i}"><div class="mn-in">${cols.map((k) => `<div class="mn-col"><span class="mn-h">${esc(k.title)}</span>${k.links.map((l) => `<a href="${href(l.href)}"${l.href === active ? ' aria-current="page"' : ''}><strong>${esc(l.label)}</strong>${l.note ? `<small>${esc(l.note)}</small>` : ''}</a>`).join('')}</div>`).join('')}${menuCard(m.card, c)}</div></div></div>`
+  }).join('')
+}
 export function header(c: ChromeData, active = '') {
-  const items = c.menu.map((m) => {
-    const on = active !== '' && m.href === active
-    const tools = m.href === '/tools/'
-    const cls = [tools ? 'tools-link' : '', on ? 'on' : ''].filter(Boolean).join(' ')
-    return `<a${cls ? ` class="${cls}"` : ''} href="${href(m.href)}"${on ? ' aria-current="page"' : ''}${ext(m.href)}>${esc(m.label)}</a>`
-  })
   // The bar ends at midnight Pacific time on its last day.
   const a = c.alert && (!c.alert.until || new Date(`${c.alert.until}T23:59:59-08:00`) >= new Date()) ? c.alert : null
   return `<div class="topbar"><div class="wrap"><a class="logo" href="/" aria-label="Startup Growth home">${LOGO(115, 44)}</a>
@@ -95,7 +107,7 @@ export function header(c: ChromeData, active = '') {
 <a class="btn btn-red" href="/subscription/">Subscribe free</a>
 <button type="button" class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mainnav">${ICON_MENU}</button></div>
 </div></div>
-<nav class="mainnav" id="mainnav" aria-label="Sections"><div class="wrap">${items.join('')}</div></nav>
+<nav class="mainnav" id="mainnav" aria-label="Sections"><div class="wrap">${mainMenu(c, active)}</div></nav>
 ${a ? `<a class="deadline-bar" href="${href(a.href)}"><div class="wrap"><span class="tag">${esc(a.label)}</span><strong>${esc(a.text)}</strong><span class="more">${esc(a.cta || 'Details →')}</span></div></a>` : ''}`
 }
 
