@@ -1026,6 +1026,7 @@ img{max-width:100%;height:auto}
 .hm-who dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark)}
 .hm-who dd{margin:4px 0 0;display:flex;flex-direction:column;font-size:17px}
 .hm-who dd span{font-size:14px;color:var(--on-dark)}
+.btn[hidden]{display:none}
 .hm-player{width:100%}
 .hm-player iframe{width:100%;height:200px;border:0;border-radius:8px;background:#fff;display:block}
 .hm-pod-all{font-weight:700;font-size:15px;color:#fff}
