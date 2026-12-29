@@ -47,7 +47,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={ld(org)} />
         {children}
-        <script src="/assets/site.js" defer />
+        <script src={`/assets/site.js?v=${process.env.ASSET_VERSION}`} defer />
         {!NOINDEX && GA_ID ? (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`} strategy="afterInteractive" />
