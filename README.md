@@ -15,7 +15,7 @@ Earlier versions: branch `static-site` (the static generator the design comes fr
 
 - **Articles** (with label, key points, sources, related articles), **Media**
 - **Founder tools**: Funding programs, Founder deadlines, Tax rates & tool data (SR&ED limit, GST/HST rates, "checked by" line)
-- **Homepage**: slider, top stories, interviews, topic blocks, magazine, explore cards, coloured boxes
+- **Homepage**: one banner with the latest issue, three top stories, podcast, founder tools, "Get visible", two interviews (topics live on /topics/)
 - **Sections** (Funding, Startups, Founders…) and which categories belong to each
 - **Province guides** (13), **About us**, **Our team**, **Contact**, **Podcast**, other text **Pages**
 - **Menus** (main menu and footer), **Site settings** (deadline bar, newsletter texts, social links, pinned issue, story banner)

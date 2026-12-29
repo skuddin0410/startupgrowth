@@ -9,12 +9,12 @@
 import { sql } from '@payloadcms/db-postgres'
 import type { Endpoint, Payload, PayloadRequest, Where } from 'payload'
 
-import type { AboutData, AuthorCard, AuthorsData, Card, ChromeData, ContactData, HomeData, Issue, Link, ListData, ListKind, PageData, Person, PodcastData, PostData, Province, ProvinceCard, ProvinceData, ProvincesData, Resolved, SitemapEntry, TeamData, ToolsData } from '@startupgrowth/shared'
+import type { AboutData, AuthorCard, AuthorsData, Card, ChromeData, ContactData, Episode, HomeData, Issue, Link, ListData, ListKind, PageData, PatronData, Person, PodcastData, PostData, Province, ProvinceCard, ProvinceData, ProvincesData, Resolved, SitemapEntry, TeamData, ToolsData, TopicsData } from '@startupgrowth/shared'
 import { lexicalToHtml } from '@startupgrowth/shared'
 import { readerIssue, readerIssues, readerLibrary, readerLink, readerMonth, readerSlug, type ReaderIssue } from '../utilities/reader'
 import { getServerURL, getSiteURL } from '../utilities/revalidate'
 import { sanitizeHtml } from '../utilities/sanitizeHtml'
-import { authorsOf, card, clip, img, leadFor, obj, rows, seoFor, str, texts, type Doc, type SectionInfo } from './common'
+import { authorsOf, card, clip, episodePeople, img, leadFor, obj, rows, seoFor, str, texts, type Doc, type SectionInfo } from './common'
 import { optimizeArticleImages } from './postImages'
 
 const PUBLIC = { overrideAccess: false as const, draft: false as const }
@@ -157,6 +157,18 @@ const provinceCard = (d: Doc, base: string): ProvinceCard => ({
 const provinceCards = async (p: Payload) =>
   (await findAll(p, 'provinces', { sort: 'order', depth: 1, select: { slug: true, code: true, name: true, region: true, tagline: true, icon: true, photo: true, facts: true } })).map((d) => provinceCard(d, ctx().base))
 
+/** The newest episode, with guest, host and player. Names not filled in are read from the excerpt the team always writes the same way. */
+async function latestEpisode(p: Payload, category: unknown, sections: Section[]): Promise<Episode | null> {
+  if (!category) return null
+  const r = await p.find({ collection: 'posts', where: and(published, inCats([category])), sort: ['-publishedAt', '-id'], limit: 1, depth: 1, ...PUBLIC })
+  const d = r.docs[0] as Doc | undefined
+  if (!d) return null
+  const said = episodePeople(str(d.excerpt))
+  const src = bodyHtml(d).match(/<iframe[^>]*?\ssrc="(https:\/\/[^"]+)"/i)?.[1] || ''
+  const guest = str(d.guestName)
+  return { ...card(d, ctx().base, sections), guest: guest || said.guest, guestRole: str(d.guestRole) || (guest ? '' : said.role), host: str(d.hostName) || said.host, player: src.replace(/&amp;/g, '&') }
+}
+
 /** Authors with at least one article, most stories first. */
 async function authorCards(p: Payload): Promise<AuthorCard[]> {
   const [people, index] = await Promise.all([findAll(p, 'authors', { depth: 1 }), postIndex(p)])
@@ -202,7 +214,11 @@ export const siteEndpoints: Endpoint[] = [
   ep('chrome', async (req) => {
     const p = req.payload
     const { base } = ctx()
-    const [nav, s] = await Promise.all([global(p, 'navigation', 0), global(p, 'site-settings', 1)])
+    const [nav, s, legal] = await Promise.all([
+      global(p, 'navigation', 0),
+      global(p, 'site-settings', 1),
+      findAll(p, 'pages', { where: and(published, { slug: { in: ['privacy', 'terms'] } }), select: { slug: true, title: true } }),
+    ])
     const social = obj(s.social) || {}
     const data: ChromeData = {
       siteName: str(s.siteName) || 'Startup Growth Magazine',
@@ -216,6 +232,9 @@ export const siteEndpoints: Endpoint[] = [
       alert: s.alertOn && str(s.alertText) ? { label: str(s.alertLabel), text: str(s.alertText), cta: str(s.alertCta), href: str(s.alertHref) || '/tools/deadlines/', until: str(s.alertUntil) } : null,
       newsletter: { kicker: str(s.newsletterKicker), title: str(s.newsletterTitle), text: str(s.newsletterText), note: str(s.newsletterNote) },
       shareStoryUrl: str(s.shareStoryUrl) || '/contact-us/',
+      guestUrl: str(s.guestUrl) || '/contact-us/',
+      partners: { title: str(s.partnersTitle), items: rows<Doc>(s.partners).map((x) => ({ name: str(x.name), note: str(x.note), url: str(x.url), logo: img(x.logo, base, 'card'), logoDark: img(x.logoDark, base, 'card') })) },
+      legalLinks: (['privacy', 'terms'] as const).flatMap((slug) => legal.filter((d) => d.slug === slug).map((d) => ({ label: str(d.title), href: `/${slug}/` }))),
       storyBanner: img(s.storyBanner, base),
       issue: await latestIssue(s),
     }
@@ -225,67 +244,74 @@ export const siteEndpoints: Endpoint[] = [
   ep('home', async (req) => {
     const p = req.payload
     const { base } = ctx()
-    const [h, s, sections, index] = await Promise.all([global(p, 'homepage', 1), global(p, 'site-settings', 0), allSections(p), postIndex(p)])
-    const section = (v: unknown) => sections.find((x) => x.id === String(idOf(v)))
-    const listed = (v: unknown) => rows(v).map(section).filter((x): x is Section => Boolean(x))
-    // Each story shows once: top stories, then interviews, then the topic blocks take the newest ones left.
-    const used: unknown[] = []
-    const take = async (where: Where | undefined, n: number) => {
-      const list = n > 0 ? await cards(p, and(notIn(used), where), n) : []
-      used.push(...list.map((c) => c.id))
-      return list
-    }
+    const [h, s, pod, sections] = await Promise.all([global(p, 'homepage', 1), global(p, 'site-settings', 0), global(p, 'podcast-page', 0), allSections(p)])
+    // Each story shows once: top stories first, then the episode, then the interviews.
     const top = await picked(p, idsOf(h.featured).slice(0, 3))
-    used.push(...top.map((c) => c.id))
-    const heads = [...top, ...(await take(undefined, 3 - top.length))]
-    const talk = section(h.interviewsSection)
-    const interviews = talk ? await take(inCats(talk.categories), 4) : []
-    const topics: HomeData['topics'] = []
-    for (const t of listed(h.topics)) {
-      const posts = await take(inCats(t.categories), 5)
-      if (posts.length) topics.push({ key: t.key, label: t.label, posts })
-    }
-    const [ticker, issues, issue, provinces, explore] = await Promise.all([
-      cards(p, undefined, 10),
-      recentIssues(),
-      latestIssue(s),
-      provinceCards(p),
-      Promise.all(
-        listed(h.explore).map(async (x) => ({
-          key: x.key,
-          label: x.label,
-          intro: x.intro,
-          count: index.filter((d) => d.cats.some((c) => x.categories.includes(c))).length,
-          latest: (await cards(p, inCats(x.categories), 1))[0] || null,
-        })),
-      ),
-    ])
+    const stories = [...top, ...(top.length < 3 ? await cards(p, notIn(top.map((c) => c.id)), 3 - top.length) : [])]
+    const podcast = await latestEpisode(p, idOf(pod.category), sections)
+    const talk = sections.find((x) => x.id === String(idOf(h.interviewsSection)))
+    const used = [...stories.map((c) => c.id), ...(podcast ? [podcast.id] : [])]
+    const interviews = talk ? await cards(p, and(notIn(used), inCats(talk.categories)), 2) : []
+    const issue = await latestIssue(s)
+    const first = rows<Doc>(h.slides)[0]
     const data: HomeData = {
-      seo: seo(str(s.homeTitle) || str(s.siteName), str(s.homeDescription), '/', { image: heads[0]?.large?.src }),
-      autoplay: Number(h.autoplaySeconds) || 7,
-      slides: rows<Doc>(h.slides).map((x) => ({
-        eyebrow: texts(x.eyebrow),
-        headline: str(x.title),
-        accent: str(x.accent),
-        text: str(x.text),
-        primary: buttonOf(x.primary),
-        secondary: buttonOf(x.secondary),
-        cover: x.useLatestCover && issue.cover ? { src: issue.cover, alt: `Startup Growth Magazine cover${issue.month ? `, ${issue.month}` : ''}` } : img(x.cover, base, 'large'),
-        background: img(x.background, base, 'xlarge'),
-        theme: str(x.theme) || 'red',
-      })),
-      ticker,
-      lead: heads[0] || null,
-      seconds: heads.slice(1, 3),
-      interviews: { title: str(h.interviewsTitle), href: talk ? `/section/${talk.key}/` : '/latest/', posts: interviews },
-      topics,
+      seo: seo(str(s.homeTitle) || str(s.siteName), str(s.homeDescription), '/', { image: stories[0]?.large?.src }),
+      hero: first
+        ? {
+            eyebrow: texts(first.eyebrow),
+            headline: str(first.title),
+            accent: str(first.accent),
+            text: str(first.text),
+            primary: buttonOf(first.primary),
+            secondary: buttonOf(first.secondary),
+            cover: first.useLatestCover && issue.cover ? { src: issue.cover, alt: `Startup Growth Magazine cover${issue.month ? `, ${issue.month}` : ''}` } : img(first.cover, base, 'large'),
+            background: img(first.background, base, 'xlarge'),
+            theme: str(first.theme) || 'red',
+          }
+        : null,
+      stories,
+      podcast,
       tools: { title: str(h.toolsTitle), text: str(h.toolsText) },
-      magazine: { title: str(h.magazineTitle), text: str(h.magazineText), points: rows<Doc>(h.magazinePoints).map((x) => ({ mark: str(x.mark), bold: str(x.bold), text: str(x.text) })), issues: issues.filter((i) => i.cover && i.url !== issue.url).slice(0, 3) },
-      explore: { title: str(h.exploreTitle), text: str(h.exploreText), items: explore.filter((x) => x.count) },
-      provinces: { title: str(h.provincesTitle), highlight: str(h.provincesHighlight), text: str(h.provincesText), items: provinces },
-      promos: rows<Doc>(h.promos).map((x) => ({ style: str(x.style) || 'red', kicker: str(x.kicker), title: str(x.title), text: str(x.text).replace('{articles}', String(index.length)), cta: str(x.cta), href: str(x.href) })),
-      cta: { title: str(h.ctaTitle), text: str(h.ctaText), button: str(h.ctaButton) },
-      total: index.length,
+      visible: { title: str(h.visibleTitle), text: str(h.visibleText), items: titleTexts(h.visibleItems) },
+      interviews: { title: str(h.interviewsTitle), href: talk ? `/section/${talk.key}/` : '/latest/', posts: interviews },
+    }
+    return json(data)
+  }),
+
+  ep('topics', async (req) => {
+    const p = req.payload
+    const [h, sections, index] = await Promise.all([global(p, 'homepage', 0), allSections(p), postIndex(p)])
+    const listed = idsOf(h.explore).map((id) => sections.find((x) => x.id === String(id))).filter((x): x is Section => Boolean(x))
+    const items = await Promise.all(
+      listed.map(async (x) => ({
+        key: x.key,
+        label: x.label,
+        intro: x.intro,
+        count: index.filter((d) => d.cats.some((c) => x.categories.includes(c))).length,
+        latest: (await cards(p, inCats(x.categories), 1))[0] || null,
+      })),
+    )
+    const data: TopicsData = {
+      seo: seo('Topics', 'Startup Growth stories by topic: funding, startups, scaleups, founders, interviews, AI and tech, awards and podcast.', '/topics/'),
+      title: str(h.exploreTitle),
+      intro: str(h.exploreText),
+      items: items.filter((x) => x.count),
+    }
+    return json(data)
+  }),
+
+  ep('patron', async (req) => {
+    const d = await global(req.payload, 'patron-page', 0)
+    const data: PatronData = {
+      seo: seo('Become a Patron', str(d.intro), '/become-a-patron/'),
+      headline: str(d.headline),
+      intro: str(d.intro),
+      stats: rows<Doc>(d.stats).map((x) => ({ value: str(x.value), label: str(x.label) })),
+      programTitle: str(d.programTitle),
+      program: paras(d.programText),
+      benefits: titleTexts(d.benefits),
+      mediaKitUrl: str(d.mediaKitUrl),
+      contact: { name: str(d.contactName), role: str(d.contactRole), email: str(d.contactEmail), phone: str(d.contactPhone) },
     }
     return json(data)
   }),
@@ -622,7 +648,7 @@ export const siteEndpoints: Endpoint[] = [
   ep('sitemap', async (req) => {
     const p = req.payload
     const { site } = ctx()
-    const fixed = ['/', '/latest/', '/about-us/', '/our-team/', '/our-authors/', '/contact-us/', '/podcast/', '/subscription/', '/tools/', '/tools/funding-finder/', '/tools/deadlines/', '/tools/calculators/', '/tools/checkers/', '/provinces/']
+    const fixed = ['/', '/latest/', '/about-us/', '/our-team/', '/our-authors/', '/contact-us/', '/podcast/', '/become-a-patron/', '/topics/', '/subscription/', '/tools/', '/tools/funding-finder/', '/tools/deadlines/', '/tools/calculators/', '/tools/checkers/', '/provinces/']
     const out: SitemapEntry[] = fixed.map((x) => ({ loc: `${site}${x}` }))
     const add = (path: string, lastmod?: unknown) => out.push({ loc: `${site}${path}`, ...(lastmod ? { lastmod: str(lastmod) } : {}) })
     const [posts, pages, provinces, cats, tags, authors, sections, index] = await Promise.all([

@@ -1,6 +1,6 @@
 /**
  * Email the team about a new Contact page message → FORMS_NOTIFY_CONTACT_TO (comma-separated,
- * default info@startupgrowthmagazine.ca).
+ * default info@startupgrowth.ca).
  * Reply-To is the person who filled in the form, so a reply goes straight to them.
  * Never throws: the entry is already saved in Submissions; the result is recorded on it.
  */
@@ -33,14 +33,14 @@ const KINDS: Record<FormKind, { title: string; env: string; fallback: string; la
   contact: {
     title: 'Contact form message',
     env: 'FORMS_NOTIFY_CONTACT_TO',
-    fallback: 'info@startupgrowthmagazine.ca',
+    fallback: 'info@startupgrowth.ca',
     labels: () => CONTACT_LABELS,
     headline: (v) => oneLine(`${v.topic && v.topic !== 'General' ? v.topic + ' — ' : ''}${v.name || 'Someone'}`),
   },
   advertise: {
     title: 'Advertising request',
     env: 'FORMS_NOTIFY_ADVERTISE_TO',
-    fallback: 'info@startupgrowthmagazine.ca',
+    fallback: 'info@startupgrowth.ca',
     labels: () => ADVERTISE_LABELS,
     headline: (v) => oneLine(`${v.company || v.name || 'Someone'}${v.interest ? ' — ' + v.interest : ''}`),
   },

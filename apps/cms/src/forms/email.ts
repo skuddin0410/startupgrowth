@@ -2,7 +2,7 @@
  * Outgoing email (form notifications, password resets) through the company's Google Workspace.
  *
  * Hosting settings (CMS app):
- *   SMTP_USER   the sending mailbox, e.g. info@startupgrowthmagazine.ca
+ *   SMTP_USER   the sending mailbox, e.g. info@startupgrowth.ca
  *   SMTP_PASS   a Google App Password for that mailbox (16 letters; spaces are fine)
  *   SMTP_HOST   optional, default smtp.gmail.com     SMTP_PORT  optional, default 465
  *   SMTP_FROM_NAME optional, default "Startup Growth Magazine"

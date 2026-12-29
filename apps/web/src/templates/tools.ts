@@ -32,7 +32,7 @@ export const toolsHub = (d: ToolsData, c: ChromeData) =>
 <section class="wrap sec" style="padding-bottom:56px"><div class="sec-head"><div><h2>Free help from public programs</h2><p class="meta" style="font-size:15px;margin-top:6px">Official services most founders never find. All free to use.</p></div></div><div class="grid-3">${d.help.map(({ name: n, text: t, url: u }) => `<div style="display:flex;flex-direction:column;gap:8px;padding:20px 0;border-top:3px solid var(--ink)"><span style="font-family:var(--head);font-size:18px;font-weight:700">${esc(n)}</span><span style="font-size:14px;line-height:1.5;color:var(--body)">${esc(t)}</span><a class="more" href="${href(u)}" target="_blank" rel="noopener">${esc(host(u))} ↗</a></div>`).join('')}</div></section>
 ${newsletter(c)}`
 
-export const fundingFinder = (d: ToolsData) => head('Funding Finder', 'Federal grants, loans, tax credits, wage subsidies and equity open to Canadian startups. Filter by what you need; every listing links to the official program page.', d) +
+export const fundingFinder = (d: ToolsData) => head('Federal Funding Finder', 'Federal grants, loans, tax credits, wage subsidies and equity open to Canadian startups. Filter by what you need; every listing links to the official program page.', d) +
 `<div class="wrap tool-layout"><aside class="filters" aria-label="Filters">
 <div><span class="f-label" id="ff-type-l">Type of support</span><div class="chips" id="ff-type" role="group" aria-labelledby="ff-type-l"></div></div>
 <div><span class="f-label" id="ff-use-l">What it's for</span><div class="chips" id="ff-use" role="group" aria-labelledby="ff-use-l"></div></div>

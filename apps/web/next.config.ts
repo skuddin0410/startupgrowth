@@ -32,8 +32,8 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
 ]
 
-/** CDN cache: pages 30 s (+30 s stale) so a CMS edit shows within about a minute. */
-const PAGE_CACHE = 'public, max-age=0, s-maxage=30, stale-while-revalidate=30'
+/** CDN cache: pages 30 s (+30 s stale) so a CMS edit shows within about a minute; after a server error the CDN may keep showing the last good page for a day. */
+const PAGE_CACHE = 'public, max-age=0, s-maxage=30, stale-while-revalidate=30, stale-if-error=86400'
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -69,6 +69,7 @@ const nextConfig: NextConfig = {
       to('/page/:n(\\d+)/', '/latest/page/:n/'),
       to('/our-authors/page/:n/', '/our-authors/'),
       to('/contact/', '/contact-us/'),
+      to('/editorial-calender/', '/editorial-calendar/'),
       to('/homepage/', '/'),
       to('/home/', '/'),
       to('/:slug((?!provinces|tools|section|latest|api|assets)[^/]+)/feed/', '/:slug/'),

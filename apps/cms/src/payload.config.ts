@@ -26,7 +26,8 @@ import { quickReadEndpoints } from './endpoints/quickRead'
 import { aiAssistEndpoints } from './endpoints/aiAssist'
 import { importDocEndpoints } from './endpoints/importDoc'
 import { Navigation, SiteSettings } from './globals/SiteSettings'
-import { AboutPage, ContactPage, FounderTools, PodcastPage, TeamPage } from './globals/SitePages'
+import { AboutPage, ContactPage, FounderTools, PatronPage, PodcastPage, TeamPage } from './globals/SitePages'
+import { databaseUrl, isMigrating } from './utilities/databaseUrl'
 import { Homepage } from './globals/Homepage'
 import { Deadlines, FundingPrograms, NewsletterSubscribers, Provinces, Sections, Submissions } from './collections/site'
 import { emailAdapter } from './forms/email'
@@ -130,16 +131,19 @@ export default buildConfig({
     Users,
     AuditLogs,
   ],
-  globals: [Homepage, Navigation, AboutPage, TeamPage, ContactPage, PodcastPage, FounderTools, SiteSettings],
+  globals: [Homepage, Navigation, AboutPage, TeamPage, ContactPage, PodcastPage, PatronPage, FounderTools, SiteSettings],
   editor: lexicalEditor(),
   secret,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
     pool: {
       // Supabase: use the Supavisor pooler string (Project > Connect). See README.
-      connectionString: process.env.DATABASE_URL || '',
+      connectionString: databaseUrl(process.env.DATABASE_URL || '', isMigrating()),
       // Serverless functions each open their own pool; keep it small so the pooler isn't exhausted.
       max: Number(process.env.DATABASE_POOL_MAX || 5),
+      // Give connections back quickly, and fail fast (the website then tries again) instead of hanging.
+      idleTimeoutMillis: 5_000,
+      connectionTimeoutMillis: 6_000,
       ...(databaseSSL ? { ssl: databaseSSL } : {}),
     },
     // Schema changes only ever happen through reviewed migration files (pnpm migrate),

@@ -7,7 +7,7 @@ import { breadcrumb, simpleMeta } from '@/lib/seo'
 import { calculators, checkers, data, deadlines, fundingFinder } from '@/templates/tools'
 
 const TOOLS = {
-  'funding-finder': { title: 'Funding Finder', description: 'Federal grants, loans, tax credits, wage subsidies and equity open to Canadian startups.', render: fundingFinder },
+  'funding-finder': { title: 'Federal Funding Finder', description: 'Federal grants, loans, tax credits, wage subsidies and equity open to Canadian startups.', render: fundingFinder },
   deadlines: { title: 'Founder Deadlines', description: 'Federal tax, payroll, SR&ED and funding deadlines for Canadian startups, worked out for your fiscal year-end.', render: deadlines },
   calculators: { title: 'SR&ED and runway calculators', description: 'Estimate your SR&ED refundable tax credit, and how many months of runway you have.', render: calculators },
   checkers: { title: 'GST/HST and Growth Incentive checkers', description: 'Do you need to charge GST/HST, and could your shares qualify for the proposed Canada Growth Incentive?', render: checkers },

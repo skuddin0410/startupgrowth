@@ -28,6 +28,8 @@ export type Tool = { href: string; mark: string; name: string; desc: string }
 /** An issue on read.canadiansme.ca. */
 export type Issue = { url: string; month: string; cover: string; title: string }
 
+export type Partner = { name: string; note: string; url: string; logo: Img | null; logoDark: Img | null }
+
 /** Header, footer, newsletter and sidebar data, on every page. */
 export type ChromeData = {
   siteName: string
@@ -41,6 +43,10 @@ export type ChromeData = {
   alert: { label: string; text: string; cta: string; href: string; until: string } | null
   newsletter: { kicker: string; title: string; text: string; note: string }
   shareStoryUrl: string
+  guestUrl: string
+  partners: { title: string; items: Partner[] }
+  /** Published legal pages (privacy, terms), linked at the very bottom. */
+  legalLinks: Link[]
   storyBanner: Img | null
   issue: Issue
 }
@@ -56,24 +62,31 @@ export type Slide = {
   background: Img | null
   theme: string
 }
-export type Promo = { style: string; kicker: string; title: string; text: string; cta: string; href: string }
 export type ProvinceCard = { slug: string; code: string; name: string; region: string; tagline: string; icon: Img | null; photo: Img | null; facts: { label: string; value: string; note: string }[] }
+export type Topic = { key: string; label: string; intro: string; count: number; latest: Card | null }
+/** The newest podcast episode. `player` is the address of its audio or video player, when it has one. */
+export type Episode = Card & { guest: string; guestRole: string; host: string; player: string }
 export type HomeData = {
   seo: Seo
-  autoplay: number
-  slides: Slide[]
-  ticker: Card[]
-  lead: Card | null
-  seconds: Card[]
-  interviews: { title: string; href: string; posts: Card[] }
-  topics: { key: string; label: string; posts: Card[] }[]
+  hero: Slide | null
+  /** Up to three stories. */
+  stories: Card[]
+  podcast: Episode | null
   tools: { title: string; text: string }
-  magazine: { title: string; text: string; points: { mark: string; bold: string; text: string }[]; issues: Issue[] }
-  explore: { title: string; text: string; items: { key: string; label: string; intro: string; count: number; latest: Card | null }[] }
-  provinces: { title: string; highlight: string; text: string; items: ProvinceCard[] }
-  promos: Promo[]
-  cta: { title: string; text: string; button: string }
-  total: number
+  visible: { title: string; text: string; items: { title: string; text: string }[] }
+  interviews: { title: string; href: string; posts: Card[] }
+}
+export type TopicsData = { seo: Seo; title: string; intro: string; items: Topic[] }
+export type PatronData = {
+  seo: Seo
+  headline: string
+  intro: string
+  stats: { value: string; label: string }[]
+  programTitle: string
+  program: string[]
+  benefits: { title: string; text: string }[]
+  mediaKitUrl: string
+  contact: { name: string; role: string; email: string; phone: string }
 }
 
 export type PostData = {

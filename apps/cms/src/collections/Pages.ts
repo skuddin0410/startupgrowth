@@ -25,7 +25,7 @@ const revalidatePage: CollectionAfterChangeHook = async ({ doc, previousDoc, req
 
 /**
  * Text pages: Editorial calendar, Privacy policy, Terms of use… URL: /<slug>/
- * The website's own designed pages (home, About us, Our team, Contact, Podcast, Founder tools, provinces) don't need to live here.
+ * The website's own designed pages (home, About us, Our team, Contact, Podcast, Become a Patron, Founder tools, provinces) don't need to live here.
  */
 export const Pages: CollectionConfig = {
   slug: 'pages',

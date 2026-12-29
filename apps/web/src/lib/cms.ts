@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { AboutData, AuthorsData, ChromeData, ContactData, HomeData, ListData, ListKind, PageData, PodcastData, PostData, ProvinceData, ProvincesData, Resolved, SitemapEntry, TeamData, ToolsData } from '@startupgrowth/shared'
+import type { AboutData, AuthorsData, ChromeData, ContactData, HomeData, ListData, ListKind, PageData, PatronData, PodcastData, PostData, ProvinceData, ProvincesData, Resolved, SitemapEntry, TeamData, ToolsData, TopicsData } from '@startupgrowth/shared'
 import { cache } from 'react'
 
 /**
@@ -11,6 +11,14 @@ import { cache } from 'react'
 export const cmsUrl = () => (process.env.CMS_URL || 'http://localhost:3000').replace(/\/$/, '')
 
 export class CmsNotFound extends Error {}
+
+/** The last good answers, so a short CMS or database problem does not turn a page into an error. */
+const good = new Map<string, unknown>()
+const remember = (key: string, data: unknown) => {
+  good.delete(key)
+  good.set(key, data)
+  if (good.size > 200) good.delete(good.keys().next().value as string)
+}
 
 /** The CMS can take a few seconds to wake up after a quiet period, so a failed call is tried again. */
 async function site<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T> {
@@ -23,11 +31,20 @@ async function site<T>(path: string, params: Record<string, string | number | un
       const res = await fetch(url, { headers: { accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(8_000) })
       if (res.status === 404) throw new CmsNotFound(url.pathname)
       if (!res.ok) throw new Error(`CMS ${res.status} for ${url.pathname}`)
-      return (await res.json()) as T
+      const data = (await res.json()) as T
+      if (path !== 'list' || !params.q) remember(url.href, data)
+      return data
     } catch (e) {
-      if (e instanceof CmsNotFound) throw e
+      if (e instanceof CmsNotFound) {
+        good.delete(url.href)
+        throw e
+      }
       last = e
     }
+  }
+  if (good.has(url.href)) {
+    console.error(`CMS unreachable, showing the last good copy of ${url.pathname}:`, last)
+    return good.get(url.href) as T
   }
   throw last
 }
@@ -63,6 +80,8 @@ export const getAuthors = cache(() => site<AuthorsData>('authors'))
 export const getPodcast = cache(() => site<PodcastData>('podcast'))
 export const getProvinces = cache(() => site<ProvincesData>('provinces'))
 export const getProvince = cache((slug: string) => maybe(site<ProvinceData>('province', { slug })))
+export const getTopics = cache(() => site<TopicsData>('topics'))
+export const getPatron = cache(() => site<PatronData>('patron'))
 export const getTools = cache(() => site<ToolsData>('tools'))
 export const getUpload = (path: string) => maybe(site<{ url: string }>('upload', { path }))
 export const resolve = cache((slug: string) => site<Resolved>('resolve', { slug, path: `/${slug}/` }))
