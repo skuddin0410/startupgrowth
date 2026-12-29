@@ -25,7 +25,7 @@
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ email: form.elements.email.value, fundingAlerts: form.elements.fundingAlerts.checked, company_website: form.elements.company_website.value, source: location.pathname })
       }).then(function (r) { return r.json(); }).then(function (r) {
-        msg.textContent = r.ok ? 'Thank you! You are on the list.' : r.error || 'Please check your email address and try again.';
+        msg.textContent = r.ok ? (r.confirm ? 'Almost done! Please click the link in the email we just sent you.' : 'Thank you! We have your sign-up.') : r.error || 'Please check your email address and try again.';
         if (r.ok) form.reset();
       }).catch(function () {
         msg.textContent = 'We could not send this. Please try again.';

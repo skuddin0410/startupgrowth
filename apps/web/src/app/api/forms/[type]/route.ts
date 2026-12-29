@@ -35,10 +35,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ type: s
   const { type } = await params
   if (!(FORM_TYPES as readonly string[]).includes(type)) return Response.json({ ok: false, error: 'Unknown form.' }, { status: 404 })
 
-  // Same-origin only (blocks other sites posting forms through a visitor's browser).
+  // Same-origin only (blocks other sites posting forms through a visitor's browser). The browser itself writes
+  // Sec-Fetch-Site and no page can fake it, so the form also works on an address that SITE_URL doesn't name
+  // (www, a branch preview, the Amplify address after the real domain is connected).
   const origin = req.headers.get('origin')
-  if (!origin || !allowedOrigins().includes(origin.replace(/\/$/, ''))) {
-    return Response.json({ ok: false, error: 'Forbidden.' }, { status: 403 })
+  if (req.headers.get('sec-fetch-site') !== 'same-origin' && (!origin || !allowedOrigins().includes(origin.replace(/\/$/, '')))) {
+    console.error(`Form refused: origin ${String(origin).slice(0, 100)} is not ${allowedOrigins().join(', ')}`)
+    return Response.json({ ok: false, error: 'This form can only be sent from our website. Please reload the page and try again.' }, { status: 403 })
   }
   if (!(req.headers.get('content-type') || '').includes('application/json')) {
     return Response.json({ ok: false, error: 'Unsupported content type.' }, { status: 415 })
@@ -77,9 +80,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ type: s
       cache: 'no-store',
       signal: AbortSignal.timeout(25_000), // room for the CMS to email the team (forms/notify.ts)
     })
-    const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string> }
+    const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; confirm?: boolean; fields?: Record<string, string> }
+    if (res.status === 403) {
+      console.error('Form refused by the CMS: FORMS_SECRET is not the same in the website and CMS apps, or is under 32 characters.')
+      return Response.json({ ok: false, error: 'Our form is not working right now. Please email info@startupgrowth.ca.' }, { status: 503 })
+    }
     if (res.status === 429) return Response.json({ ok: false, error: 'Too many attempts. Please try again in a minute.' }, { status: 429 })
-    return Response.json({ ok: Boolean(json.ok), error: json.ok ? undefined : json.error || 'Please check the form and try again.', fields: json.fields }, { status: res.ok ? 200 : res.status === 400 ? 400 : 502 })
+    return Response.json({ ok: Boolean(json.ok), confirm: json.confirm === true, error: json.ok ? undefined : json.error || 'Please check the form and try again.', fields: json.fields }, { status: res.ok ? 200 : res.status === 400 ? 400 : 502 })
   } catch {
     return Response.json({ ok: false, error: 'We could not send your form. Please try again.' }, { status: 502 })
   }
